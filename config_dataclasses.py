@@ -200,7 +200,7 @@ class VisualizerConfig:
     enabled: bool = False
     save_dir: str = "./visualizations"
     save_stage: str = "val"
-    alpha: float = 0.45
+    alpha: float = 0.4
 
     save_original: bool = True
     save_prediction: bool = True

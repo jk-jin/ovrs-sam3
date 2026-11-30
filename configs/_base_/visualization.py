@@ -2,7 +2,7 @@ visualization = dict(
     enabled=False,
     save_dir="visualizations",
     save_stage="val",
-    alpha=0.45,
+    alpha=0.4,
 
     save_original=True,
     save_prediction=True,

@@ -13,6 +13,7 @@ from PIL import Image
 from ..config_dataclasses import VisualizerConfig
 from ..models.task_modes import OUTPUT_KEYS
 from .evaluator import build_eval_semantic_pred
+from ..utils.overlay import class_mapping, dataset_profile, matching_profile
 
 
 @dataclass
@@ -88,6 +89,7 @@ class BaseSemanticOverlayTask(VisualizationTask):
         final_num_classes = eval_num_classes
         gt_num_classes = eval_num_classes
         class_names: Optional[List[str]] = eval_class_names
+        manager._display_class_names = eval_class_names
 
         for b in ctx.selected_indices:
             image_id = manager._extract_image_id(batch, b)
@@ -281,6 +283,7 @@ class VisualizationManager:
 
         self._saved_counts: Dict[Tuple[str, int], int] = {}
         self.tasks = self._build_tasks()
+        self._display_class_names = None
 
     @property
     def background_prob_threshold(self) -> Optional[float]:
@@ -335,6 +338,9 @@ class VisualizationManager:
 
     @staticmethod
     def _extract_overlay_image(batch: Any, batch_index: int) -> Image.Image:
+        original = getattr(batch, "raw_images_original", None)
+        if original is not None and batch_index < len(original) and original[batch_index] is not None:
+            return VisualizationManager._to_uint8_image(original[batch_index])
         raw_images = getattr(batch, "raw_images", None)
         if (
             raw_images is not None
@@ -458,6 +464,16 @@ class VisualizationManager:
             num_classes = int(num_classes)
 
         palette = self._build_palette(num_classes)
+        # Keep native eval IDs/protocols intact; choose colors by semantic name.
+        names = self._display_class_names
+        dataset = matching_profile(names) if names else None
+        if dataset is not None:
+            mapping = class_mapping(dataset, names)
+            profile = dataset_profile(dataset)[1]
+            if valid.any() and int(label_map_np[valid].max()) >= len(names):
+                raise ValueError("Prediction contains undeclared evaluation class IDs")
+            for source_id, target_id in mapping.items():
+                palette[source_id] = profile["classes"][target_id]["color"]
 
         color = np.zeros((h, w, 3), dtype=np.uint8)
         safe_label = label_map_np.copy()
@@ -480,7 +496,7 @@ class VisualizationManager:
             (1.0 - self.cfg.alpha) * base[valid[..., 0]]
             + self.cfg.alpha * color[valid[..., 0]]
         )
-        out = np.clip(out, 0, 255).astype(np.uint8)
+        out = np.rint(np.clip(out, 0, 255)).astype(np.uint8)
         return Image.fromarray(out, mode="RGB")
 
     @staticmethod

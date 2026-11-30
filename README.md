@@ -6,6 +6,10 @@ ReCA-SAM3：RemoteCLIP-guided cross-class feature aggregation for open-vocabular
 
 聚合默认包含 2 个块。每块先在 36×36 上做类间注意力，输出直接加回 encoder feature。再从这份特征生成 36×36、24×24 和 12×12 三个尺度，各做一次 12×12 普通窗口注意力，其中 12×12 尺度覆盖全图。将三路输出对齐到 36×36，用 Softmax 权重加权求和后加回 encoder feature。每层独立学习三个融合 logits，全部初始化为 0，对应初始权重各为 1/3。RemoteCLIP 与 SAM3 使用同一空间朝向的图像，score embedding 通过注意力的查询与键获得梯度。最后在 72×72 做一次语义与细节融合。
 
+## 图片直接生成 overlay
+
+新增无 GT 的图片推理入口 `python tools/visualize.py`，也可用 baseline 的类别 ID 图与 `classes.json` 重绘结果。八数据集共用类别顺序、语义配色、mask alpha=0.4，默认输出原图尺寸；iSAID 的15/16类协议显式区分。使用方法见 [docs/overlay_inference.md](docs/overlay_inference.md)，共享规范见 [configs/visualization/datasets.json](configs/visualization/datasets.json)。
+
 ## 环境与权重
 
 依赖见 `requirements.txt`。仓库不包含数据集和预训练权重。默认路径：
