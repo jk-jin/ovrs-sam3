@@ -98,8 +98,13 @@ class CrossClassAttention(nn.Module):
         feature_state: torch.Tensor,
         semantic_state: torch.Tensor,
         guidance: torch.Tensor | None = None,
+        prompt_attention_mask: torch.Tensor | None = None,
     ) -> torch.Tensor:
-        """Return the encoder feature update; inputs are [B, P, D, H, W]."""
+        """Return the encoder feature update; inputs are [B, P, D, H, W].
+
+        prompt_attention_mask is [P, P], with True for allowed query/key pairs.
+        The self-only ablation always uses a strictly diagonal mask.
+        """
         B, P, D, H, W = feature_state.shape
         validate_guidance(guidance, feature_state, self.guidance_dim)
         D_semantic = self.semantic_dim
@@ -130,6 +135,8 @@ class CrossClassAttention(nn.Module):
         if self.cross_class_mode == "self":
             diagonal = torch.eye(P, dtype=torch.bool, device=attn.device)
             attn = attn.masked_fill(~diagonal, float("-inf"))
+        elif prompt_attention_mask is not None:
+            attn = attn.masked_fill(~prompt_attention_mask, float("-inf"))
         attn = self.dropout(F.softmax(attn, dim=-1))
         out = torch.matmul(attn, v).permute(0, 2, 1, 3).reshape(B * N, P, D)
         out = self.dropout(self.out_proj(out))
@@ -410,10 +417,12 @@ class AggregationAttentionBlock(nn.Module):
         feature_state_36: torch.Tensor,
         semantic_scales: tuple[torch.Tensor, ...],
         spatial_scales: tuple[torch.Tensor, ...],
+        prompt_attention_mask: torch.Tensor | None = None,
     ) -> torch.Tensor:
         cross_update = self.cross_attention(
             feature_state=apply_layer_norm_bcdhw(feature_state_36, self.cross_norm_feature),
             semantic_state=apply_layer_norm_bcdhw(semantic_scales[0], self.cross_norm_semantic) if self.cross_norm_semantic is not None else None,
+            prompt_attention_mask=prompt_attention_mask,
         )
         feature_state_36 = feature_state_36 + cross_update
         if self.window_update is None:

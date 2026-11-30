@@ -71,7 +71,7 @@ feature_state_36 + semantic_state_36
 | `D` | 特征通道数，固定 256 |
 | `D_clip` | RemoteCLIP 投影维度，ViT-L/14 为 768 |
 
-注意力沿提示轴 `P` 聚合，`P` 不是语义类别数 `M`。同义提示共享原始标签，推理时按像素最大值合并回 `M`。
+注意力沿提示轴 `P` 聚合，`P` 不是语义类别数 `M`。同义提示共享原始标签；类间注意力保留提示对自身的关注，屏蔽同一原始类别的其他提示，允许关注所有其他类别的提示。推理时按像素最大值合并回 `M`。
 
 主要张量：
 
@@ -131,6 +131,8 @@ feature_state_36 + semantic_state_36
 ### 5.2 类间与多尺度类内注意力
 
 默认 `num_blocks=2`。每块先在 36×36 网格的每个位置沿完整提示轴计算类间注意力。将更新量直接加到 encoder feature 上。三个尺度的类内注意力都从这份更新后的特征出发。
+
+类间注意力使用 batch metadata 中的 `prompt_to_class_id` 构造共享的 `[P, P]` 布尔 mask：仅允许 `i == j` 或 `class_id[i] != class_id[j]` 的位置，其余 attention logits 在 Softmax 前置为负无穷。mask 在一次聚合前向中生成一次，由全部聚合块复用，训练和推理使用相同规则；只有一个原始类别时退化为对角注意力。mask 不作为参数或 buffer 保存，不改变权重键、张量形状或现版本权重的加载方式。
 
 | 特征尺度 | 并行分支 | 每个分支的 12×12 窗口数 |
 | --- | --- | --- |
@@ -436,7 +438,7 @@ UAVid 采用合并车辆的七类标签：background、building、road、tree、
 
 实现标识：`reca-sam3-paper-ablation-v1`。Full 使用原有两块、共享三尺度普通窗口、Softmax融合、唯一score embedding指导与最终SDF；公共训练预算不变。中间层配置、提取、缓存和调试输出均已删除。
 
-- `cross_class_mode="all"/"self"`：完整交互或展开提示轴严格对角屏蔽，包含同类同义提示；保持值投影、输出投影与残差。
+- `cross_class_mode="all"/"self"`：`all` 允许提示关注自身与其他原始类别的全部提示，屏蔽同类的其他同义提示；`self` 仅允许展开提示轴的对角关注。两种模式均保持值投影、输出投影与残差。
 - `intra_class_enabled=False`：不构建／运行类内模块，保留类间与SDF。
 - `window_scales=[36]`：仅一次36×36上的12×12普通窗口，无尺度融合参数；默认[36,24,12]。
 - `share_window_weights_across_scales=False`：三套窗口参数分别学习，其他三尺度路径不变。

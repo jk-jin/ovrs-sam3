@@ -115,8 +115,12 @@ class RemoteCLIPGuidedAggregation(nn.Module):
         remoteclip_feat_map: torch.Tensor | None,
         class_names: List[str],
         sam3_fpn_72: torch.Tensor | None = None,
+        prompt_to_class_id: torch.Tensor | list[int] | None = None,
     ) -> dict[str, torch.Tensor]:
-        """Run the full 36×36 aggregation on all prompts simultaneously."""
+        """Aggregate all prompts, masking other aliases of the same class.
+
+        Without a class mapping, each prompt is treated as a distinct class.
+        """
         if prompt_conditioned_features_72.ndim != 5:
             raise ValueError(
                 "prompt_conditioned_features_72 must be [B, P, D, 72, 72], "
@@ -138,6 +142,19 @@ class RemoteCLIPGuidedAggregation(nn.Module):
                 "RemoteCLIPGuidedAggregation expects 72×72 "
                 f"encoder features, got {(height, width)}."
             )
+
+        # Build once for all blocks, heads, images and spatial positions.
+        # Keep the diagonal even if every prompt belongs to the same class.
+        prompt_attention_mask = None
+        if prompt_to_class_id is not None:
+            class_ids = torch.as_tensor(
+                prompt_to_class_id, dtype=torch.long,
+                device=prompt_conditioned_features_72.device,
+            )
+            if class_ids.ndim != 1 or class_ids.numel() != num_prompts:
+                raise ValueError("prompt_to_class_id must have shape [P].")
+            prompt_attention_mask = class_ids[:, None] != class_ids[None, :]
+            prompt_attention_mask.fill_diagonal_(True)
 
         guidance_outputs = {}
         clip_guidance_36 = None
@@ -171,7 +188,10 @@ class RemoteCLIPGuidedAggregation(nn.Module):
         feature_state_36 = resize_prompt_features(prompt_conditioned_features_72, WINDOW_SCALES[0])
 
         for block in self.blocks:
-            block_args = (feature_state_36, semantic_scales, spatial_scales)
+            block_args = (
+                feature_state_36, semantic_scales, spatial_scales,
+                prompt_attention_mask,
+            )
             if self.use_checkpoint and self.training:
                 feature_state_36 = checkpoint(block, *block_args, use_reentrant=False)
             else:

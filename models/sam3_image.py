@@ -534,6 +534,7 @@ class Sam3Image(torch.nn.Module):
         remoteclip_feat_map: torch.Tensor,
         prompt_names: List[str],
         sam3_fpn_72: torch.Tensor | None = None,
+        prompt_to_class_id: torch.Tensor | list[int] | None = None,
     ) -> Dict[str, torch.Tensor]:
         """Run the 36×36 aggregation on all prompts simultaneously."""
         return self.feature_aggregation(
@@ -543,6 +544,7 @@ class Sam3Image(torch.nn.Module):
             remoteclip_feat_map=remoteclip_feat_map,
             class_names=prompt_names,
             sam3_fpn_72=sam3_fpn_72,
+            prompt_to_class_id=prompt_to_class_id,
         )
 
     def run_aggregation_lowres_from_cache(
@@ -575,6 +577,7 @@ class Sam3Image(torch.nn.Module):
             remoteclip_feat_map=remoteclip_feat_map,
             prompt_names=batch_prompt_names,
             sam3_fpn_72=aggregation_cache["backbone_fpn"][2],
+            prompt_to_class_id=batch.find_metadatas[0].prompt_to_class_id,
         )
 
         result: Dict[str, torch.Tensor] = {
