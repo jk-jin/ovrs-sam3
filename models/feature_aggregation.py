@@ -117,8 +117,9 @@ class RemoteCLIPGuidedAggregation(nn.Module):
         sam3_fpn_72: torch.Tensor | None = None,
         prompt_to_class_id: torch.Tensor | list[int] | None = None,
     ) -> dict[str, torch.Tensor]:
-        """Aggregate all prompts, masking other aliases of the same class.
+        """Aggregate prompts with shared class guidance and masked same-class aliases.
 
+        class_names contains original, unsplit texts in class-ID order.
         Without a class mapping, each prompt is treated as a distinct class.
         """
         if prompt_conditioned_features_72.ndim != 5:
@@ -159,10 +160,15 @@ class RemoteCLIPGuidedAggregation(nn.Module):
         guidance_outputs = {}
         clip_guidance_36 = None
         if self.remoteclip_guidance is not None:
+            if prompt_to_class_id is None and len(class_names) != num_prompts:
+                raise ValueError(
+                    "prompt_to_class_id is required when the prompt and class counts differ."
+                )
             if remoteclip_feat_map is None or remoteclip_feat_map.ndim != 4 or remoteclip_feat_map.shape[0] != batch_size or remoteclip_feat_map.shape[-2:] != (36, 36):
                 raise ValueError("RemoteCLIP features must be [B, D_clip, 36, 36].")
             clip_guidance_36, scores, texts = self.remoteclip_guidance(
                 class_names=class_names, remoteclip_feat_map=remoteclip_feat_map,
+                prompt_to_class_id=prompt_to_class_id,
             )
             guidance_outputs = {
                 OUTPUT_KEYS.semantic_state_36: clip_guidance_36,

@@ -26,7 +26,7 @@ ReCA-SAM3 接收遥感图像与当前数据集的类别名称，输出每个类�
   │    → prompt_conditioned_features_72 [B, P, 256, 72, 72]
   └─ RemoteCLIP
        ├─ 504×504 图像 → 36×36 dense feature
-       └─ 每提示 64 个模板 → template text feature
+       └─ 每个原始类别的完整文本（保留逗号）× 64 个模板 → 每类 template text feature
 
 prompt_conditioned_features_72
   → 双线性下采样 → initial_feature_36
@@ -34,7 +34,7 @@ prompt_conditioned_features_72
 
 RemoteCLIP template scores + dense feature
   → RemoteCLIPGuidanceEmbedding
-  → clip_guidance_36 [B, P, 256, 36, 36]
+  → 每类生成一份 guidance，按原始类别映射广播为 clip_guidance_36 [B, P, 256, 36, 36]
   → 作为 semantic_state_36 初值
 
 feature_state_36 + semantic_state_36
@@ -67,7 +67,7 @@ feature_state_36 + semantic_state_36
 | `P` | 逗号展开后的提示数 |
 | `P_chunk` | 当前提示块中的提示数 |
 | `M` | 合并后的语义类别数 |
-| `K` | 每提示 RemoteCLIP 模板数，固定 64 |
+| `K` | 每个原始类别的 RemoteCLIP 模板数，固定 64 |
 | `D` | 特征通道数，固定 256 |
 | `D_clip` | RemoteCLIP 投影维度，ViT-L/14 为 768 |
 
@@ -80,8 +80,9 @@ feature_state_36 + semantic_state_36
 | `backbone_fpn` | `[B, 256, 288/144/72, ·]` | 顺序固定为 288、144、72 |
 | `prompt_conditioned_features_72` | `[B, P, 256, 72, 72]` | 完整 encoder + 前置 prompt cross-attention |
 | `remoteclip_feat_map` | `[B, 768, 36, 36]` | RemoteCLIP dense image feature |
-| `clip_template_scores_36` | `[B, P, 64, 36, 36]` | 局部图文相似度图 |
-| `clip_guidance_36` | `[B, P, 256, 36, 36]` | 纯 RemoteCLIP guidance，固定参与每步 Q/K |
+| `remoteclip_template_text_features` | `[P, 64, D_clip]` | 完整类别文本的未归一化编码向量，按类别映射广播回提示轴 |
+| `clip_template_scores_36` | `[B, P, 64, 36, 36]` | 每类生成并广播的局部图文相似度图，同类提示共享 |
+| `clip_guidance_36` | `[B, P, 256, 36, 36]` | 每类生成并广播的纯 RemoteCLIP guidance，同类提示共享，固定参与每步 Q/K |
 | `initial_feature_36` | `[B, P, 256, 36, 36]` | 下采样 encoder 特征，作为特征流初值 |
 | `semantic_state_36` | `[B, P, 256, 36, 36]` | 聚合中保持初值的语义引导 |
 | `feature_state_36` | `[B, P, 256, 36, 36]` | 聚合中的特征流 |
@@ -104,11 +105,14 @@ feature_state_36 + semantic_state_36
 
 `RemoteCLIPGuidanceEmbedding` 生成 36×36 语义引导：
 
-1. 64 个模板文本特征与 dense 图像特征分别沿通道 L2 归一化，逐像素余弦相似度乘 20。
-2. 64 通道模板分数经 1×1 Conv、GroupNorm、GELU 得到 `feature_dim=256` 中间特征。
-3. 中间特征与 dense RemoteCLIP 特征分别逐像素 L2 归一化，拼接后经 1024→256 1×1 Conv、GroupNorm、GELU。
-4. 两路 256 通道特征再次分别 L2 归一化，拼接为 512 通道，经两个 3×3 Conv（256→256），每层后接 GroupNorm 和 GELU。
-5. 输出 `clip_guidance_36`，直接作为 `semantic_state_36`，不注入 SAM3 FPN。
+1. 从 batch metadata 的 `class_names` 读取每个原始类别的完整文本，保留逗号。例如 `building,roof,house` 作为一个整体填入每个模板，编码得到 `[M, 64, D_clip]` 未归一化的投影文本向量。SAM3 仍按逗号拆分为独立提示；RemoteCLIP 不执行提示拆分或文本向量平均。
+2. 每类的 64 个模板文本特征转为 dense 图像特征的 dtype，再与 dense 图像特征分别沿通道 L2 归一化，逐像素余弦相似度乘 20，得到每类 64 通道分数。
+3. 每类的 64 通道模板分数经 1×1 Conv、GroupNorm、GELU 得到 `feature_dim=256` 中间特征。
+4. 中间特征与 dense RemoteCLIP 特征分别逐像素 L2 归一化，拼接后经 1024→256 1×1 Conv、GroupNorm、GELU。
+5. 两路 256 通道特征再次分别 L2 归一化，拼接为 512 通道，经两个 3×3 Conv（256→256），每层后接 GroupNorm 和 GELU。
+6. 每类只生成一份 score embedding，再按 `prompt_to_class_id` 广播回完整提示轴，得到 `clip_guidance_36`，直接作为 `semantic_state_36`，不注入 SAM3 FPN。调试输出的模板分数与完整类别文本向量同样广播回提示轴。同类提示仍保留独立的 SAM3 特征与输出通道。
+
+图文相似度、卷积与广播均保留梯度，多个提示分支的梯度汇总到该类共享的引导与完整文本编码。单提示类别保持原有计算。此流程不新增参数或持久化 buffer，现版本权重无需转换即可加载。
 
 文本缓存规则：
 
@@ -116,6 +120,7 @@ feature_state_36 + semantic_state_36
 * 文本分支可训练且全局梯度开启时，每个训练 step 重新编码并保留计算图。
 * 验证在 `no_grad()` 中可复用当前权重缓存。
 * 不以模块 `training` 属性判断是否需要梯度。
+* 缓存按完整原始类别文本及顺序区分，保存每类逐模板的编码特征；每次前向按当前类别映射广播输出，不缓存生成后的引导。
 
 ## 5. RemoteCLIP-guided feature aggregation
 

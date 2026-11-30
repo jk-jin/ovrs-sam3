@@ -23,15 +23,19 @@ class RemoteCLIPGuidanceEmbedding(nn.Module):
 
     Inputs:
         remoteclip_feat_map: [B, D_clip, 36, 36]
-        template text:       [P, 64, D_clip]
+        class_names:         M original texts, preserving comma-separated aliases
+        template text:       [M, 64, D_clip]
+        prompt_to_class_id:  [P], original class for each expanded prompt
 
     Process:
-        1. Compute 64 normalized template score maps.
+        1. Encode each complete class text with 64 templates, then normalize
+           and compute 64 template score maps per class.
         2. Project score maps from 64 to `feature_dim` channels.
         3. L2-normalize score features and dense RemoteCLIP features separately.
         4. Concatenate and fuse them with a 1×1 convolution.
         5. L2-normalize both 256-channel fusion paths separately.
-        6. Concatenate and apply two ordinary 3×3 convolutions.
+        6. Concatenate and apply two ordinary 3×3 convolutions per class,
+           then broadcast guidance, scores and text features back to prompts.
 
     Outputs:
         clip_guidance_36:        [B, P, 256, 36, 36]
@@ -184,6 +188,7 @@ class RemoteCLIPGuidanceEmbedding(nn.Module):
         self,
         class_names: list[str],
         remoteclip_feat_map: torch.Tensor,
+        prompt_to_class_id: torch.Tensor | list[int] | None = None,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         if remoteclip_feat_map.ndim != 4:
             raise ValueError(
@@ -207,9 +212,19 @@ class RemoteCLIPGuidanceEmbedding(nn.Module):
                 f"got {(height, width)}."
             )
 
-        num_prompts = len(class_names)
-        if num_prompts == 0:
+        num_classes = len(class_names)
+        if num_classes == 0:
             raise ValueError("class_names is empty.")
+
+        prompt_class_ids = None
+        if prompt_to_class_id is not None:
+            prompt_class_ids = torch.as_tensor(
+                prompt_to_class_id, dtype=torch.long, device=remoteclip_feat_map.device,
+            )
+            if prompt_class_ids.ndim != 1 or prompt_class_ids.numel() == 0:
+                raise ValueError("prompt_to_class_id must be a non-empty 1D mapping.")
+            if ((prompt_class_ids < 0) | (prompt_class_ids >= num_classes)).any():
+                raise ValueError("prompt_to_class_id must index the original class_names.")
 
         remoteclip_template_text = self._encode_template_text(
             class_names=class_names,
@@ -217,7 +232,7 @@ class RemoteCLIPGuidanceEmbedding(nn.Module):
         )
 
         expected_text_shape = (
-            num_prompts,
+            num_classes,
             self.num_prompt_templates,
             self.clip_output_dim,
         )
@@ -229,8 +244,7 @@ class RemoteCLIPGuidanceEmbedding(nn.Module):
             )
 
         remoteclip_template_text = remoteclip_template_text.to(
-            device=remoteclip_feat_map.device,
-            dtype=remoteclip_feat_map.dtype,
+            device=remoteclip_feat_map.device, dtype=remoteclip_feat_map.dtype,
         )
 
         # Normalize every template text vector along D_clip.
@@ -261,7 +275,7 @@ class RemoteCLIPGuidanceEmbedding(nn.Module):
         )
 
         score_flat = clip_template_scores_36.reshape(
-            batch_size * num_prompts,
+            batch_size * num_classes,
             self.num_prompt_templates,
             height,
             width,
@@ -277,18 +291,18 @@ class RemoteCLIPGuidanceEmbedding(nn.Module):
             eps=_L2_NORM_EPS,
         )
 
-        # Broadcast the normalized image-level RemoteCLIP feature over prompts.
+        # Broadcast the normalized image-level RemoteCLIP feature over classes.
         clip_feature_flat = (
             image_norm[:, None]
             .expand(
                 batch_size,
-                num_prompts,
+                num_classes,
                 self.clip_output_dim,
                 height,
                 width,
             )
             .reshape(
-                batch_size * num_prompts,
+                batch_size * num_classes,
                 self.clip_output_dim,
                 height,
                 width,
@@ -320,11 +334,16 @@ class RemoteCLIPGuidanceEmbedding(nn.Module):
 
         clip_guidance_36 = clip_guidance_flat.reshape(
             batch_size,
-            num_prompts,
+            num_classes,
             self.feature_dim,
             height,
             width,
         ).contiguous()
+
+        if prompt_class_ids is not None:
+            clip_guidance_36 = clip_guidance_36.index_select(1, prompt_class_ids)
+            clip_template_scores_36 = clip_template_scores_36.index_select(1, prompt_class_ids)
+            remoteclip_template_text = remoteclip_template_text.index_select(0, prompt_class_ids)
 
         return (
             clip_guidance_36,

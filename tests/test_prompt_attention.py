@@ -60,7 +60,10 @@ class TestPromptAttention(unittest.TestCase):
                 }
                 batch = SimpleNamespace(
                     find_text_batch=names,
-                    find_metadatas=[SimpleNamespace(prompt_to_class_id=mapping)],
+                    find_metadatas=[SimpleNamespace(
+                        prompt_to_class_id=mapping,
+                        class_names=["tree, forest", "car, vehicle", "tree"],
+                    )],
                 )
                 actual = core.run_aggregation_lowres_from_cache(cache, batch)[
                     OUTPUT_KEYS.aggregated_features

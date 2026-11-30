@@ -51,7 +51,7 @@ class BatchedInferenceMetadata:
     num_classes: int
     class_names: List[str]
 
-    # Expanded text-prompt space used by SAM3 / RemoteCLIP / feature aggregation.
+    # Expanded prompts for SAM3 / aggregation; RemoteCLIP encodes class_names.
     num_prompts: int
     prompt_names: List[str]
 
