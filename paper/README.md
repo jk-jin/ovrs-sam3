@@ -13,11 +13,12 @@
 | [scripts/README.md](scripts/README.md) | 真实评测选择器、生成命令与证据字段 |
 | [notes/review.md](notes/review.md) | 当前主张与证据、验收标准 |
 
-## 五张实验表
+## 六张实验表
 
 | 表格 | 内容 |
 | --- | --- |
-| tables/main_rskt8.tex | 22 个文献方法和 3 个本地方法，按遥感标注训练／Training-free 分组；iSAID 两个独立协议格，UAVid 一列 |
+| tables/main_rskt8.tex | RSKT 八域协议：DLRSD＋其余七域，iSAID 十五类；训练方法、Full 和两个原始基线，含 Avg. |
+| tables/main_segearth8.tex | SegEarth 八域协议：OpenEarthMap＋其余七域，iSAID 十六类；免训练方法、两个原始基线及 Full，含 Avg. |
 | tables/loveda_per_class.tex | 本地三方法的 LoveDA 七类 IoU 与 mIoU |
 | tables/ablation_core.tex | 单栏；Full 与六个单因素变体 |
 | tables/ablation_freeze.tex | 单栏；RemoteCLIP 图像／文本微调四组合；共同微调复用 Full |
@@ -30,13 +31,13 @@ cd paper
 latexmk -xelatex -halt-on-error -file-line-error -outdir=build main.tex
 ```
 
-正式成绩填写实际标准结果 generated/data/results_long.csv 与选择器，再生成表格。主模型跨表、跨域复用同一权重；iSAID 两种协议分别登记真实 eval_id 和 eval_protocol_id。协议未知的文献 iSAID 原值只在表注保留一次，不能跨两列居中或硬归类。禁止只手改生成 TeX 而不更新数据与生成器。Table 3、4 使用单栏；宽主表提前声明，实验章节末尾保留一次浮动边界，防止表格越过结论进入参考文献。栏底对齐与末页平衡由 LaTeX 自动处理。
+正式成绩填写实际标准结果 generated/data/results_long.csv 与选择器，再生成表格。主模型和两个原始基线均在两张表出现；跨表、跨域复用同一种子的一份权重。iSAID 两种协议分别登记真实 eval_id 和 eval_protocol_id。OpenEarthMap 使用 384 张非 xBD 验证图像的九类主指标。Avg. 严格对该表八域等权平均；缺项为 --，多种子先在种子内平均再汇总。协议未知的文献 iSAID 原值只在所属表注保留一次，协议列留 --，不能硬归类。禁止只手改生成 TeX 而不更新数据与生成器。核心消融与图文微调表使用单栏；两张宽主表提前声明，实验章节末尾保留一次浮动边界，防止表格越过结论进入参考文献。栏底对齐与末页平衡由 LaTeX 自动处理。
 
 ## 数据与核验索引
 
 - [figures/STYLE_GUIDE.md](figures/STYLE_GUIDE.md)：后续绘图统一规范，包含布局、配色、图标、留白、叠片、Block 层次及验收标准。
 
-- data/literature_results.csv：原报告数值与历史记录；当前 156 项选择见 data/comparison_audit_20261124.json。
+- data/literature_results.csv：原报告数值与历史记录；当前 167 项选择（含新增十一项 OpenEarthMap）见 data/comparison_audit_20261124.json。
 - notes/literature_fill_audit.md：来源 PDF／补充材料的页码与指纹；不再维护旧的填写清单。
 - data/protocol_evidence_20261124.json：已有代码核验记录，不作为逐仓库复现要求。
 - notes/experiment_config_snapshot.json：有效配置快照；notes/source_snapshot.json：源码、论文哈希及最新验证结果。

@@ -1,10 +1,10 @@
-# 实验与评测协议（2026-11-24）
+# 实验与评测协议（2026-12-01）
 
 ## 数据与权重选择
 
 实现标识 `reca-sam3-paper-ablation-v1`。RemoteCLIP中间层配置、提取与缓存已删除；默认Full设计不变，十个训练变体和两个评测基线已提供代码与配置。
 
-DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域评测。LoveDA 七类验证用于 checkpoint 选择，是开发域。其余 iSAID、Potsdam、Vaihingen、UAVid、UDD5、VDD 为目标域。消融重点展示 LoveDA、Potsdam、UAVid；LoveDA 不作为独立目标域证据。
+DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域评测。LoveDA 七类验证用于 checkpoint 选择，是开发域。其余 iSAID、Potsdam、Vaihingen、UAVid、UDD5、VDD 及 OpenEarthMap 为目标域。消融重点展示 LoveDA、Potsdam、UAVid；LoveDA 不作为独立目标域证据。
 
 每个变体在相同预算内按 LoveDA 七类 mIoU 选一份权重，用于该种子的全部域及不同表格。主模型只训练一次，在主表、核心消融、图文微调与逐类表中复用同一选择。禁止逐目标数据集挑最佳 checkpoint。
 
@@ -25,7 +25,7 @@ DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域
 
 图文微调表的 attention/attention 行即 Full；四组合不额外增加一个 Full。没有移位窗口或中间层引导消融。训练预算统一 batch 4、10000步、基础LR 1e-4、RemoteCLIP倍率0.01、500步预热与9500步相对余弦、梯度裁剪0.01。各消融外的增强、损失及融合保持相同。
 
-首轮按当前默认 seed 42 开展；正式多种子集合仍需预先锁定，各变体使用相同集合。单种子不写标准差，多种子使用样本标准差。当前没有登记完成的训练或测量。
+首轮按当前默认 seed 42 开展；正式多种子集合仍需预先锁定，各变体使用相同集合。单种子不写标准差，多种子使用样本标准差。仓库尚未登记正式 native 结果；服务器已完成实验需按所选权重补录。
 
 ## 两个原始 SAM3 基线
 
@@ -37,12 +37,14 @@ DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域
 
 ## 表格与溯源
 
-五张表均在实验章节引用。核心结构表7行，图文组合表4行，共10个不同训练变体；效率表包括两个基线、Full、单尺度、独立权重。LoveDA逐类表只使用本地三方法的相同评测选择。
+六张表均在实验章节引用。两张主表分别采用 RSKT 八域协议（DLRSD，iSAID 十五类）与 SegEarth 八域协议（384 张非 xBD OpenEarthMap，iSAID 十六类），均包含 Full 与两个原始基线。每表 Avg. 为八项 mIoU 的等权平均，缺项为 --；前表包含 DLRSD 源域，不视为纯目标域平均。多种子先计算各 seed 的八域平均，再汇总均值和样本标准差。核心结构表7行，图文组合表4行，共10个不同训练变体；效率表包括两个基线、Full、单尺度、独立权重。LoveDA逐类表只使用本地三方法的相同评测选择。
 
 正式填数要求实际 eval_id、seed、checkpoint SHA-256、数据划分与协议，且评测完整。文献与本地分区，不混算综合平均；原报告来源不改写。效率统一设备、精度、输入、提示数量、批量、预热、同步和缓存条件，在相同推理条件下实际测量。缺失值为 --，不是0。
 
 ## 比较与双协议结果选择
 
-文献引用、iSAID 两列与紧凑表注的展示统一遵循[comparison_policy.md](comparison_policy.md)，不在此重复维护。主表本地结果的 iSAID 选择键为 iSAID-15-IgnBG 与 iSAID-16-BG；标准结果仍为 eval_dataset=isaid，以不同 eval_protocol_id 区分，复用同一种子／权重。
+文献引用、两表各自的 iSAID 协议列与紧凑表注的展示统一遵循[comparison_policy.md](comparison_policy.md)，不在此重复维护。主表本地结果的 iSAID 选择键为 iSAID-15-IgnBG 与 iSAID-16-BG；标准结果仍为 eval_dataset=isaid，以不同 eval_protocol_id 区分，复用同一种子／权重。
 
-含背景验证入口已实现：configs/test/isaid_16_bg.py，背景参与前向，prediction_prob_threshold=0.5，background_prob_threshold=0.0；15类入口为isaid_15_ignbg.py，背景忽略。两种协议读取相同原始标签，采用各自固定映射。实际工程与实验任务只维护于[manuscript_status.md](manuscript_status.md)。
+OpenEarthMap 本地入口为 configs/test/openearthmap.py，protocol ID 为 openearthmap_wo_xbd_val384_native9_resize1008_v1；采用含背景九类主 miou，landcover8 仅为额外分组，不替代主表值。
+
+含背景验证入口已实现：configs/test/isaid_16_bg.py，背景参与前向，prediction_prob_threshold=0.8，background_prob_threshold=0.0；15类入口为isaid_15_ignbg.py，背景忽略。两种协议读取相同原始标签，采用各自固定映射。实际工程与实验任务只维护于[manuscript_status.md](manuscript_status.md)。

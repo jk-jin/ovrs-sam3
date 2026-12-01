@@ -1,7 +1,8 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "datasets": [
     "DLRSD",
+    "OpenEarthMap",
     "iSAID",
     "LoveDA",
     "Potsdam",
@@ -284,7 +285,8 @@
         "Vaihingen": "sclip_ov3_report_vaihingen",
         "UAVid": "sclip_ov3_report_uavid",
         "UDD5": "sclip_ov3_report_udd5",
-        "VDD": "sclip_ov3_report_vdd"
+        "VDD": "sclip_ov3_report_vdd",
+        "OpenEarthMap": "sclip_ov3_report_openearthmap"
       },
       "source_citekey": "liSegEarthOV3ExploringSAM2026",
       "reported_protocols": {
@@ -308,7 +310,8 @@
         "Vaihingen": "clear_ov3_report_vaihingen",
         "UAVid": "clear_ov3_report_uavid",
         "UDD5": "clear_ov3_report_udd5",
-        "VDD": "clear_ov3_report_vdd"
+        "VDD": "clear_ov3_report_vdd",
+        "OpenEarthMap": "clear_ov3_report_openearthmap"
       },
       "source_citekey": "liSegEarthOV3ExploringSAM2026",
       "reported_protocols": {
@@ -332,7 +335,8 @@
         "Vaihingen": "proxy_ov3_report_vaihingen",
         "UAVid": "proxy_ov3_report_uavid",
         "UDD5": "proxy_ov3_report_udd5",
-        "VDD": "proxy_ov3_report_vdd"
+        "VDD": "proxy_ov3_report_vdd",
+        "OpenEarthMap": "proxy_ov3_report_openearthmap"
       },
       "source_citekey": "liSegEarthOV3ExploringSAM2026",
       "reported_protocols": {
@@ -356,7 +360,8 @@
         "Vaihingen": "corr_ov3_report_vaihingen",
         "UAVid": "corr_ov3_report_uavid",
         "UDD5": "corr_ov3_report_udd5",
-        "VDD": "corr_ov3_report_vdd"
+        "VDD": "corr_ov3_report_vdd",
+        "OpenEarthMap": "corr_ov3_report_openearthmap"
       },
       "source_citekey": "liSegEarthOV3ExploringSAM2026",
       "reported_protocols": {
@@ -379,7 +384,8 @@
         "Vaihingen": "ov_cvpr_vaihingen",
         "UAVid": "ov_cvpr_uavid",
         "UDD5": "ov_cvpr_udd5",
-        "VDD": "ov_cvpr_vdd"
+        "VDD": "ov_cvpr_vdd",
+        "OpenEarthMap": "ov_original_openearthmap"
       },
       "adaptation_data": "None",
       "comparison_group": "Training-free",
@@ -404,7 +410,8 @@
         "Vaihingen": "coninfer_arxiv_v1_vaihingen",
         "UAVid": "coninfer_arxiv_v1_uavid",
         "UDD5": "coninfer_arxiv_v1_udd5",
-        "VDD": "coninfer_arxiv_v1_vdd"
+        "VDD": "coninfer_arxiv_v1_vdd",
+        "OpenEarthMap": "coninfer_arxiv_v1_openearthmap"
       },
       "source_citekey": "chen2026coninfercontextawareinferencetrainingfree",
       "reported_protocols": {
@@ -428,7 +435,8 @@
         "Vaihingen": "active_proc_reproduction_vaihingen",
         "UAVid": "active_proc_reproduction_uavid",
         "UDD5": "active_proc_reproduction_udd5",
-        "VDD": "active_proc_reproduction_vdd"
+        "VDD": "active_proc_reproduction_vdd",
+        "OpenEarthMap": "active_proc_reproduction_openearthmap"
       },
       "source_citekey": "songPromptCalibratedSAM32026",
       "reported_protocols": {
@@ -451,7 +459,8 @@
         "Vaihingen": "ov3_original_vaihingen",
         "UAVid": "ov3_original_uavid",
         "UDD5": "ov3_original_udd5",
-        "VDD": "ov3_original_vdd"
+        "VDD": "ov3_original_vdd",
+        "OpenEarthMap": "ov3_original_openearthmap"
       },
       "adaptation_data": "None",
       "comparison_group": "Training-free",
@@ -497,7 +506,8 @@
         "Vaihingen": "glop_rose_report_vaihingen",
         "UAVid": "glop_rose_report_uavid",
         "UDD5": "glop_rose_report_udd5",
-        "VDD": "glop_rose_report_vdd"
+        "VDD": "glop_rose_report_vdd",
+        "OpenEarthMap": "glop_rose_report_openearthmap"
       },
       "source_citekey": "songROSESAM3ResponseOrientedPrompt2026",
       "reported_protocols": {
@@ -520,7 +530,8 @@
         "Vaihingen": "proc_original_vaihingen",
         "UAVid": "proc_original_uavid",
         "UDD5": "proc_original_udd5",
-        "VDD": "proc_original_vdd"
+        "VDD": "proc_original_vdd",
+        "OpenEarthMap": "proc_original_openearthmap"
       },
       "adaptation_data": "None",
       "comparison_group": "Training-free",
@@ -545,7 +556,8 @@
         "Vaihingen": "rose_arxiv_v1_vaihingen",
         "UAVid": "rose_arxiv_v1_uavid",
         "UDD5": "rose_arxiv_v1_udd5",
-        "VDD": "rose_arxiv_v1_vdd"
+        "VDD": "rose_arxiv_v1_vdd",
+        "OpenEarthMap": "rose_arxiv_v1_openearthmap"
       },
       "source_citekey": "songROSESAM3ResponseOrientedPrompt2026",
       "reported_protocols": {
@@ -590,7 +602,8 @@
     "uavid": "UAVid",
     "udd": "UDD5",
     "udd5": "UDD5",
-    "vdd": "VDD"
+    "vdd": "VDD",
+    "openearthmap": "OpenEarthMap"
   },
   "ablation_datasets": [
     "LoveDA",
@@ -773,27 +786,100 @@
       "background": "background",
       "prediction_prob_threshold": 0.5,
       "filter_active": true
+    },
+    {
+      "dataset": "OpenEarthMap",
+      "role": "Target",
+      "classes": 9,
+      "prompts": 13,
+      "background": "background",
+      "prediction_prob_threshold": 0.0,
+      "filter_active": true,
+      "samples": 384,
+      "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1"
     }
   ],
   "comparison_tables": [
     {
       "file": "main_rskt8.tex",
-      "caption": "Semantic segmentation results on eight remote sensing datasets (mIoU, \\%).",
+      "caption": "Comparison under the RSKT-Seg evaluation protocol (mIoU, \\%).",
       "label": "tab:main_rskt8",
-      "rows": "main_rows",
+      "row_ids": [
+        "scan_dlrsd_large",
+        "san_dlrsd_large",
+        "sed_dlrsd_large",
+        "cat_seg_dlrsd_large",
+        "ovrs_dlrsd_large",
+        "gsnet_dlrsd_large",
+        "rskt_seg_dlrsd_large",
+        "pi_seg_dlrsd_vitl",
+        "ugdm_dlrsd",
+        "sky_cvpr2025",
+        "full",
+        "semantic_only",
+        "semantic_presence"
+      ],
+      "datasets": [
+        "DLRSD",
+        "iSAID",
+        "LoveDA",
+        "Potsdam",
+        "Vaihingen",
+        "UAVid",
+        "UDD5",
+        "VDD"
+      ],
+      "isaid_protocol": "15-IgnBG",
       "data_header": "\\shortstack{Adaptation\\\\data}",
-      "note": "Literature results are taken from the cited papers. SCAN, SAN, SED, CAT-Seg, OVRS and GSNet use the results reported by RSKT-Seg~\\cite{liExploringEfficientOpenVocabulary2026}; SCLIP, ClearCLIP, ProxyCLIP and CorrCLIP use SegEarth-OV3~\\cite{liSegEarthOV3ExploringSAM2026}. ActiveSAM uses the reproduction in ProC-SAM3~\\cite{songPromptCalibratedSAM32026}; GLoP-SAM3 is quoted from ROSE-SAM3~\\cite{songROSESAM3ResponseOrientedPrompt2026}. IgnBG: background ignored; BG: background included. --: not reported."
+      "note": "Literature values follow the cited sources. SCAN, SAN, SED, CAT-Seg, OVRS and GSNet use the DLRSD results reported by RSKT-Seg~\\cite{liExploringEfficientOpenVocabulary2026}. Avg.: arithmetic mean over all eight dataset scores, including the DLRSD source domain; -- if any score is missing. IgnBG: ground-truth background pixels ignored. The two original SAM 3 baselines use no adaptation data."
+    },
+    {
+      "file": "main_segearth8.tex",
+      "caption": "Comparison under the SegEarth-OV evaluation protocol (mIoU, \\%).",
+      "label": "tab:main_segearth8",
+      "row_ids": [
+        "sclip_ov3_report",
+        "clear_ov3_report",
+        "proxy_ov3_report",
+        "corr_ov3_report",
+        "ov_original",
+        "coninfer_arxiv_v1",
+        "active_proc_reproduction",
+        "ov3_original",
+        "rsgp_arxiv_v1",
+        "glop_rose_report",
+        "proc_original",
+        "rose_arxiv_v1",
+        "semantic_only",
+        "semantic_presence",
+        "full"
+      ],
+      "datasets": [
+        "OpenEarthMap",
+        "iSAID",
+        "LoveDA",
+        "Potsdam",
+        "Vaihingen",
+        "UAVid",
+        "UDD5",
+        "VDD"
+      ],
+      "isaid_protocol": "16-BG",
+      "data_header": "\\shortstack{Adaptation\\\\data}",
+      "note": "Literature values follow the cited sources. SCLIP, ClearCLIP, ProxyCLIP and CorrCLIP use SegEarth-OV3~\\cite{liSegEarthOV3ExploringSAM2026}; ActiveSAM uses the reproduction in ProC-SAM3~\\cite{songPromptCalibratedSAM32026}; GLoP-SAM3 is quoted from ROSE-SAM3~\\cite{songROSESAM3ResponseOrientedPrompt2026}. Avg.: arithmetic mean over all eight dataset scores; -- if any score is missing. BG: background included. ReCA-SAM3 is adapted on DLRSD; its placement in this protocol does not imply training-free operation."
     }
   ],
   "comparison_protocol_policy": {
-    "literature": "Retain source-reported values; current external code is not an inclusion gate. Unknown protocols remain unassigned.",
+    "literature": "Retain each selected source row; no cross-source per-dataset score selection.",
     "isaid_native_selection_keys": [
       "iSAID-15-IgnBG",
       "iSAID-16-BG"
     ],
     "isaid_same_checkpoint": true,
     "uavid_native_classes": 7,
-    "isaid_unknown_display": "Two independent -- cells; preserve the original score once in a named reference note below the table.",
-    "display_annotation_evidence": "Known protocol metadata stay in the source records. The paper omits UAVid protocol superscripts and unresolved-label markers; it retains iSAID column labels and a compact unassigned-score note."
+    "isaid_unknown_display": "Leave the protocol-specific cell empty and retain the original score once in that table note.",
+    "average": "Equal-weight arithmetic mean over exactly eight displayed numeric dataset cells; incomplete rows show --. Native: average per seed across datasets before computing mean and sample standard deviation.",
+    "cross_table_weights": "Full and both original baselines use one checkpoint per method/seed across both protocols.",
+    "openearthmap_native": "384 non-xBD validation images; use native nine-class miou (background plus eight land-cover classes), not the landcover8 subgroup."
   }
 }

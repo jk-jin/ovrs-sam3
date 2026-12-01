@@ -59,6 +59,27 @@ class RendererBoundaries(unittest.TestCase):
         r['class_names']=json.dumps(names);r['per_class']=json.dumps([dict(class_id=i,class_name=n,iou=0,union=0) for i,n in enumerate(names)])
         with self.assertRaises(m.DataError):resolve()
 
+    def test_openearthmap_requires_complete_native_nine_class_run(self):
+        names=['background','bareland','grass','paved surface','road','tree','water','cropland','building']
+        record=dict(source='native',record_type='single_run',role='evaluation',status='completed',
+            is_full='true',result_path='/tmp/synthetic/result.json',seed='42',evaluated_samples='384',
+            expected_samples='384',checkpoint_sha256='a'*64,method_id='reca_sam3',variant_id='full',
+            training_dataset='dlrsd',eval_dataset='openearthmap',eval_protocol_id='native9',eval_split='val',
+            miou_fraction='0.5',class_names=json.dumps(names),
+            per_class=json.dumps([dict(class_id=i,class_name=n,iou=0.5,union=1) for i,n in enumerate(names)]))
+        selector=dict(eval_ids=['oem'],expected_seeds=[42],checkpoint_sha256_by_seed={'42':'a'*64},
+                      eval_protocol_id='native9',eval_split='val')
+        config=dict(training_dataset='dlrsd',dataset_aliases={'openearthmap':'OpenEarthMap'},native_decimals=2,std_ddof=1)
+        row=dict(method_id='reca_sam3',variant_id='full')
+        def resolve():return m.native_value(selector,{'oem':record},row,'OpenEarthMap',config)
+        self.assertEqual(resolve(),('50.00',50.0))
+        record['evaluated_samples']=record['expected_samples']='500'
+        with self.assertRaises(m.DataError):resolve()
+        record['evaluated_samples']=record['expected_samples']='384'
+        record['class_names']=json.dumps(names[1:])
+        record['per_class']=json.dumps([dict(class_id=i,class_name=n) for i,n in enumerate(names[1:])])
+        with self.assertRaises(m.DataError):resolve()
+
     def test_original_sam3_has_no_adaptation_source(self):
         h='e'*64
         r=dict(eval_id='e',source='native',record_type='single_run',role='evaluation',status='completed',
@@ -93,7 +114,7 @@ class RendererBoundaries(unittest.TestCase):
             args=SimpleNamespace(spec=paper/'data/table_spec.json',literature=paper/'data/literature_results.csv',
                                  native=Path(d)/'absent.csv',output=Path(d)/'tables',draft=True)
             m.build(args)
-            expected={'main_rskt8.tex','loveda_per_class.tex',
+            expected={'main_rskt8.tex','main_segearth8.tex','loveda_per_class.tex',
                       'ablation_core.tex','ablation_freeze.tex','efficiency.tex'}
             self.assertEqual({p.name for p in args.output.glob('*.tex')},expected)
             for p in args.output.glob('*.tex'):
@@ -105,13 +126,14 @@ class RendererBoundaries(unittest.TestCase):
             self.assertIn('GSNet',main)
             self.assertIn('Training on remote sensing segmentation data',main)
             self.assertIn('Training-free',main)
-            self.assertIn('GLoP-SAM3 is quoted from ROSE-SAM3',main)
+            self.assertIn('GLoP-SAM3 is quoted from ROSE-SAM3',(args.output/'main_segearth8.tex').read_text())
             self.assertNotIn('GFMR',main)
             self.assertNotIn('VLex',main)
             self.assertNotIn('ConceptSeg',main)
             self.assertNotIn('Target\\\\avg.',main)
             self.assertIn(r'iSAID\\15 cls.\\IgnBG',main)
-            self.assertIn(r'iSAID\\16 cls.\\BG',main)
+            self.assertNotIn(r'iSAID\\16 cls.\\BG',main)
+            self.assertIn(r'iSAID\\16 cls.\\BG',(args.output/'main_segearth8.tex').read_text())
             self.assertIn(r'\multicolumn{11}',main)
             self.assertNotIn(r'$^{',main)
             core=(args.output/'ablation_core.tex').read_text()
@@ -127,56 +149,87 @@ class RendererBoundaries(unittest.TestCase):
         audit=json.loads((paper/'data/comparison_audit_20261124.json').read_text())
         config=json.loads((paper/'data/table_spec.json').read_text())
         selected={rid for r in config['main_rows'] for rid in r.get('literature_record_ids',{}).values()}
-        self.assertEqual(len(selected),156)
+        self.assertEqual(len(selected),167)
         self.assertEqual({r['result_id'] for r in audit['records']},selected)
         sources=m.read_literature(paper/'data/literature_results.csv')
         for r in audit['records']:
             self.assertEqual(r['value'],sources[r['result_id']]['value'])
             self.assertEqual(r['protocol_status'],sources[r['result_id']]['protocol_status'])
 
-    def test_comparison_protocol_columns_preserve_reported_values(self):
+    def test_protocol_specific_cells_and_complete_averages(self):
         paper=Path(__file__).resolve().parents[1]
         config=json.loads((paper/'data/table_spec.json').read_text())
         records=m.read_literature(paper/'data/literature_results.csv')
+        first,second=config['comparison_tables']
         row=next(r for r in config['main_rows'] if r['row_id']=='rskt_seg_dlrsd_large')
-        cells=m.comparison_cells(row,records,{},config,[])
-        self.assertEqual(cells[1:3],['54.32','--'])
-        self.assertEqual(cells[6],'25.72')
-        row=dict(row,reported_protocols={'iSAID':'16-BG','UAVid':7})
-        cells=m.comparison_cells(row,records,{},config,[])
-        self.assertEqual(cells[1:3],['--','54.32'])
-        self.assertEqual(cells[6],'25.72')
+        cells=m.comparison_cells(row,records,{},config,[],first)
+        self.assertEqual(len(cells),9)
+        self.assertEqual(cells[1],'54.32')
+        self.assertEqual(cells[-1],'46.21')
+        row=next(r for r in config['main_rows'] if r['row_id']=='ov3_original')
+        cells=m.comparison_cells(row,records,{},config,[],second)
+        self.assertEqual(cells[:2],['42.9','27.6'])
+        self.assertEqual(cells[-1],'53.42')
+        row=dict(row,reported_protocols={'iSAID':'15-IgnBG'})
+        cells=m.comparison_cells(row,records,{},config,[],second)
+        self.assertEqual(cells[1],'--');self.assertEqual(cells[-1],'--')
         row['reported_protocols']={}
-        cells=m.comparison_cells(row,records,{},config,[])
-        self.assertEqual(cells[1:3],['--','--'])
         note=m.isaid_reference_note([row],records,{},config)
-        self.assertIn('RSKT-Seg: 54.32',note)
-        self.assertEqual((' & '.join(cells)+note).count('54.32'),1)
-        self.assertEqual(cells[6],'25.72')
+        self.assertIn('SegEarth-OV3: 27.6',note)
         row['reported_protocols']={'iSAID':'guessed'}
-        with self.assertRaises(m.DataError):m.comparison_cells(row,records,{},config,[])
-        full=next(r for r in config['main_rows'] if r['row_id']=='full')
-        missing=[]
-        self.assertEqual(m.comparison_cells(full,records,{},config,missing)[1:3],['--','--'])
-        self.assertEqual({r['dataset'] for r in missing if r['dataset'].startswith('iSAID')},
-                         {'iSAID-15-IgnBG','iSAID-16-BG'})
+        with self.assertRaises(m.DataError):m.comparison_cells(row,records,{},config,[],second)
+        row=next(r for r in config['main_rows'] if r['row_id']=='rsgp_arxiv_v1')
+        cells=m.comparison_cells(row,records,{},config,[],second)
+        self.assertEqual(cells[0],'--');self.assertEqual(cells[-1],'--')
 
-    def test_every_main_row_has_two_independent_isaid_cells(self):
+    def test_both_tables_include_three_local_methods_and_fixed_width(self):
         paper=Path(__file__).resolve().parents[1]
         config=json.loads((paper/'data/table_spec.json').read_text())
         records=m.read_literature(paper/'data/literature_results.csv')
-        for row in config['main_rows']:
-            cells=m.comparison_cells(row,records,{},config,[])
-            self.assertEqual(len(cells),9,row['row_id'])
-            self.assertNotIn(r'\multicolumn',' & '.join(cells),row['row_id'])
-        note=m.isaid_reference_note(config['main_rows'],records,{},config)
-        for name,value in [('Pi-Seg','53.50'),('UGDMoE','54.38'),('SkySense-O','43.92'),
-                           ('ConInfer','20.08'),('GLoP-SAM3','28.00')]:
-            self.assertEqual(note.count(f'{name}: {value}'),1)
-        main=(paper/'tables/main_rskt8.tex').read_text()
-        rows=[line for line in main.splitlines() if ' & ' in line and not line.startswith('Method &')]
-        self.assertEqual(len(rows),25)
-        self.assertTrue(all(line.count(' & ')==10 for line in rows))
+        registry={r['row_id']:r for r in config['main_rows']}
+        for layout,count in zip(config['comparison_tables'],[13,15]):
+            self.assertEqual(len(layout['row_ids']),count)
+            self.assertTrue({'full','semantic_only','semantic_presence'} <= set(layout['row_ids']))
+            for rid in layout['row_ids']:
+                cells=m.comparison_cells(registry[rid],records,{},config,[],layout)
+                self.assertEqual(len(cells),9)
+                self.assertNotIn(r'\multicolumn',' & '.join(cells))
+            content=(paper/'tables'/layout['file']).read_text()
+            rows=[line for line in content.splitlines() if ' & ' in line and not line.startswith('Method &')]
+            self.assertEqual(len(rows),count)
+            self.assertTrue(all(line.count(' & ')==10 for line in rows))
+            self.assertIn('Avg.',content)
+        second=(paper/'tables/main_segearth8.tex').read_text()
+        self.assertIn('OpenEarth',second)
+        self.assertNotIn(' & DLRSD & '+r'\shortstack{iSAID',second)
+        for name in ['SAM 3 Semantic-only',r'SAM 3 Semantic $\times$ Presence','ReCA-SAM3']:
+            self.assertIn(name,second)
+
+    def test_native_average_is_computed_per_seed_before_standard_deviation(self):
+        paper=Path(__file__).resolve().parents[1]
+        config=json.loads((paper/'data/table_spec.json').read_text())
+        row=next(r for r in config['main_rows'] if r['row_id']=='full')
+        layout=config['comparison_tables'][0]
+        names=config['per_class_names'];records={}
+        for index,dataset in enumerate(layout['datasets']):
+            key='iSAID-15-IgnBG' if dataset=='iSAID' else dataset
+            ids=[]
+            for seed in [1,2]:
+                rid=f'{dataset}-{seed}';ids.append(rid)
+                score=0.2 if (index<4)==(seed==1) else 0.8
+                records[rid]=dict(source='native',record_type='single_run',role='evaluation',status='completed',
+                    is_full='true',result_path='/tmp/synthetic/result.json',seed=str(seed),evaluated_samples='2',
+                    expected_samples='2',checkpoint_sha256=str(seed)*64,method_id='reca_sam3',variant_id='full',
+                    training_dataset='dlrsd',eval_dataset=dataset.lower(),eval_protocol_id=key,eval_split='val',
+                    miou_fraction=str(score),class_names=json.dumps(names),
+                    per_class=json.dumps([dict(class_id=i,class_name=n,iou=score,union=1) for i,n in enumerate(names)]))
+            row['native_selection'][key]=dict(eval_ids=ids,expected_seeds=[1,2],
+                checkpoint_sha256_by_seed={'1':'1'*64,'2':'2'*64},eval_protocol_id=key,eval_split='val')
+        result=m.comparison_cells(row,{},records,config,[],layout)
+        self.assertEqual(result[-1],r'50.00 $\pm$ 0.00')
+        self.assertIn(r'$\pm$ 42.43',result[0])
+        row['native_selection'].pop('VDD')
+        self.assertEqual(m.comparison_cells(row,{},records,config,[],layout)[-1],'--')
 
     def test_isaid_dual_protocol_reuses_weights_but_not_protocol_id(self):
         paper=Path(__file__).resolve().parents[1]
@@ -206,7 +259,7 @@ class RendererBoundaries(unittest.TestCase):
         self.assertEqual(len(config['freeze_rows']),4)
         self.assertEqual(len(config['ablation_rows']),7)
         chapter=(paper/'sections/experiments.tex').read_text()
-        for name in ('main_rskt8','loveda_per_class','ablation_core','ablation_freeze','efficiency'):
+        for name in ('main_rskt8','main_segearth8','loveda_per_class','ablation_core','ablation_freeze','efficiency'):
             self.assertIn('\\input{tables/'+name+'}',chapter)
         self.assertNotIn('tab:dataset_protocol',chapter)
         self.assertNotIn('2e-6',chapter)

@@ -1,10 +1,11 @@
-% Queue the wide comparison table before the section heading so it can share the first experiment page.
+% Queue both wide protocol comparisons before the section heading.
 \input{tables/main_rskt8}
+\input{tables/main_segearth8}
 \section{实验}
 \subsection{数据集与评价指标}
-本文采用 RSKT-Seg 的八数据集评测集合：DLRSD、iSAID、LoveDA、Potsdam、Vaihingen、UAVid、UDD5 和 VDD~\cite{liExploringEfficientOpenVocabulary2026}。DLRSD 保留 OVRSISBench 发布包中的 5601 张训练图像与 1401 张验证图像，分别用于单源监督适配与源域评测。LoveDA 验证集用于模型选择，作为开发域；其余六个数据集用于目标域评测。
+本文采用两套八数据集评测集合。RSKT-Seg 协议包括 DLRSD、iSAID、LoveDA、Potsdam、Vaihingen、UAVid、UDD5 和 VDD~\cite{liExploringEfficientOpenVocabulary2026}；SegEarth-OV 协议以 OpenEarthMap 替换 DLRSD，其余七个数据集保持不变~\cite{liSegEarthOVTrainingFreeOpenVocabulary2025,liSegEarthOV3ExploringSAM2026}。DLRSD 保留 OVRSISBench 发布包中的 5601 张训练图像与 1401 张验证图像，分别用于单源监督适配与源域评测。OpenEarthMap 使用官方验证集中排除 xBD 后的 384 张图像。LoveDA 验证集用于模型选择，作为开发域；其余数据集用于目标域评测。
 
-LoveDA 采用含背景的七类评测；UAVid 将 moving car 与 static car 合并为 car，采用七类评测。iSAID 分别报告忽略真实背景像素的十五类 mIoU（IgnBG）和包含背景的十六类 mIoU（BG）。主要指标为平均交并比（mIoU），并保存平均类别准确率（mAcc）与逐类交并比（IoU）。
+LoveDA 采用含背景的七类评测；UAVid 将 moving car 与 static car 合并为 car，采用七类评测。RSKT-Seg 协议的 iSAID 忽略真实背景像素，报告十五类 mIoU（IgnBG）；SegEarth-OV 协议保留背景，报告十六类 mIoU（BG）。本地 OpenEarthMap 统计背景与八个地表覆盖类别的九类主指标。主要指标为平均交并比（mIoU），并保存平均类别准确率（mAcc）与逐类交并比（IoU）。各表的 Avg. 对该表八个数据集的 mIoU 等权平均，仅在八项成绩齐全时填写；前一协议的平均值包含 DLRSD 源域表现，两表平均值不作直接横向比较。
 
 \subsection{实现细节}
 SAM 3 输入为 1008×1008，RemoteCLIP 输入为 504×504；每个文本提示使用 64 个固定模板。提示条件特征从 72×72 下采样至 36×36，经过两个聚合块。每块先在同一空间位置沿完整提示集合执行类间注意力，再并行计算 36×36、24×24 和 12×12 三个尺度的类内注意力。各分支均使用 12×12 普通窗口，窗口数依次为 9、4 和 1，最小尺度覆盖全图。同一块的三尺度分支共享注意力参数，不同块分别学习参数；三路更新对齐至 36×36 后，以每块独立学习的三个 Softmax 权重融合并残差更新特征。三个尺度融合标量从零初始化，对应初始等权，并在该块的全部提示与空间位置间共用。类内注意力保留 SAM 3 FPN 引导，RemoteCLIP 的最终稠密特征与模板分数经 score embedding 提供语义引导。语义引导仅参与查询和键，聚合仅更新条件特征。注意力使用八个头与 0.1 dropout，最终在 72×72 上执行一次 256 通道单方向语义--细节融合（SDF），提示解码分块大小为 4。
@@ -13,10 +14,12 @@ SAM 3 特征提取、提示编码、条件编码器、Pixel Decoder 与分割头
 
 主分割二元交叉熵（BCE）先对每图每提示的有效像素平均，再分别平均存在与不存在提示，默认组权重为 0.8 与 0.2。Dice 权重为零。蒸馏采用冻结 SAM 3 教师的软概率，仅监督存在提示的有效标注像素，固定权重为 0.5；教师解码仅在训练需要蒸馏时执行，评测只运行学生路径。
 
-各训练变体按 LoveDA 七类 mIoU 选择一份权重，用于全部数据集与表格。各变体使用相同随机种子集合；多种子结果报告均值与样本标准差。验证图像统一缩放至 1008×1008，关闭测试时增强，同一数据集固定类别提示与后处理阈值。同义提示按语义类别逐像素取最大值合并；有背景的数据集执行低概率过滤。iSAID 两种评测复用同一方法及种子的权重。
+各训练变体按 LoveDA 七类 mIoU 选择一份权重，用于全部数据集、两套协议与表格。各变体使用相同随机种子集合；多种子结果报告均值与样本标准差。跨数据集平均先在每个种子内计算，再汇总种子间均值与样本标准差。验证图像统一缩放至 1008×1008，关闭测试时增强，同一数据集固定类别提示与后处理阈值。同义提示按语义类别逐像素取最大值合并；有背景的数据集执行低概率过滤。iSAID 两种评测复用同一方法及种子的权重。
 
 \subsection{与现有方法的比较}
-表~\ref{tab:main_rskt8} 按是否使用遥感分割标注训练分为 Training on remote sensing segmentation data 和 Training-free 两组。ReCA-SAM3 使用 DLRSD 适配，归入前组；两个原始 SAM 3 基线归入后组。Semantic-only 输出原始语义概率；Semantic $\times$ Presence 将每个提示的语义概率乘以对应的 presence 概率，不融合实例掩码。两个基线使用相同的原始 SAM 3 预训练权重。
+表~\ref{tab:main_rskt8} 按 RSKT-Seg 协议比较使用遥感分割标注训练的方法，表~\ref{tab:main_segearth8} 按 SegEarth-OV 协议比较免训练方法。两张表均纳入 ReCA-SAM3 及两个原始 SAM 3 基线，并在表内区分 Training on remote sensing segmentation data 与 Training-free。ReCA-SAM3 始终使用 DLRSD 监督适配的同一权重，其在后一协议下的结果不代表免训练设置。
+
+Semantic-only 输出原始语义概率；Semantic $\times$ Presence 将每个提示的语义概率乘以对应的 presence 概率，不融合实例掩码。两个基线使用相同的原始 SAM 3 预训练权重。相同数据集与协议的本地结果跨表复用，iSAID 两种协议分别验证。
 
 训练组优先采用 DLRSD 单源设置，其他训练数据在表中列明。文献成绩直接采用所引来源的报告值，转引及第三方复现的数据来源在表注中集中说明。
 

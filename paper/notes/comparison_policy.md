@@ -10,27 +10,33 @@
 - 同一行保留选定来源与模型设置，不跨论文逐列挑数；支持 DLRSD 的训练方法采用 DLRSD 设置，SkySense-O 保留 Sky-SA。数值、引用键及来源记录不因精简文字改写。
 - 来源版本、表号、页码、指纹及已有评测元数据继续保存在 data/literature_results.csv 和现有审计文件。正文与表注只呈现关键引用，不重复解释外部评测差异。
 
-## 主表展示
+## 两套协议表
 
 | 项目 | 约定 |
 | --- | --- |
-| 分组 | Training on remote sensing segmentation data / Training-free；ReCA-SAM3 属于前者 |
-| 本地方法 | ReCA-SAM3、SAM 3 Semantic-only、SAM 3 Semantic × Presence |
-| iSAID | 每行保留两个独立格：15 cls. / IgnBG 与 16 cls. / BG；表注仅解释背景是否计入 |
-| 未分类 iSAID | 两格保留 --，原值按方法名在一条紧凑参考注中列一次，不跨列居中或猜测归类 |
-| UAVid | 文献原值同列展示，不添加 7／8／u 协议上标；本地七类评测设置只在实验设置说明一次 |
-| 其他标记 | 删除来源字母、未解决标签对齐的 † 和重复的 Source／Dev. 表头；来源与元数据仍保留在记录中 |
+| RSKT 协议表 | main_rskt8.tex：DLRSD、iSAID、LoveDA、Potsdam、Vaihingen、UAVid、UDD5、VDD；iSAID 为十五类 IgnBG |
+| SegEarth 协议表 | main_segearth8.tex：以 OpenEarthMap 替换 DLRSD，其余七域相同；iSAID 为含背景十六类 BG |
+| 表内分组 | Training on remote sensing segmentation data / Training-free；ReCA-SAM3 始终属于前者，使用何种评测协议不改变训练属性 |
+| 本地方法 | 两张表均包含 ReCA-SAM3、SAM 3 Semantic-only、SAM 3 Semantic × Presence；从同一 main_rows 注册表选择，不复制结果选择器 |
+| 平均值 | 每表最后一列 Avg.，严格对八项数据集 mIoU 等权平均、保留两位小数；缺项或 iSAID 口径未归类则为 --，不对剩余项求均值 |
+| 多种子平均 | 先为每个种子计算八域平均，再汇总均值与样本标准差；不能平均各域标准差 |
+| iSAID | 每张表仅展示对应的一个协议；不同真实协议使用各自 eval_id，不能换算或重复引用同一成绩 |
+| 未分类 iSAID | 协议列保留 --，原值按方法名在所属表的一条紧凑参考注中列一次，不按训练属性猜测归类 |
+| OpenEarthMap | 本地使用排除 xBD 后的 384 张验证图像，主指标为背景加八类地表覆盖的九类 mIoU；landcover8 分组不替代主指标 |
+| UAVid | 文献原值同列展示，不添加 7／8／u 协议上标；本地七类设置在实验说明集中交代 |
 | 缺失值 | -- 表示未报告，不估算、换算或填零 |
 
-本地 iSAID 双协议仍使用同一方法／种子的同一权重及不同真实 eval_protocol_id；不能把一个评测结果重复填入两格。本地验证规则由 evaluation_protocol.md 维护。
+Full 在两张表、所有数据集与消融中使用同一种子的一份权重；两个原始基线也跨表复用同一原始 SAM3 权重。训练协议 Avg. 包含 DLRSD 源域，不称纯跨域泛化成绩；两表 Avg. 不作直接横向比较。文献平均值从各表实际展示的八个数值重新计算，不照抄可能采用不同子集的原报告均值。现有文献逐域原值保持不变。
+
+OpenEarthMap 数值从各行既定来源的同一版本、同一表补入。RSGPNet 原文 Table II 仅报告四域，因此其 OEM 格仍为 --；不将 ROSE-SAM3 Table I 的另一条复现行 41.9 拼入原文行。新增十一项的 PDF 页码、SHA-256 与逐格来源记录在 literature_results.csv 和当前审计中。
 
 ## 生成与排版
 
-1. 修改 data/table_spec.json 与 scripts/build_experiment_tables.py 后重新生成，不能只手改 tables/*.tex。保持二十五个主表数据行、每行十一格及全部已有数值。
-2. 表题交代比较对象、指标和单位；表注只保留必要缩写、缺失值和数据来源。训练预算、模型选择、权重复用等在实验设置统一交代，不在每张表重复。
-3. 主对比与 LoveDA 逐类表使用跨栏 table*；Table 3 核心消融、Table 4 图文微调和效率表使用单栏 table。按单栏宽度换行表项，不整体缩放成难读的小字。
-4. 宽主表在实验文件开头提前声明，让其与实验设置同页；实验章节末尾保留一次 FloatBarrier，确保全部实验表先于结论和参考文献。不要取消全部浮动边界，也不在每个小节或每张表后强制清空。使用 flushbottom 对齐栏底、flushend 平衡末页；编译后同时检查图表归属、单栏表、iSAID 对齐及留白。
-5. 本地未测成绩和开销保持 --；Full 的跨表选择与实际来源校验继续保留。核验结果集中于 source_snapshot.json 和 review.md。
+1. 修改 data/table_spec.json 与 scripts/build_experiment_tables.py 后重新生成，不能只手改 tables/*.tex。schema_version=3；注册表二十五种方法，RSKT 表十三行、SegEarth 表十五行，每行十一格（方法、训练数据、八域、平均值）。三个本地方法跨两表出现。
+2. 表题交代评测协议、指标和单位；表注仅保留必要缩写、平均规则和来源。训练与模型选择在实验设置说明。
+3. 两张主对比与 LoveDA 逐类表使用跨栏 table*；核心消融、图文微调和效率表使用单栏 table。新增主表后表号由 LaTeX 自动更新，文档优先用标签或内容名称引用，不缩小整表字号来挤版。
+4. 两张宽主表在实验文件开头提前声明；实验章节末尾保留一次 FloatBarrier，确保全部实验表先于结论与参考文献。不在每个小节或每张表后强制清空。保留 flushbottom 和 flushend，编译后检查两套协议表、单栏表、iSAID 对齐及留白。
+5. 本地未测成绩和开销保持 --；权重、种子与跨表选择校验保留。实际核验记录在 source_snapshot.json 和 review.md。
 
 ## 排除方法与 Zotero
 

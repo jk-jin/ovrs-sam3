@@ -7,7 +7,7 @@ python paper/scripts/test_build_experiment_tables.py
 python paper/scripts/build_experiment_tables.py --draft
 ```
 
-输入为 `paper/data/table_spec.json`、文献 CSV 和真实标准结果汇总 `paper/generated/data/results_long.csv`。生成两组八域主比较、LoveDA逐类、核心消融、编码器微调和效率五张表。原数据协议表不再生成。所有未测量的本地单元格为 `--`；文献选择与来源以comparison_audit_20261124.json为准；历史数值记录保留。
+输入为 `paper/data/table_spec.json`（schema_version=3）、文献 CSV 和真实标准结果汇总 `paper/generated/data/results_long.csv`。生成两张独立八域主比较、LoveDA逐类、核心消融、编码器微调和效率共六张表。RSKT 表使用 DLRSD 与 iSAID 十五类；SegEarth 表使用 OpenEarthMap 与 iSAID 十六类。两张表均含 Full 和两个原始 SAM3 基线，并各有 Avg. 列。原数据协议表不再生成。所有未测量的本地单元格为 `--`；文献选择与来源以comparison_audit_20261124.json为准；历史数值记录保留。
 
 ## 选择真实结果
 
@@ -17,6 +17,9 @@ python paper/scripts/build_experiment_tables.py --draft
 - `core_parameter_selection`、`freeze_parameter_selection` 和 `efficiency_selection` 绑定实际标准结果 JSON 中已有的测量。选择器包括 eval_id、checkpoint_sha256、json_path 和 display_scale；不臆造效率 schema，不自动填写零值。
 - `Trainable (M)` 填每个变体实际可更新的参数元素数，单位为百万。计入聚合、score embedding、SDF 和未冻结的 RemoteCLIP 参数，排除冻结 SAM 3／教师；共享参数去重。当前 RemoteCLIP attention 微调只更新 Q/V 和位置参数，融合 QKV 张量的 K 部分被梯度屏蔽，统计时应排除该部分，不能简单把整个 `requires_grad=True` 张量都计入。此数值不是模型总参数量或显存占用。
 - iSAID 本地选择键为 `iSAID-15-IgnBG` 与 `iSAID-16-BG`，每方法／种子同一权重、不同协议 ID；真实结果的 eval_dataset 仍为 isaid。
+- OpenEarthMap 本地选择键为 `OpenEarthMap`，eval_dataset 为 openearthmap；选择 384 张非 xBD 验证图像的九类主 miou，不使用 landcover8 分组替代。
+- `comparison_tables[].row_ids` 从唯一 `main_rows` 注册表选行；`datasets` 固定每表八域，`isaid_protocol` 选择唯一 iSAID 列。三个本地行共用选择器，Full 始终归为训练方法。
+- Avg. 仅在八项协议成绩均有数值时等权计算；缺项不求部分平均。多种子先计算各 seed 的八域平均，再计算均值与样本标准差。
 - `dataset_protocols` 是当前配置的人工核对快照，配置改变后须同步核对类别、提示数量与阈值。
 
 所有训练变体及两个仅评测基线的 ID 见 `paper/data/experiment_plan.csv`。十个训练变体及对应模型路径均已实现；实际命令见 docs/experiment_suites.md。计划 CSV 不代表实验已经运行，只有真实标准结果可填数。
@@ -29,8 +32,8 @@ python paper/scripts/build_experiment_tables.py --draft
 
 ## 排版约束
 
-方法原文引用保留在行名后，实际转引来源在主表短注中分组引用；不生成来源字母、UAVid 协议上标或未解决标签标记。其余表注仅保留必要定义和单位，避免重复实验设置。核心消融和图文微调使用单栏 table，主对比与逐类表保留跨栏 table*。
+方法原文引用保留在行名后，实际转引来源在主表短注中分组引用；不生成来源字母、UAVid 协议上标或未解决标签标记。其余表注仅保留必要定义和单位，避免重复实验设置。核心消融和图文微调使用单栏 table，两张主对比与逐类表保留跨栏 table*。
 
-主表每个数据行固定十一格，iSAID 必须有两个独立格。协议未知时两格为 --，由生成器将原报告值按方法名在表下注释仅列一次；数据行不能使用跨列居中。调整后重新生成并目检 PDF；详见[比较规则](../notes/comparison_policy.md)。已完成事项不在本文件累积，实际待办见[当前状态](../notes/manuscript_status.md)。
+两张主表每个数据行固定十一格，其中 iSAID 各占一格，最后一格为 Avg.。协议未知或不属于该表时为 --，未归类原报告值按方法名在所属表注仅列一次；数据行不跨列居中。调整后重新生成并目检 PDF，详见[比较规则](../notes/comparison_policy.md)。实际待办见[当前状态](../notes/manuscript_status.md)。
 
 实验章节末尾的 `FloatBarrier` 用于阻止实验表进入结论和参考文献；跨栏主表在实验文件开头提前声明以减轻章末积压。不要将“减少留白”解释为删除全部章节边界。

@@ -11,6 +11,15 @@
 | SegEarth-OV CVPR | https://openaccess.thecvf.com/content/CVPR2025/papers/Li_SegEarth-OV_Towards_Training-Free_Open-Vocabulary_Segmentation_for_Remote_Sensing_Images_CVPR_2025_paper.pdf | 944eb077fe1c7fbd570b7abc1a5369b1b896698bf8577e57ecc8e6207d2ddc71 | PDF p.6/印刷10550 Table1 |
 | SegEarth-OV CVPR supplement | https://openaccess.thecvf.com/content/CVPR2025/supplemental/Li_SegEarth-OV_Towards_Training-Free_CVPR_2025_supplemental.pdf | 520b521080ecff83a535da9f469b16b4dadf00559a6fa17e08e78280ae72b8ae | p.1数据定义；p.2类名表 |
 
+
+| ConInfer v1 | https://arxiv.org/pdf/2603.29271v1 | da2728ada151caeb4915bb745757d6fabf12289ebce53b8ff80bb93c45085881 | p.6 Table1 |
+| ROSE-SAM3 v1 | https://arxiv.org/pdf/2611.28112v1 | 109d1df4bb393a0b3423ec657abd65bef7e6143b13765db5b051d91341165b5d | p.7 TABLE I |
+| RSGPNet v1 | https://arxiv.org/pdf/2606.28410v1 | 1b4c9ea42fc7f3ccebad4be11e99d7c9f95989633510b01513d1cfaf3b314418 | p.6 Table II |
+
+2026-12-01 重新下载并核对上述相关原始 PDF，新增 11 条 OpenEarthMap 记录，全部沿用各行已选的论文版本和来源表格。SegEarth-OV3 Table 1 提供 SCLIP、ClearCLIP、ProxyCLIP、CorrCLIP 与 SegEarth-OV3；SegEarth-OV 自身 CVPR Table 1 提供其原报告值；ConInfer Table 1 提供本方法；ProC-SAM3 Table I 提供 ActiveSAM 第三方复现与 ProC-SAM3；ROSE-SAM3 Table I 提供 GLoP-SAM3 转引与 ROSE-SAM3。逐格数值、页码、URL、指纹及协议状态在 CSV 与 JSON 审计中维护，本文档不再手抄第二份成绩表。
+
+RSGPNet 原文 Table II 只列四个数据集，未报告 OpenEarthMap。ROSE-SAM3 虽有 RSGPNet 的第三方复现值，但其其他数据集成绩也不同，不能将一个 OEM 格拼入原文行。本轮保持原文行与缺项，Avg. 也留空。未知 iSAID 协议的原值仍仅在对应表注展示，不参与 Avg.。
+
 ## 当前仍需区分的来源
 
 - SegEarth-OV3 原报告 LoveDA 47.4 与 ProC-SAM3 第三方复现 41.6 是不同记录，不能替换、拼接或把差异无依据归因为六／七类切换。

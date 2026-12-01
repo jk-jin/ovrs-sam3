@@ -393,5 +393,93 @@
       "background_prob_threshold": 0.0
     }
   },
-  "remoteclip_output": "final_dense_only"
+  "remoteclip_output": "final_dense_only",
+  "comparison_revision_date": "2026-12-01",
+  "comparison_base_commit": "221134b0bba1181d41ca23ed2452ee55f8ba5aa8",
+  "comparison_protocols": [
+    {
+      "file": "main_rskt8.tex",
+      "datasets": [
+        "DLRSD",
+        "iSAID",
+        "LoveDA",
+        "Potsdam",
+        "Vaihingen",
+        "UAVid",
+        "UDD5",
+        "VDD"
+      ],
+      "isaid_protocol": "15-IgnBG",
+      "row_ids": [
+        "scan_dlrsd_large",
+        "san_dlrsd_large",
+        "sed_dlrsd_large",
+        "cat_seg_dlrsd_large",
+        "ovrs_dlrsd_large",
+        "gsnet_dlrsd_large",
+        "rskt_seg_dlrsd_large",
+        "pi_seg_dlrsd_vitl",
+        "ugdm_dlrsd",
+        "sky_cvpr2025",
+        "full",
+        "semantic_only",
+        "semantic_presence"
+      ]
+    },
+    {
+      "file": "main_segearth8.tex",
+      "datasets": [
+        "OpenEarthMap",
+        "iSAID",
+        "LoveDA",
+        "Potsdam",
+        "Vaihingen",
+        "UAVid",
+        "UDD5",
+        "VDD"
+      ],
+      "isaid_protocol": "16-BG",
+      "row_ids": [
+        "sclip_ov3_report",
+        "clear_ov3_report",
+        "proxy_ov3_report",
+        "corr_ov3_report",
+        "ov_original",
+        "coninfer_arxiv_v1",
+        "active_proc_reproduction",
+        "ov3_original",
+        "rsgp_arxiv_v1",
+        "glop_rose_report",
+        "proc_original",
+        "rose_arxiv_v1",
+        "semantic_only",
+        "semantic_presence",
+        "full"
+      ]
+    }
+  ],
+  "comparison_mean_policy": {
+    "literature": "Retain each selected source row; no cross-source per-dataset score selection.",
+    "isaid_native_selection_keys": [
+      "iSAID-15-IgnBG",
+      "iSAID-16-BG"
+    ],
+    "isaid_same_checkpoint": true,
+    "uavid_native_classes": 7,
+    "isaid_unknown_display": "Leave the protocol-specific cell empty and retain the original score once in that table note.",
+    "average": "Equal-weight arithmetic mean over exactly eight displayed numeric dataset cells; incomplete rows show --. Native: average per seed across datasets before computing mean and sample standard deviation.",
+    "cross_table_weights": "Full and both original baselines use one checkpoint per method/seed across both protocols.",
+    "openearthmap_native": "384 non-xBD validation images; use native nine-class miou (background plus eight land-cover classes), not the landcover8 subgroup."
+  },
+  "openearthmap_evaluation": {
+    "dataset": "OpenEarthMap",
+    "role": "Target",
+    "classes": 9,
+    "prompts": 13,
+    "background": "background",
+    "prediction_prob_threshold": 0.0,
+    "filter_active": true,
+    "samples": 384,
+    "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1"
+  }
 }

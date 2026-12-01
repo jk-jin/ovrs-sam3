@@ -81,7 +81,7 @@ def read_native(path):
             records[rid]=r
     return records
 
-def native_value(selector, records, row, dataset, spec, metric='miou'):
+def native_scores(selector, records, row, dataset, spec, metric='miou'):
     ids=selector.get('eval_ids',[])
     if not ids:
         raise DataError('Native selection requires explicit eval_ids')
@@ -94,7 +94,7 @@ def native_value(selector, records, row, dataset, spec, metric='miou'):
     for name in ['eval_protocol_id','eval_split']:
         if not selector.get(name):
             raise DataError(f'Explicit native {name} required')
-    values=[];seen=[]
+    values={};seen=[]
     for rid in ids:
         if rid not in records:
             raise DataError(f'Selected native eval_id not found: {rid}')
@@ -121,6 +121,10 @@ def native_value(selector, records, row, dataset, spec, metric='miou'):
         actual=spec['dataset_aliases'].get(r['eval_dataset'].lower(),r['eval_dataset'])
         if actual!=dataset or r['eval_protocol_id']!=selector['eval_protocol_id'] or r['eval_split']!=selector['eval_split']:
             raise DataError(f'{rid}: dataset/split/protocol mismatch')
+        if dataset=='OpenEarthMap':
+            classes=json.loads(r['per_class']);names=json.loads(r.get('class_names','[]'))
+            if total!=384 or len(names)!=9 or names[0]!='background' or sorted(c['class_id'] for c in classes)!=list(range(9)):
+                raise DataError(f'{rid}: OpenEarthMap requires the 384-image native nine-class evaluation')
         if dataset=='LoveDA':
             classes=json.loads(r['per_class']);names=json.loads(r.get('class_names','[]'))
             wanted=['background','building','road','water','barren','forest','agricultural']
@@ -139,13 +143,20 @@ def native_value(selector, records, row, dataset, spec, metric='miou'):
         n=number(raw_value,1)
         if n is None:
             raise DataError(f'{rid}: selected native score is missing')
-        values.append(float(n)*100);seen.append(seed)
+        values[seed]=float(n)*100;seen.append(seed)
     if set(seen)!=set(expected):
         raise DataError('Native selected seeds differ from predeclared seed set')
     if spec['std_ddof']!=1:
         raise DataError('This renderer uses sample standard deviation (ddof=1)')
+    return values
+
+def format_native(values, spec):
+    values=list(values)
     dec=spec['native_decimals'];mean=statistics.mean(values)
     return (f'{mean:.{dec}f}'+(rf' $\pm$ {statistics.stdev(values):.{dec}f}' if len(values)>1 else ''),mean)
+
+def native_value(selector, records, row, dataset, spec, metric='miou'):
+    return format_native(native_scores(selector,records,row,dataset,spec,metric).values(),spec)
 
 def scalar_literature(r):
     n=number(r['value'],100 if r['unit']=='percent' else 1)
@@ -259,35 +270,48 @@ def validate_shared_selections(spec):
             raise DataError('Both original SAM3 baselines must share the pretrained checkpoint')
 
 
-def comparison_cells(row, lit, native, spec, missing):
-    """Keep reported protocols separate without converting or duplicating scores."""
-    cells = []
+def comparison_cells(row, lit, native, spec, missing, layout):
+    """Eight fixed datasets, one iSAID protocol, and an equal-dataset average."""
+    cells, values, by_seed = [], [], []
     protocols = row.get('reported_protocols', {})
-    for dataset in spec['datasets']:
-        if dataset == 'iSAID':
-            if row['panel'] == 'native':
-                for key in ('iSAID-15-IgnBG', 'iSAID-16-BG'):
-                    selector = row.get('native_selection', {}).get(key)
-                    if selector:
-                        cells.append(native_value(selector, native, row, dataset, spec)[0])
-                    else:
-                        cells.append('--')
-                        missing.append(dict(row=row['row_id'], dataset=key, reason='planned_or_not_reported'))
-                continue
-            value = resolve(row, dataset, lit, native, spec, missing)[0]
-            protocol = protocols.get(dataset, 'unspecified')
-            if protocol == '15-IgnBG':
-                cells.extend([value, '--'])
-            elif protocol == '16-BG':
-                cells.extend(['--', value])
-            elif protocol == 'unspecified':
-                cells.extend(['--', '--'])
+    for dataset in layout['datasets']:
+        key = 'iSAID-' + layout['isaid_protocol'] if dataset == 'iSAID' else dataset
+        if row['panel'] == 'native':
+            selector = row.get('native_selection', {}).get(key)
+            if selector:
+                scores=native_scores(selector,native,row,dataset,spec)
+                display,value=format_native(scores.values(),spec)
+                by_seed.append(scores)
             else:
+                display,value='--',None
+                missing.append(dict(row=row['row_id'],dataset=key,reason='planned_or_not_reported'))
+        elif dataset == 'iSAID':
+            protocol=protocols.get('iSAID','unspecified')
+            if protocol not in {'15-IgnBG','16-BG','unspecified'}:
                 raise DataError(f'Unknown iSAID display protocol: {protocol}')
-            continue
-        value = resolve(row, dataset, lit, native, spec, missing)[0]
-        cells.append(value)
-    return cells
+            if protocol == layout['isaid_protocol']:
+                display,value,_=resolve(row,dataset,lit,native,spec,missing)
+            else:
+                display,value='--',None
+                missing.append(dict(row=row['row_id'],dataset=key,reason='unassigned_or_different_iSAID_protocol'))
+        else:
+            display,value,_=resolve(row,dataset,lit,native,spec,missing)
+        cells.append(display);values.append(value)
+    if any(value is None for value in values):
+        average='--'
+        missing.append(dict(row=row['row_id'],dataset=layout['file'],metric='avg8',reason='incomplete_eight_dataset_results'))
+    elif row['panel'] == 'native':
+        # Average each seed across datasets first, then summarize across seeds.
+        seeds=set(by_seed[0])
+        if any(set(scores)!=seeds for scores in by_seed):
+            raise DataError('Dataset averages require identical seed sets')
+        average=format_native([statistics.mean(scores[seed] for scores in by_seed)
+                               for seed in sorted(seeds)],spec)[0]
+    else:
+        # Use full source precision; do not average rounded display strings or
+        # copy a published average computed over an unspecified subset.
+        average=f'{sum(Decimal(str(v)) for v in values)/Decimal(8):.{spec["native_decimals"]}f}'
+    return cells+[average]
 
 
 def isaid_reference_note(rows, lit, native, spec):
@@ -304,41 +328,53 @@ def isaid_reference_note(rows, lit, native, spec):
 
 def build(args):
     spec = json.loads(args.spec.read_text())
-    if spec.get('schema_version') != 2:
-        raise DataError('Expected the paper table specification (schema_version=2)')
+    if spec.get('schema_version') != 3:
+        raise DataError('Expected the paper table specification (schema_version=3)')
     lit = read_literature(args.literature)
     native = read_native(args.native)
-    if spec['datasets'] != ['DLRSD','iSAID','LoveDA','Potsdam','Vaihingen','UAVid','UDD5','VDD']:
-        raise DataError('Dataset order must be the fixed RSKT eight-dataset set')
+    common=['iSAID','LoveDA','Potsdam','Vaihingen','UAVid','UDD5','VDD']
+    layouts=spec['comparison_tables']
+    if len(layouts)!=2 or [p['datasets'] for p in layouts] != [['DLRSD']+common,['OpenEarthMap']+common]:
+        raise DataError('The two comparisons require their fixed eight-dataset sets')
+    if [p['isaid_protocol'] for p in layouts] != ['15-IgnBG','16-BG']:
+        raise DataError('The RSKT and SegEarth comparisons require distinct iSAID protocols')
+    registry={r['row_id']:r for r in spec['main_rows']}
+    if len(registry)!=len(spec['main_rows']):
+        raise DataError('Duplicate comparison row identity')
+    for layout in layouts:
+        ids=layout['row_ids']
+        if len(ids)!=len(set(ids)) or set(ids)-registry.keys():
+            raise DataError('Unknown or duplicate comparison row selection')
+        if not {'full','semantic_only','semantic_presence'}.issubset(ids):
+            raise DataError('Both comparisons must contain Full and both original SAM3 baselines')
     validate_shared_selections(spec)
     missing = []
     outputs = {}
-    headers = []
-    for dataset in spec['datasets']:
-        if dataset == 'iSAID':
-            headers.extend([r'\shortstack{iSAID\\15 cls.\\IgnBG}', r'\shortstack{iSAID\\16 cls.\\BG}'])
-        else:
-            headers.append(dataset)
-    column_count = len(headers) + 2
-    for layout in spec['comparison_tables']:
+    for layout in layouts:
+        headers=[(r'\shortstack{iSAID\\15 cls.\\IgnBG}' if layout['isaid_protocol']=='15-IgnBG'
+                  else r'\shortstack{iSAID\\16 cls.\\BG}') if d=='iSAID'
+                 else r'\shortstack{OpenEarth\\Map}' if d=='OpenEarthMap' else d
+                 for d in layout['datasets']]+['Avg.']
+        column_count=len(headers)+2
         body = []
         group = None
-        for row in spec[layout['rows']]:
+        selected_rows=[registry[rid] for rid in layout['row_ids']]
+        for row in selected_rows:
             if row['comparison_group'] != group:
                 group = row['comparison_group']
                 if body:
                     body.append(r'\midrule')
                 body.append(r'\multicolumn{' + str(column_count) + r'}{l}{\textbf{' + latex(group) + r'}}\\')
-            cells = comparison_cells(row, lit, native, spec, missing)
+            cells = comparison_cells(row, lit, native, spec, missing, layout)
             name = latex(row['label']).replace('×', r'$\times$')
             if row.get('citekey'):
                 name += r'~\cite{' + row['citekey'] + '}'
             body.append([name, latex(row['adaptation_data'])] + cells)
-        references = isaid_reference_note(spec[layout['rows']], lit, native, spec)
+        references = isaid_reference_note(selected_rows, lit, native, spec)
         note = layout['note'] + (r'\par ' + references if references else '')
         outputs[layout['file']] = table(
             layout['caption'], layout['label'], ['Method', layout['data_header']] + headers,
-            body, r'@{}L{0.25\linewidth}L{0.08\linewidth}*{9}{C}@{}', True, note)
+            body, r'@{}L{0.22\linewidth}L{0.09\linewidth}*{9}{C}@{}', True, note)
 
     body = []
     for row in (r for r in spec['main_rows'] if r['panel'] == 'native'):
