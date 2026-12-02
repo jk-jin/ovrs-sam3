@@ -481,5 +481,30 @@
     "filter_active": true,
     "samples": 384,
     "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1"
+  },
+  "figure_assets": {
+    "date": "2026-12-02",
+    "manifest": "figures/assets/potsdam/manifest.json",
+    "main_sample": "029_2_13_1536_3072_2048_3584",
+    "dataset_protocol": "potsdam_val_resize1008_v1",
+    "input_size": [
+      1008,
+      1008
+    ],
+    "display_size": [
+      512,
+      512
+    ],
+    "class_id": 1,
+    "prompt_id": 2,
+    "templates": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "checkpoint": "work_dirs/reca_sam3_paper/full/seed_42/train/best.pth",
+    "formal_evaluation": false,
+    "note": "Uploaded real outputs for diagrams; training snapshot above is unchanged. No GT/instances supplied."
   }
 }

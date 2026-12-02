@@ -1,6 +1,6 @@
 \begin{figure*}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/aggregation.pdf}
-\caption{RemoteCLIP-guided aggregation block. Image--text similarities from 64 templates and dense RemoteCLIP features form the score embedding, which guides queries and keys (Q/K) in cross-class and intra-class attention. Conditional features provide the values (V) and receive residual updates. Feature-pyramid-network (FPN) features additionally guide intra-class attention. Shared multiscale window attention is summarized by one path. $\Sigma$ denotes weighted scale fusion, and $+$ denotes residual addition.}
+\caption{RemoteCLIP-guided aggregation block. Image--text similarities from 64 templates and dense RemoteCLIP features form the score embedding, which guides queries and keys (Q/K) in cross-class and intra-class attention. Conditional features provide the values (V) and receive residual updates. Feature-pyramid-network (FPN) features additionally guide intra-class attention. Four building-template similarity maps from the same Potsdam image as Fig.~\ref{fig:overview} illustrate the 64-map stack, using a shared cosine-similarity range. Shared multiscale window attention is summarized by one path. $\Sigma$ denotes weighted scale fusion, and $+$ denotes residual addition.}
 \label{fig:aggregation}
 \end{figure*}

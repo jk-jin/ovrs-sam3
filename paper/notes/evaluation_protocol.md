@@ -48,3 +48,7 @@ DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域
 OpenEarthMap 本地入口为 configs/test/openearthmap.py，protocol ID 为 openearthmap_wo_xbd_val384_native9_resize1008_v1；采用含背景九类主 miou，landcover8 仅为额外分组，不替代主表值。
 
 含背景验证入口已实现：configs/test/isaid_16_bg.py，背景参与前向，prediction_prob_threshold=0.8，background_prob_threshold=0.0；15类入口为isaid_15_ignbg.py，背景忽略。两种协议读取相同原始标签，采用各自固定映射。实际工程与实验任务只维护于[manuscript_status.md](manuscript_status.md)。
+
+## 图示样例来源
+
+Figure 1–3 使用用户上传的五组 Potsdam 无 GT 可视化中的一个主样例及两张输入叠片背景；文件与参数指纹见 figures/assets/potsdam/manifest.json。建筑类 ID 1 对应提示 ID 2；学生／教师的逐类与逐提示 PNG 相同，概率共享 0–1 色标，模板 0–3 共享原始余弦范围。它们仅用于结构图，不作为新的评测分数或其他方法的复现证据。原始实例数据缺失，按用户确认使用矢量示意。

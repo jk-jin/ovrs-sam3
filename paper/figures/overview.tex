@@ -1,6 +1,6 @@
 \begin{figure*}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/overview.pdf}
-\caption{Overview of ReCA-SAM3. (a) Class-conditioned feature extraction and RemoteCLIP guidance generation. (b) Two aggregation blocks with cross-class and shared multiscale window attention. (c) Semantic--Detail Fusion (SDF) and frozen decoding. The gray branch is used only for training-time distillation. Snowflakes and flames denote frozen modules and attention tuning, respectively. $\Sigma$ denotes weighted scale fusion, and $+$ denotes residual addition. Image and response tiles are placeholders.}
+\caption{Overview of ReCA-SAM3. (a) Class-conditioned feature extraction and RemoteCLIP guidance generation. (b) Two aggregation blocks with cross-class and shared multiscale window attention. (c) Semantic--Detail Fusion (SDF) and frozen decoding. The gray branch is used only for training-time distillation. Snowflakes and flames denote frozen modules and attention tuning, respectively. $\Sigma$ denotes weighted scale fusion, and $+$ denotes residual addition. The front RGB tile, building-probability maps, prediction, and four RemoteCLIP template maps share one Potsdam image. Probability maps use a common 0--1 scale; template maps share the cosine-similarity range shown in Fig.~\ref{fig:aggregation}.}
 \label{fig:overview}
 \end{figure*}

@@ -1,0 +1,365 @@
+{
+  "dataset": "Potsdam",
+  "main_sample": "029_2_13_1536_3072_2048_3584",
+  "input_stack_front_to_back": [
+    "029_2_13_1536_3072_2048_3584",
+    "032_2_13_1536_4608_2048_5120",
+    "030_2_13_1536_3584_2048_4096"
+  ],
+  "archive": {
+    "name": "potsdam.tar.xz",
+    "sha256": "c55ca1f665286bbb2272d3fa990b4464e8feb2b766c70a1c9273cd7e21d432f8"
+  },
+  "inspected_samples": [
+    "028_2_13_1536_2560_2048_3072",
+    "029_2_13_1536_3072_2048_3584",
+    "030_2_13_1536_3584_2048_4096",
+    "031_2_13_1536_4096_2048_4608",
+    "032_2_13_1536_4608_2048_5120"
+  ],
+  "class_id": 1,
+  "class_name": "building",
+  "prompt_id": 2,
+  "instance": "Native vector illustration only: uploaded archive contains no instance outputs; confirmed by user.",
+  "figures": "Figure 1 uses our own responses as illustrations, not reproductions of the named methods. Figure 2/3 share the main image.",
+  "files": {
+    "input_main.png": {
+      "source": "029_2_13_1536_3072_2048_3584/input.png",
+      "sha256": "66b8201c1a6682943b4a86fe4f3fd0441266399f0c4e9a9ec78cb08b0e2f22aa"
+    },
+    "input_back_1.png": {
+      "source": "032_2_13_1536_4608_2048_5120/input.png",
+      "sha256": "4fd86b9edaeba98a7c956d291ccd953df22a8e1b34b286f85a79a588e7e960e7"
+    },
+    "input_back_2.png": {
+      "source": "030_2_13_1536_3584_2048_4096/input.png",
+      "sha256": "0881203fa8a9439f567ddd2f28d97bdfd685a3dbb5b7ae63bc56e682f761624e"
+    },
+    "building_student.png": {
+      "source": "029_2_13_1536_3072_2048_3584/student/01_building.png",
+      "sha256": "d2a5d07606dd11b70c79a14d53d90ac86574c64c6ba8f38e1f1f29050b614053"
+    },
+    "building_teacher.png": {
+      "source": "029_2_13_1536_3072_2048_3584/teacher/01_building.png",
+      "sha256": "04c451cfb4e9992028699c17e3bc167f6ae65e5121efa51585949ee3548c9aa5"
+    },
+    "prediction.png": {
+      "source": "029_2_13_1536_3072_2048_3584/reca/color_mask.png",
+      "sha256": "d8205b5d83d8607174e1384ceae27042c9664c9d51c21117c8a5ef2b3cab357f"
+    },
+    "template_00.png": {
+      "source": "029_2_13_1536_3072_2048_3584/remoteclip/01_building/template_00.png",
+      "sha256": "b8b75910b64ce3810604097f2c34e098228377f31eddefc57fac2494cc038c9d"
+    },
+    "template_01.png": {
+      "source": "029_2_13_1536_3072_2048_3584/remoteclip/01_building/template_01.png",
+      "sha256": "e7153045ed492f1cd1465fdd32764954453968ebacf35d6f583d79d1439b87cd"
+    },
+    "template_02.png": {
+      "source": "029_2_13_1536_3072_2048_3584/remoteclip/01_building/template_02.png",
+      "sha256": "830ac0fad6bfd2963a682ce089caba269ef0c5b8774014efd1c2bf303c68a417"
+    },
+    "template_03.png": {
+      "source": "029_2_13_1536_3072_2048_3584/remoteclip/01_building/template_03.png",
+      "sha256": "cb25c20d3fc93c2c9454606331b788b2f833bfc39d4d0df4415f2637208f7090"
+    },
+    "source_run.json": {
+      "source": "029_2_13_1536_3072_2048_3584/assets.json",
+      "sha256": "27716d56a7112b079f68ed856ee9143b33aa841fc1b053a9fa26f0423bc8cc4f"
+    },
+    "raw_selected.npz": {
+      "source": "selected original NPY channels; no recomputation",
+      "sha256": "ae80dd036773d11cc359195159e466da2c33ac52a5a15e1cb218869759185ff7"
+    },
+    "turbo_scale.png": {
+      "source": "Turbo display legend; not model data",
+      "sha256": "c7994e323e60ad3f97fbc23c3a41f8a1768bc09136e87571f51d65542965255a"
+    }
+  },
+  "bindings": [
+    {
+      "figure": "motivation",
+      "cell": "motivation_5_real_2",
+      "asset": "input_back_2.png",
+      "embedded_sha256": "559cb967e087b21b84c5d9f66c9de58a87efc845bea11287f19b284d067bb53b",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_5_real_1",
+      "asset": "input_back_1.png",
+      "embedded_sha256": "fc7f2d8db88bad19eba5ef6df518292e18576dfaf1f3638f8effa2c252783aeb",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_5_real_0",
+      "asset": "input_main.png",
+      "embedded_sha256": "25625823cc7da4eead9432e891d79272d243b2bf825a79b01a3d2ef1da5e5bdd",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_114_real_2",
+      "asset": "input_back_2.png",
+      "embedded_sha256": "559cb967e087b21b84c5d9f66c9de58a87efc845bea11287f19b284d067bb53b",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_114_real_1",
+      "asset": "input_back_1.png",
+      "embedded_sha256": "fc7f2d8db88bad19eba5ef6df518292e18576dfaf1f3638f8effa2c252783aeb",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_114_real_0",
+      "asset": "input_main.png",
+      "embedded_sha256": "25625823cc7da4eead9432e891d79272d243b2bf825a79b01a3d2ef1da5e5bdd",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_283_real_2",
+      "asset": "input_back_2.png",
+      "embedded_sha256": "559cb967e087b21b84c5d9f66c9de58a87efc845bea11287f19b284d067bb53b",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_283_real_1",
+      "asset": "input_back_1.png",
+      "embedded_sha256": "fc7f2d8db88bad19eba5ef6df518292e18576dfaf1f3638f8effa2c252783aeb",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_283_real_0",
+      "asset": "input_main.png",
+      "embedded_sha256": "25625823cc7da4eead9432e891d79272d243b2bf825a79b01a3d2ef1da5e5bdd",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_391_real_2",
+      "asset": "input_back_2.png",
+      "embedded_sha256": "559cb967e087b21b84c5d9f66c9de58a87efc845bea11287f19b284d067bb53b",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_391_real_1",
+      "asset": "input_back_1.png",
+      "embedded_sha256": "fc7f2d8db88bad19eba5ef6df518292e18576dfaf1f3638f8effa2c252783aeb",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_391_real_0",
+      "asset": "input_main.png",
+      "embedded_sha256": "25625823cc7da4eead9432e891d79272d243b2bf825a79b01a3d2ef1da5e5bdd",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_269_real_2",
+      "asset": "input_back_2.png",
+      "embedded_sha256": "559cb967e087b21b84c5d9f66c9de58a87efc845bea11287f19b284d067bb53b",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_269_real_1",
+      "asset": "input_back_1.png",
+      "embedded_sha256": "fc7f2d8db88bad19eba5ef6df518292e18576dfaf1f3638f8effa2c252783aeb",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_269_real_0",
+      "asset": "input_main.png",
+      "embedded_sha256": "25625823cc7da4eead9432e891d79272d243b2bf825a79b01a3d2ef1da5e5bdd",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_181_real",
+      "asset": "building_student.png",
+      "embedded_sha256": "4c42931fe3183ee3c69db859ff8210f2c628888414cd0edd45b9fe2091c70be1",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_346_real",
+      "asset": "building_student.png",
+      "embedded_sha256": "4c42931fe3183ee3c69db859ff8210f2c628888414cd0edd45b9fe2091c70be1",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "motivation",
+      "cell": "motivation_553_real",
+      "asset": "prediction.png",
+      "embedded_sha256": "9301ede3020de585bb383fb34b2525db65359319453e04d6798737a29bd8092d",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "overview",
+      "cell": "overview_11_real_2",
+      "asset": "input_back_2.png",
+      "embedded_sha256": "559cb967e087b21b84c5d9f66c9de58a87efc845bea11287f19b284d067bb53b",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "overview",
+      "cell": "overview_11_real_1",
+      "asset": "input_back_1.png",
+      "embedded_sha256": "fc7f2d8db88bad19eba5ef6df518292e18576dfaf1f3638f8effa2c252783aeb",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "overview",
+      "cell": "overview_11_real_0",
+      "asset": "input_main.png",
+      "embedded_sha256": "25625823cc7da4eead9432e891d79272d243b2bf825a79b01a3d2ef1da5e5bdd",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "overview",
+      "cell": "overview_183_real_3",
+      "asset": "template_03.png",
+      "embedded_sha256": "f805157c736f5e60b266209715f99bd2b103aab108c431d850b3760102247d89",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "overview",
+      "cell": "overview_183_real_2",
+      "asset": "template_02.png",
+      "embedded_sha256": "cc6cc3ede79c03d83560f666653354eea42491dafa62d877b24cf0898406b150",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "overview",
+      "cell": "overview_183_real_1",
+      "asset": "template_01.png",
+      "embedded_sha256": "7ea9e17048783355b32147b8d29cd21fc72041373db410b881172a2fa718cf95",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "overview",
+      "cell": "overview_183_real_0",
+      "asset": "template_00.png",
+      "embedded_sha256": "11f6d0b280c1ae961ae8a5bce00522202e44d3cf73f88245684beb33d1296695",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "overview",
+      "cell": "overview_425_real",
+      "asset": "prediction.png",
+      "embedded_sha256": "9301ede3020de585bb383fb34b2525db65359319453e04d6798737a29bd8092d",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "overview",
+      "cell": "overview_462_real",
+      "asset": "building_student.png",
+      "embedded_sha256": "4c42931fe3183ee3c69db859ff8210f2c628888414cd0edd45b9fe2091c70be1",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "overview",
+      "cell": "overview_554_real",
+      "asset": "building_teacher.png",
+      "embedded_sha256": "154b089ab0a4de526b2bad0b70e8035bcb24352bc83c4c79f622a5e8a9e1396a",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "overview",
+      "cell": "real_probability_scale",
+      "asset": "turbo_scale.png",
+      "embedded_sha256": "c7994e323e60ad3f97fbc23c3a41f8a1768bc09136e87571f51d65542965255a",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "aggregation",
+      "cell": "aggregation_56_real_3",
+      "asset": "template_03.png",
+      "embedded_sha256": "f805157c736f5e60b266209715f99bd2b103aab108c431d850b3760102247d89",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "aggregation",
+      "cell": "aggregation_56_real_2",
+      "asset": "template_02.png",
+      "embedded_sha256": "cc6cc3ede79c03d83560f666653354eea42491dafa62d877b24cf0898406b150",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "aggregation",
+      "cell": "aggregation_56_real_1",
+      "asset": "template_01.png",
+      "embedded_sha256": "7ea9e17048783355b32147b8d29cd21fc72041373db410b881172a2fa718cf95",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "aggregation",
+      "cell": "aggregation_56_real_0",
+      "asset": "template_00.png",
+      "embedded_sha256": "11f6d0b280c1ae961ae8a5bce00522202e44d3cf73f88245684beb33d1296695",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    },
+    {
+      "figure": "aggregation",
+      "cell": "real_cosine_scale",
+      "asset": "turbo_scale.png",
+      "embedded_sha256": "c7994e323e60ad3f97fbc23c3a41f8a1768bc09136e87571f51d65542965255a",
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+    }
+  ],
+  "probability_range": [
+    0,
+    1
+  ],
+  "cosine_range": [
+    0.04990234225988388,
+    0.18222656846046448
+  ],
+  "template_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "prediction_palette": {
+    "0": [
+      128,
+      0,
+      0
+    ],
+    "1": [
+      0,
+      128,
+      0
+    ],
+    "2": [
+      128,
+      128,
+      0
+    ],
+    "3": [
+      0,
+      0,
+      128
+    ],
+    "4": [
+      128,
+      0,
+      128
+    ],
+    "5": [
+      0,
+      0,
+      0
+    ]
+  }
+}

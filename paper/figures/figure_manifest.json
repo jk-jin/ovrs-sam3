@@ -5,28 +5,19 @@
       "name": "motivation",
       "width": 2000,
       "height": 1100,
-      "native_cells": 581,
+      "native_cells": 355,
       "editable": true,
       "source": "src/motivation.drawio",
       "pdf": "motivation.pdf",
-      "source_sha256": "0ba1f4c35d0072e0ea94f94ca20dcb48dffc2537c75d7df5c92a95db59860212",
-      "pdf_sha256": "a5f02109444e6017ee5ff402282c3b002c46c36b8aea13d6c46be20391b452a3",
+      "source_sha256": "34891c6bc053dca90aa1d0ba6309ee3b01182351b3490b594768a12065714c66",
+      "pdf_sha256": "d7039ef47e6d1fae44af2ea225670d286f8816fc28016f0dd1b186e2bd9f9b1b",
       "outer_frame": false,
       "in_figure_title": false,
-      "placeholders": 8,
+      "placeholders": 0,
       "font": "Liberation Sans",
       "stage_frames": true,
       "layout": "2 x 2 white panels: cost aggregation, response fusion, prompt/response adaptation and guided conditional features",
-      "placeholder_roles": [
-        "cost input",
-        "fusion input",
-        "semantic response",
-        "instance response",
-        "prompt inference input",
-        "prompt response",
-        "feature input",
-        "feature output"
-      ],
+      "placeholder_roles": [],
       "representative_methods": {
         "a": [
           "CAT-Seg",
@@ -42,30 +33,35 @@
         "d": [
           "ReCA-SAM3"
         ]
-      }
+      },
+      "embedded_images": 18,
+      "real_assets": "assets/potsdam/manifest.json",
+      "real_asset_roles": [
+        "stacked RGB inputs",
+        "illustrative building semantic response",
+        "illustrative prompt response",
+        "ReCA prediction"
+      ],
+      "schematic_roles": [
+        "instance masks"
+      ]
     },
     {
       "name": "overview",
       "width": 2000,
       "height": 1000,
-      "native_cells": 617,
+      "native_cells": 462,
       "editable": true,
       "source": "src/overview.drawio",
       "pdf": "overview.pdf",
-      "source_sha256": "e7a6d246ac740c4514230106d6417daf6f97eca229111ddee403b3d30cef484f",
-      "pdf_sha256": "e4bddec63b24cadbe59a5a671eb8aa83ca69769e78c5cab422ee9c6e844e5192",
+      "source_sha256": "9187b6f424f6084ef508ce2808167346fe0df74c7138640585cb9480eb3d4f03",
+      "pdf_sha256": "58b3dac54fb38995f65b67d1ed78beb38ff9db2c1dde37b5b43cef24f4e3a1e3",
       "outer_frame": false,
       "in_figure_title": false,
-      "placeholders": 5,
+      "placeholders": 0,
       "layout": "User-approved three-stage white panels, pastel functional groups, native icons/tensors and neutral-gray distillation",
       "font": "Liberation Sans",
-      "placeholder_roles": [
-        "rgb",
-        "remoteclip response",
-        "student prediction",
-        "student response",
-        "teacher response"
-      ],
+      "placeholder_roles": [],
       "stage_frames": true,
       "style_reference_sha256": "01a988085ff260e528f63cd728f54948c441d8991808f05661fbd11b2844a4fc",
       "native_icon_types": [
@@ -85,18 +81,27 @@
           "bottom_gap": 26
         },
         "layout_revision": "Roomier internal cards; vertically separated perspective slices; distinct back-block outline"
-      }
+      },
+      "embedded_images": 11,
+      "real_assets": "assets/potsdam/manifest.json",
+      "real_asset_roles": [
+        "stacked RGB",
+        "four RemoteCLIP template similarities",
+        "student building probability",
+        "ReCA prediction",
+        "teacher building probability"
+      ]
     },
     {
       "name": "aggregation",
       "width": 2000,
       "height": 1100,
-      "native_cells": 180,
+      "native_cells": 178,
       "editable": true,
       "source": "src/aggregation.drawio",
       "pdf": "aggregation.pdf",
-      "source_sha256": "a262f0b6eab5dd1d8700de68d4669d6b363fd53d3235ad27b1cbacf3ffe8546f",
-      "pdf_sha256": "a5964e932ed127be2e0477e8f9be2e9d821cef9ab8d2a6d36dd80312b2c18ba1",
+      "source_sha256": "fb1326e7c428135136444e8b445832e2c77a928aa122f30db8cc0f4a1697895c",
+      "pdf_sha256": "0499a68291cc927d36e4c2aeb8dcf6fcda1fa1909e665ef194c3bbdd457043a5",
       "outer_frame": false,
       "in_figure_title": false,
       "placeholders": 0,
@@ -116,7 +121,10 @@
       "paint_order": [
         "Artwork",
         "Foreground connectors"
-      ]
+      ],
+      "embedded_images": 5,
+      "real_assets": "assets/potsdam/manifest.json",
+      "placeholder_roles": []
     },
     {
       "name": "qualitative_comparison",
@@ -133,7 +141,7 @@
       "placeholders": 15
     }
   ],
-  "notes": "Figure 3 is a single continuous block-detail diagram focused on RemoteCLIP guidance preparation and Q/K versus V; no lettered subpanels or repeated multiscale branches. Motivation, overview and qualitative artwork are unchanged. Diagrams remain native editable vectors; no standalone SDF figure.",
+  "notes": "Figures 1–3 embed traceable Potsdam RGB/response/prediction assets. Figure 1 instance masks remain native vector illustrations by user choice; the named methods are illustrated with our own outputs. Template stacks show four actual templates without averaging. The qualitative template remains unchanged and is not included in the manuscript.",
   "native_cell_count_includes_root": true,
   "color_design": {
     "feature": "Pale blue",
