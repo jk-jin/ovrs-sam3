@@ -11,7 +11,7 @@
 | 动机 | [motivation.drawio](src/motivation.drawio) | [motivation.pdf](motivation.pdf) | 引言中 Fig. 1，2×2 四种适配位置对比 |
 | 总体框架 | [overview.drawio](src/overview.drawio) | [overview.pdf](overview.pdf) | 方法中 Fig. 2，三板块、特征叠片与灰色训练参考栏 |
 | 引导生成／单块聚合 | [aggregation.drawio](src/aggregation.drawio) | [aggregation.pdf](aggregation.pdf) | 方法中 Fig. 3，连续单图：64 模板引导生成与单块内 Q/K、V 路径 |
-| 定性对比模板 | [qualitative_comparison.drawio](src/qualitative_comparison.drawio) | [qualitative_comparison.pdf](qualitative_comparison.pdf) | 未接入正文，等待真实样本和预测替换占位 |
+| 定性对比 | [qualitative_comparison.drawio](src/qualitative_comparison.drawio) | [qualitative_comparison.pdf](qualitative_comparison.pdf) | 已接入正文，八个数据集的真实样例 |
 
 ## 当前图示定义
 
@@ -30,7 +30,7 @@
 
 素材来源、图内图片绑定和原始文件 SHA-256 见 [assets/potsdam/manifest.json](assets/potsdam/manifest.json)；主样例为 `029_2_13_1536_3072_2048_3584`。图片已内嵌于 draw.io，外部 PNG 和原始数组副本已清理；assets/ 仅保留来源、哈希与运行元数据。上传包共五组，但没有 GT、原始基线预测或实例文件，不将其当作完整定性对比证据。
 
-定性对比图现已使用用户指定的八个目标数据集验证样本：iSAID、LoveDA、OpenEarthMap、Potsdam、UAVid、UDD5、Vaihingen、VDD。列为 Input、Ground truth、Pi-Seg、RSKT-Seg、SegEarth-OV、SegEarth-OV3、ROSE-SAM3、SAM 3 Semantic-only、SAM 3 Semantic × Presence、ReCA-SAM3，共80张真实图片。GT与预测使用服务器原始overlay，保持源图长宽比，不增添裁剪框或人工修饰预测。素材与SHA256见 [assets/qualitative/manifest.json](assets/qualitative/manifest.json)，图内绑定见 [assets/qualitative/figure_bindings.json](assets/qualitative/figure_bindings.json)。直接编辑自包含的 draw.io 源图后运行导出器；图已接入实验正文。所选单图不是数据集总体性能证据。
+定性对比图现已使用用户指定的八个目标数据集验证样本：iSAID、LoveDA、OpenEarthMap、Potsdam、UAVid、UDD5、Vaihingen、VDD。列为 Input、Ground truth、Pi-Seg、RSKT-Seg、SegEarth-OV、SegEarth-OV3、ROSE-SAM3、SAM 3 Semantic-only、SAM 3 Semantic × Presence、ReCA-SAM3，共80张真实图片。GT与预测使用服务器原始overlay，所有图格统一为180×180的正方形，非方形源图直接拉伸显示，不裁剪，不增添裁剪框或人工修饰预测。素材与SHA256见 [assets/qualitative/manifest.json](assets/qualitative/manifest.json)，图内绑定见 [assets/qualitative/figure_bindings.json](assets/qualitative/figure_bindings.json)。直接编辑自包含的 draw.io 源图后运行导出器；图已接入实验正文。所选单图不是数据集总体性能证据。
 
 ## 绘图规范与编辑
 

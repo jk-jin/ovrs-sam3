@@ -22,7 +22,7 @@
     "vdd"
   ],
   "crop": false,
-  "aspect_ratio_preserved": true,
+  "aspect_ratio_preserved": false,
   "bindings": [
     {
       "dataset": "isaid",
@@ -825,5 +825,10 @@
       "embedded_png_sha256": "c1177e01534f44c5b5da1e2e7fafb43fcfea4ea7df230dd5fe5101f4a6ca5f25"
     }
   ],
-  "storage": "Images are self-contained in figures/src/qualitative_comparison.drawio. Original server file hashes are provenance records, not retained external assets."
+  "storage": "Images are self-contained in figures/src/qualitative_comparison.drawio. Original server file hashes are provenance records, not retained external assets.",
+  "display_cell_size": [
+    180,
+    180
+  ],
+  "display_transform": "Nonuniform scaling to square display cells; embedded source image data unchanged"
 }
