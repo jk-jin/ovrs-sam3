@@ -82,238 +82,238 @@
       "cell": "motivation_5_real_2",
       "asset": "input_back_2.png",
       "embedded_sha256": "559cb967e087b21b84c5d9f66c9de58a87efc845bea11287f19b284d067bb53b",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_5_real_1",
       "asset": "input_back_1.png",
       "embedded_sha256": "fc7f2d8db88bad19eba5ef6df518292e18576dfaf1f3638f8effa2c252783aeb",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_5_real_0",
       "asset": "input_main.png",
       "embedded_sha256": "25625823cc7da4eead9432e891d79272d243b2bf825a79b01a3d2ef1da5e5bdd",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_114_real_2",
       "asset": "input_back_2.png",
       "embedded_sha256": "559cb967e087b21b84c5d9f66c9de58a87efc845bea11287f19b284d067bb53b",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_114_real_1",
       "asset": "input_back_1.png",
       "embedded_sha256": "fc7f2d8db88bad19eba5ef6df518292e18576dfaf1f3638f8effa2c252783aeb",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_114_real_0",
       "asset": "input_main.png",
       "embedded_sha256": "25625823cc7da4eead9432e891d79272d243b2bf825a79b01a3d2ef1da5e5bdd",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_283_real_2",
       "asset": "input_back_2.png",
       "embedded_sha256": "559cb967e087b21b84c5d9f66c9de58a87efc845bea11287f19b284d067bb53b",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_283_real_1",
       "asset": "input_back_1.png",
       "embedded_sha256": "fc7f2d8db88bad19eba5ef6df518292e18576dfaf1f3638f8effa2c252783aeb",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_283_real_0",
       "asset": "input_main.png",
       "embedded_sha256": "25625823cc7da4eead9432e891d79272d243b2bf825a79b01a3d2ef1da5e5bdd",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_391_real_2",
       "asset": "input_back_2.png",
       "embedded_sha256": "559cb967e087b21b84c5d9f66c9de58a87efc845bea11287f19b284d067bb53b",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_391_real_1",
       "asset": "input_back_1.png",
       "embedded_sha256": "fc7f2d8db88bad19eba5ef6df518292e18576dfaf1f3638f8effa2c252783aeb",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_391_real_0",
       "asset": "input_main.png",
       "embedded_sha256": "25625823cc7da4eead9432e891d79272d243b2bf825a79b01a3d2ef1da5e5bdd",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_269_real_2",
       "asset": "input_back_2.png",
       "embedded_sha256": "559cb967e087b21b84c5d9f66c9de58a87efc845bea11287f19b284d067bb53b",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_269_real_1",
       "asset": "input_back_1.png",
       "embedded_sha256": "fc7f2d8db88bad19eba5ef6df518292e18576dfaf1f3638f8effa2c252783aeb",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_269_real_0",
       "asset": "input_main.png",
       "embedded_sha256": "25625823cc7da4eead9432e891d79272d243b2bf825a79b01a3d2ef1da5e5bdd",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_181_real",
       "asset": "building_student.png",
       "embedded_sha256": "4c42931fe3183ee3c69db859ff8210f2c628888414cd0edd45b9fe2091c70be1",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_346_real",
       "asset": "building_student.png",
       "embedded_sha256": "4c42931fe3183ee3c69db859ff8210f2c628888414cd0edd45b9fe2091c70be1",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "motivation",
       "cell": "motivation_553_real",
       "asset": "prediction.png",
       "embedded_sha256": "9301ede3020de585bb383fb34b2525db65359319453e04d6798737a29bd8092d",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "overview",
       "cell": "overview_11_real_2",
       "asset": "input_back_2.png",
       "embedded_sha256": "559cb967e087b21b84c5d9f66c9de58a87efc845bea11287f19b284d067bb53b",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "overview",
       "cell": "overview_11_real_1",
       "asset": "input_back_1.png",
       "embedded_sha256": "fc7f2d8db88bad19eba5ef6df518292e18576dfaf1f3638f8effa2c252783aeb",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "overview",
       "cell": "overview_11_real_0",
       "asset": "input_main.png",
       "embedded_sha256": "25625823cc7da4eead9432e891d79272d243b2bf825a79b01a3d2ef1da5e5bdd",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "overview",
       "cell": "overview_183_real_3",
       "asset": "template_03.png",
       "embedded_sha256": "f805157c736f5e60b266209715f99bd2b103aab108c431d850b3760102247d89",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "overview",
       "cell": "overview_183_real_2",
       "asset": "template_02.png",
       "embedded_sha256": "cc6cc3ede79c03d83560f666653354eea42491dafa62d877b24cf0898406b150",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "overview",
       "cell": "overview_183_real_1",
       "asset": "template_01.png",
       "embedded_sha256": "7ea9e17048783355b32147b8d29cd21fc72041373db410b881172a2fa718cf95",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "overview",
       "cell": "overview_183_real_0",
       "asset": "template_00.png",
       "embedded_sha256": "11f6d0b280c1ae961ae8a5bce00522202e44d3cf73f88245684beb33d1296695",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "overview",
       "cell": "overview_425_real",
       "asset": "prediction.png",
       "embedded_sha256": "9301ede3020de585bb383fb34b2525db65359319453e04d6798737a29bd8092d",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "overview",
       "cell": "overview_462_real",
       "asset": "building_student.png",
       "embedded_sha256": "4c42931fe3183ee3c69db859ff8210f2c628888414cd0edd45b9fe2091c70be1",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "overview",
       "cell": "overview_554_real",
       "asset": "building_teacher.png",
       "embedded_sha256": "154b089ab0a4de526b2bad0b70e8035bcb24352bc83c4c79f622a5e8a9e1396a",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "overview",
       "cell": "real_probability_scale",
       "asset": "turbo_scale.png",
       "embedded_sha256": "c7994e323e60ad3f97fbc23c3a41f8a1768bc09136e87571f51d65542965255a",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "aggregation",
       "cell": "aggregation_56_real_3",
       "asset": "template_03.png",
       "embedded_sha256": "f805157c736f5e60b266209715f99bd2b103aab108c431d850b3760102247d89",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "aggregation",
       "cell": "aggregation_56_real_2",
       "asset": "template_02.png",
       "embedded_sha256": "cc6cc3ede79c03d83560f666653354eea42491dafa62d877b24cf0898406b150",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "aggregation",
       "cell": "aggregation_56_real_1",
       "asset": "template_01.png",
       "embedded_sha256": "7ea9e17048783355b32147b8d29cd21fc72041373db410b881172a2fa718cf95",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "aggregation",
       "cell": "aggregation_56_real_0",
       "asset": "template_00.png",
       "embedded_sha256": "11f6d0b280c1ae961ae8a5bce00522202e44d3cf73f88245684beb33d1296695",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     },
     {
       "figure": "aggregation",
       "cell": "real_cosine_scale",
       "asset": "turbo_scale.png",
       "embedded_sha256": "c7994e323e60ad3f97fbc23c3a41f8a1768bc09136e87571f51d65542965255a",
-      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; original assets retained"
+      "resampling": "photo JPEG 95 / heatmap PNG; max 256px; source hashes retained; rendered image embedded"
     }
   ],
   "probability_range": [
@@ -361,5 +361,6 @@
       0,
       0
     ]
-  }
+  },
+  "storage": "Images are embedded in motivation/overview/aggregation.drawio. External PNGs and raw_selected.npz removed; original source hashes, archive identity, run metadata and image bindings retained."
 }

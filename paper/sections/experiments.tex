@@ -43,7 +43,8 @@ Semantic-only 输出原始语义概率；Semantic $\times$ Presence 将每个提
 \input{tables/efficiency}
 表~\ref{tab:efficiency} 比较两个原始 SAM 3 基线、完整模型、单尺度变体和独立权重变体的参数量、端到端推理时间及峰值显存。各方法在相同硬件、精度、输入尺寸与提示集合下测量完整推理流程，不包含训练教师分支。
 
-定性分析对两个原始基线与完整模型使用相同样本、GT、类别色表及局部放大区域，关注相似类别混淆、密集小目标和大面积目标内部完整性，同时保留失败案例。预测示例与对应定量结果使用同一权重和后处理规则。
+\input{figures/qualitative_comparison}
+图~\ref{fig:qualitative_comparison} 展示八个目标数据集的定性比较，每个数据集选取一张验证图像。各列依次给出输入、真实标签以及五个外部方法、两个原始 SAM 3 基线和 ReCA-SAM3 的预测叠加图。同一行使用相同输入和类别配色，保留原图长宽比；iSAID 采用含背景的十六类显示协议。
 
 % Keep experiment tables before the conclusion and bibliography.
 \FloatBarrier

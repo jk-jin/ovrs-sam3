@@ -3,7 +3,7 @@
   "branch": "master",
   "base_commit": "e5954676cdf60aeb1da17d7d983ab85ee8d519ef",
   "implementation_id": "reca-sam3-paper-ablation-v1",
-  "scope": "Replace Figure 1–3 placeholders/map stacks with uploaded Potsdam RGB, independent template similarities, student/teacher probabilities and ReCA predictions. Preserve native editable diagrams and all flow connectors. Keep Instance as a user-confirmed vector illustration because the archive contains no instance outputs. No exporter restoration, model/config changes, new benchmarks or bibliography edits.",
+  "scope": "Integrate eight real target-domain samples as Figure 4; prune redundant external assets and caches while keeping self-contained draw.io sources, PDFs, provenance manifests and the manuscript sources.",
   "implementation_boundary": {
     "current_unused_mid_extraction": false,
     "final_design_uses_mid_features": false,
@@ -14,16 +14,17 @@
     "isaid_bg_evaluator_implemented": true,
     "standalone_sdf_figure_removed": true,
     "multiscale_window_redraw_implemented": true,
-    "qualitative_real_predictions_available": false
+    "qualitative_real_predictions_available": true
   },
   "validation": {
     "paper_pdf_rebuilt_for_this_change": true,
     "latex": "Draw.io Desktop 32.7.4 PDF export, XeLaTeX + BibTeX + xdvipdfmx; external local TeX/font support only, no repository build dependency changes.",
-    "pdf_pages": 10,
+    "pdf_pages": 11,
     "figure_pages": {
       "1": 2,
       "2": 3,
-      "3": 5
+      "3": 5,
+      "4": 9
     },
     "figure_sources": {
       "motivation": {
@@ -43,6 +44,11 @@
         "embedded_images": 5,
         "arrow_connectors_unchanged": 34,
         "replaced_template_grid_lines": 4
+      },
+      "qualitative_comparison": {
+        "native_cells": 100,
+        "embedded_images": 80,
+        "placeholders": 0
       }
     },
     "renderer_tests": 17,
@@ -59,25 +65,53 @@
     ],
     "numerical_checks": "All five student/teacher arrays finite. Selected template range agrees with original four arrays. Copied source hashes and all embedded-image hashes checked. Building class PNG equals prompt-2 PNG in both branches; raw selected arrays retained without recomputation.",
     "figure1_source_boundary": "Responses are our project outputs for illustration, not third-party reproduction results; instance remains vector schematic by explicit user choice.",
-    "qualitative_template": "Unchanged and still excluded from the manuscript: uploaded archive has no GT, original baselines or instances.",
     "overfull_boxes": 0,
     "missing_characters": 0,
     "undefined_references": 0,
     "known_build_warnings": "Existing font-shape substitutions and local xdvipdfmx map-file warnings; no overflow/missing-character/reference warnings.",
     "experiment_table_pages": {
-      "TABLE I": 7,
-      "TABLE II": 7,
-      "TABLE III": 9,
-      "TABLE IV": 9,
-      "TABLE V": 9,
-      "TABLE VI": 9
+      "7": [
+        "I",
+        "II"
+      ],
+      "9": [
+        "III"
+      ],
+      "10": [
+        "IV",
+        "V",
+        "VI"
+      ]
     },
-    "conclusion_page": 9,
-    "references_start_page": 9,
+    "conclusion_page": 11,
+    "references_start_page": 11,
     "all_experiment_tables_before_conclusion_and_bibliography": true,
-    "scope_check": "Only paper/ changed; model, training/evaluation configurations, table data, table sources and bibliography unchanged. Temporary exporter remains absent after the user rollback.",
-    "gpu_training": "not run",
-    "gpu_evaluation": "not run; supplied figure outputs only"
+    "scope_check": "Only paper/ edited locally. Remote actions read selected results and create transfer archives in ovrs_baselines/tmp; no inference, training, source data or server result modifications.",
+    "gpu_training": false,
+    "gpu_evaluation": false,
+    "qualitative_comparison": {
+      "rows": 8,
+      "columns": 10,
+      "images": 80,
+      "user_selected_samples": true,
+      "real_asset_manifest": "paper/figures/assets/qualitative/manifest.json",
+      "image_bindings": "paper/figures/assets/qualitative/figure_bindings.json",
+      "sha256_verified": true,
+      "all_model_statuses": "PASS",
+      "aspect_ratio_preserved": true,
+      "cropped": false,
+      "in_manuscript": true,
+      "page": 9,
+      "visual_review": "Reviewed exported figure and manuscript page 9: all labels, 80 panels and caption visible; no overlap or clipping."
+    },
+    "asset_storage": "All 114 embedded images decode successfully from the four draw.io sources; assets retains only four provenance/run/binding JSON files.",
+    "clean_build_after_asset_removal": {
+      "passed": true,
+      "pages": 11,
+      "temporary_output": "/tmp/reca_paper_clean_validation_20261202",
+      "retained_pdf": "paper/build/main.pdf",
+      "deleted_external_assets_required": false
+    }
   },
   "sha256": {
     "DESIGN.md": "23a6dcc9d40d7b3a6e077972e3002d748ddd312a843fdc65b0443773dbb2a163",
@@ -120,7 +154,7 @@
     "configs/test/udd.py": "e65f09155d06ae731588f537936ade4d44606df84e0d9d94931806e5e7d87817",
     "configs/test/vaihingen.py": "d1e47ab46690ea015ebc4cb434a08a3222963d1e5dc535a71805a4afdee719ef",
     "configs/test/vdd.py": "b23de43777b2e6e0c6201b54f6ff5240decf787d21ad197e8b85188c1524fc8b",
-    "paper/sections/experiments.tex": "bd5d5eca86adf6921b6f2064417e5d1cec890eaacc4f3480b17c3e97d55fd497",
+    "paper/sections/experiments.tex": "fa8e37feb053fb00436a33ce291bf616c77d8270678a55a4fc358cfcd7c05cfd",
     "paper/data/table_spec.json": "82ce433efb4b480c64ec85964d71589a103fae45662e6dd9d3ffc7913fd75dbc",
     "paper/data/experiment_plan.csv": "fbefd5d7369a3654f79df6980ac904e83a7d45f6099ac2290758210851599abc",
     "paper/export_config.json": "258665060fd06e8d3d8a1e2c9b6c4afe25cdbc5bb15f2cfc3e0d91036255899c",
@@ -128,8 +162,8 @@
     "paper/scripts/test_build_experiment_tables.py": "8790f1dd0f2bd4428cc94e7e81b7631847d8c78e69473eae557ac5cd9487c365",
     "paper/notes/experiment_config_snapshot.json": "9963a303da2b6a2c4ac7a08c26e8dad6512e9345e8910fd744e568ac227c61e5",
     "paper/notes/evaluation_protocol.md": "387bfb7cf30fd3e313a2df9ecc71212641bbd05b4ea7510973833cb1885abe90",
-    "paper/notes/review.md": "d57742e1c0b3edd73ed19cab30bb8fdff2dbc9a9f38d6010bbaf2a0ddc2f0c05",
-    "paper/README.md": "50a108410bdf9f61927d7fa8a22d809ad08a9fb0ea5fb5ec6558f68f709604ae",
+    "paper/notes/review.md": "828992f955973e44408eb5a51f23743574aecd798c49341efed15cc238cf8da2",
+    "paper/README.md": "8c75f760aceeb3c35a96d2ba47d9ef57d950bb72bee23887f0abe953a68ae82c",
     "paper/tables/ablation_core.tex": "ce48a1283297a68a86cb8fd563e9bcb40c0cf1ac142a1d257c3b696d9313a8b4",
     "paper/tables/ablation_freeze.tex": "789f7eb97be98e7876f16ed05f14f03fec18e2e31a606875900eaed1277bbaba",
     "paper/tables/efficiency.tex": "5ac9bbb5c9fdadbbbbbf0f9a8fd2cfca6705fcf9f0d8ea9d6f350d73b3735b6b",
@@ -138,7 +172,7 @@
     "paper/data/literature_inventory.csv": "bff9f92896e8cde650d1625fb99762b44646c4d3fa220d0bbbc533390a2a907b",
     "paper/data/literature_results.csv": "5fdfcf3bff0bc56854533c0ec1506b1a582b08037d7f6d07f6a0f27fec194a1d",
     "paper/notes/literature_fill_audit.md": "1f21cf8227b4d9727f644efa798e068917403927151849dcfdd3722842f09c4c",
-    "paper/notes/manuscript_status.md": "0202ce2ffec2930cf27ee80f97b0d40b3f095a3842785edb67291d1bb19c74e5",
+    "paper/notes/manuscript_status.md": "0d2120c2ab9d10c173f3a21b32bc0fa9f557fe1ca742ca72b85450e6444c0bae",
     "paper/references_extra.bib": "22a33d0fae21aecbfcf8c7565d3b8fa6048e69564ae4746d4d54462544663286",
     "paper/scripts/README.md": "024cc59e9ee1970f9acbd1ea75f32f3db72b8446aa031886a1f334ded3ae05de",
     "paper/sections/related_work.tex": "7f487d4171236866627bfc13f6adcde90373e7d7d180d9eee81b10c5aa5fea06",
@@ -186,38 +220,28 @@
     "paper/figures/aggregation.tex": "1454bee60f1778108d2a9136882f4d410acd5d50b3e96bb1b0c921fdc9992917",
     "paper/figures/motivation.tex": "cdb7138799fc944fc12be3d2f49ec8884c0efe0db43ea0417c1975e1bbc201fd",
     "paper/figures/overview.tex": "a7c68d212d3ba21b9deaccc07545bc03dbdd0616c74ea761062708e2f661ad9e",
-    "paper/figures/qualitative_comparison.tex": "fbb14ee1059920665cefe8993d907febd44c779ff348bdc17f4bc97c0316f346",
+    "paper/figures/qualitative_comparison.tex": "79c81571e8d16d17aadf586b78b9536f57205f3530874413c50441d08e02cffa",
     "paper/sections/abstract.tex": "fe94ef53e3a7c8caf265e8cdc6a7a8e86f4c19e1c5d360ef923752eb329ca7e2",
     "paper/sections/conclusion.tex": "d81801bfc4b33a6cf099fafded693b0fb6c15f51902b6a8cc1dea6edeb837f4a",
     "paper/sections/introduction.tex": "8a643eac563756efe3ea29b1510489aa65b673c8c9aa0f8e80b16a7cb985ed3b",
     "paper/sections/method.tex": "5aaf7e59910d9ca062fdf023b50139a27685c163fae667b1d5afc49598db77e9",
-    "paper/figures/README.md": "38f9a4f28f7c4fa423116cb8e9bc6cd9182c37607e54caf9fce06668da496c5c",
-    "paper/figures/figure_manifest.json": "78ea1dcc18d2bed5cb2390143d024e945181f70d70d8805ea311665e73b51b08",
+    "paper/figures/README.md": "7d8956cd3c3186ad573253a3dff6511e2aac9d72910ecd1e80cd1728e69a1ea2",
+    "paper/figures/figure_manifest.json": "3b15c25a434aee0d8ab8367f2505efa47a2d2dd320a78f21d1a8937c638c4793",
     "paper/figures/src/motivation.drawio": "34891c6bc053dca90aa1d0ba6309ee3b01182351b3490b594768a12065714c66",
     "paper/figures/src/overview.drawio": "9187b6f424f6084ef508ce2808167346fe0df74c7138640585cb9480eb3d4f03",
-    "paper/figures/src/qualitative_comparison.drawio": "27407eacfacf4b9065f6ae6a574b296e2f5048fdb036aad32a3a7b5d841cf840",
+    "paper/figures/src/qualitative_comparison.drawio": "678d8236430cdaeccbb1ace80cf8a302a60cb47fe2daa3ca19e8b3022da242ab",
     "paper/figures/src/aggregation.drawio": "fb1326e7c428135136444e8b445832e2c77a928aa122f30db8cc0f4a1697895c",
     "paper/figures/aggregation.pdf": "0499a68291cc927d36e4c2aeb8dcf6fcda1fa1909e665ef194c3bbdd457043a5",
     "paper/figures/motivation.pdf": "d7039ef47e6d1fae44af2ea225670d286f8816fc28016f0dd1b186e2bd9f9b1b",
-    "paper/figures/qualitative_comparison.pdf": "ed011c7c75e3404b83e2913945cfbb5705207ec9e6dae80c7615f6d2c2024efa",
+    "paper/figures/qualitative_comparison.pdf": "4fa4f37924dedeb035a794dccff85b5b2b859553436ee776fd177caab5ce9f77",
     "paper/figures/overview.pdf": "58b3dac54fb38995f65b67d1ed78beb38ff9db2c1dde37b5b43cef24f4e3a1e3",
     "paper/figures/STYLE_GUIDE.md": "05d4da1a74e803285349907d8a504e0ac35817d6d93ed974a4ac8abe959c1715",
     "paper/main.tex": "cd96849a57c12664400dfb7a8b0705a9af0eb87536239b5e0c0089451b9d7492",
     "paper/tables/main_segearth8.tex": "d8ddf3f368d050ce9dd22a409e329b1f46165c238c0e6e8f0c3c9073c967bc53",
-    "paper/figures/assets/potsdam/input_back_1.png": "4fd86b9edaeba98a7c956d291ccd953df22a8e1b34b286f85a79a588e7e960e7",
     "paper/figures/assets/potsdam/source_run.json": "27716d56a7112b079f68ed856ee9143b33aa841fc1b053a9fa26f0423bc8cc4f",
-    "paper/figures/assets/potsdam/template_03.png": "cb25c20d3fc93c2c9454606331b788b2f833bfc39d4d0df4415f2637208f7090",
-    "paper/figures/assets/potsdam/prediction.png": "d8205b5d83d8607174e1384ceae27042c9664c9d51c21117c8a5ef2b3cab357f",
-    "paper/figures/assets/potsdam/raw_selected.npz": "ae80dd036773d11cc359195159e466da2c33ac52a5a15e1cb218869759185ff7",
-    "paper/figures/assets/potsdam/input_back_2.png": "0881203fa8a9439f567ddd2f28d97bdfd685a3dbb5b7ae63bc56e682f761624e",
-    "paper/figures/assets/potsdam/template_01.png": "e7153045ed492f1cd1465fdd32764954453968ebacf35d6f583d79d1439b87cd",
-    "paper/figures/assets/potsdam/input_main.png": "66b8201c1a6682943b4a86fe4f3fd0441266399f0c4e9a9ec78cb08b0e2f22aa",
-    "paper/figures/assets/potsdam/turbo_scale.png": "c7994e323e60ad3f97fbc23c3a41f8a1768bc09136e87571f51d65542965255a",
-    "paper/figures/assets/potsdam/building_teacher.png": "04c451cfb4e9992028699c17e3bc167f6ae65e5121efa51585949ee3548c9aa5",
-    "paper/figures/assets/potsdam/template_00.png": "b8b75910b64ce3810604097f2c34e098228377f31eddefc57fac2494cc038c9d",
-    "paper/figures/assets/potsdam/template_02.png": "830ac0fad6bfd2963a682ce089caba269ef0c5b8774014efd1c2bf303c68a417",
-    "paper/figures/assets/potsdam/building_student.png": "d2a5d07606dd11b70c79a14d53d90ac86574c64c6ba8f38e1f1f29050b614053",
-    "paper/figures/assets/potsdam/manifest.json": "3c4c44a2600f858f45c7b5064a991a808b0ce7906e14e1d8ecbdc670e21f23c4"
+    "paper/figures/assets/potsdam/manifest.json": "1f37a7d50f3308ddf05bf51141e671e45de960023e29dfa69dd4ec6d4ec9456d",
+    "paper/figures/assets/qualitative/manifest.json": "a7eae79f4b07d5450aaac3978b436ef9c0f6a54cd6034a3e63a993ad8a3f644f",
+    "paper/figures/assets/qualitative/figure_bindings.json": "0da5e25cf974385c85b510ca2d4103e80837fca752bda8c3a6bd2987c580946a"
   },
   "review_base_commit": "e5954676cdf60aeb1da17d7d983ab85ee8d519ef",
   "implementation_commit": "2067a50dfa5e9b6f233144edc23a88f1ea3572b5",

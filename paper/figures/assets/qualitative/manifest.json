@@ -1,0 +1,1150 @@
+{
+  "remote_root": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42",
+  "samples": [
+    {
+      "dataset": "isaid",
+      "sample": "077_P2363_1021_1917_0_896",
+      "size_wh": [
+        896,
+        896
+      ],
+      "model_records": {
+        "segearth_ov": {
+          "status": "PASS",
+          "signature": "61d3c0cbefede44e58d887bd6f84ce12fb8a6dc80dd4f70d73733ca1d57bbf36",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV/configs/cfg_iSAID.py",
+            "dataset_type": "iSAIDDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "gt": {
+          "status": "PASS",
+          "signature": "20be628afb435f944fda4b9ef718c860421db239213b373aff9a337e4f153bda",
+          "checkpoint": null,
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rskt": {
+          "status": "PASS",
+          "signature": "c85a27b49a684b19e239deab5dfc7335762c3165e58f30b0ffbbd9eb24bbde49",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/rskt/RSKT_ViTL_DLRSD_layer5_model_final.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/rskt_official_vitl_dlrsd_hf.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "segearth_ov3": {
+          "status": "PASS",
+          "signature": "c2038bcb688f5f24773c21f6b61dc3dbb4ef44594920a13b69b105ef8c37cb48",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV-3/configs/cfg_iSAID.py",
+            "dataset_type": "iSAIDDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_only": {
+          "status": "PASS",
+          "signature": "82ecd51128b105696954d5d7e12885d96a1bffd02bd7fea2449d79e0108bb183",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "full": {
+          "status": "PASS",
+          "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_presence": {
+          "status": "PASS",
+          "signature": "530233d93bc401344078b8e83d93a77bb0779f7a95b70f091612018e80216a28",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rose_sam3": {
+          "status": "PASS",
+          "signature": "358fe4f0d9921ca54aee0ed1f6a840e0a861e4778c1e86fa0c74c1b0edd08b80",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/ROSE-SAM3/configs/cfg_iSAID.py",
+            "dataset_type": "iSAIDDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "piseg": {
+          "status": "PASS",
+          "signature": "25cce835e3a322724a8913ee76805e9841f09529367975c3bcd29923dabab6e4",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/piseg/output_vitl_336_DLRSD.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/piseg_v1_dlrsd_vitl.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        }
+      },
+      "source_files": [
+        {
+          "path": "isaid/077_P2363_1021_1917_0_896/gt_overlay.png",
+          "bytes": 977233,
+          "sha256": "e9def447eb44b09d0b71ad592085b422f56fd787a9c245bb83edb38ef36f2260"
+        },
+        {
+          "path": "isaid/077_P2363_1021_1917_0_896/original.png",
+          "bytes": 1098877,
+          "sha256": "8d80a60833c205fa010b17db611e7a19d20720efcf4edd16213938a2e2f5e988"
+        },
+        {
+          "path": "isaid/077_P2363_1021_1917_0_896/full_overlay.png",
+          "bytes": 975957,
+          "sha256": "3dd38ddca64f0ad933a8ed846a8cf8f1bae6bc539deed13074903600b4405b21"
+        },
+        {
+          "path": "isaid/077_P2363_1021_1917_0_896/piseg_overlay.png",
+          "bytes": 985512,
+          "sha256": "460ce9dfc7c7da386831391b91bad87060e026c3e2ab83b9ffcd1e629ea6d4d9"
+        },
+        {
+          "path": "isaid/077_P2363_1021_1917_0_896/rskt_overlay.png",
+          "bytes": 990442,
+          "sha256": "99a22bde1cb6bd548cca685e1e3591f87685966180fc0878d1e5623b6d265bed"
+        },
+        {
+          "path": "isaid/077_P2363_1021_1917_0_896/segearth_ov_overlay.png",
+          "bytes": 983862,
+          "sha256": "9e68ff8c3b576e19196bb6720d2f1d5f1bfc4bfcc4ef96689f77a05fae4e54c5"
+        },
+        {
+          "path": "isaid/077_P2363_1021_1917_0_896/segearth_ov3_overlay.png",
+          "bytes": 975952,
+          "sha256": "a07a348016ac4d4ad62ef8c09be5b504d335409e862180968d9e4f92cc5cecc5"
+        },
+        {
+          "path": "isaid/077_P2363_1021_1917_0_896/rose_sam3_overlay.png",
+          "bytes": 977243,
+          "sha256": "99c0d5dbc4335e9658502550c810a58cfc23da9cbffd16a17eee157aebe8d0a5"
+        },
+        {
+          "path": "isaid/077_P2363_1021_1917_0_896/semantic_only_overlay.png",
+          "bytes": 989334,
+          "sha256": "97d2903f8e5c78e5bdb160b4102060ad020bf2c75bfe0922af289a95b1f8e1a8"
+        },
+        {
+          "path": "isaid/077_P2363_1021_1917_0_896/semantic_presence_overlay.png",
+          "bytes": 975487,
+          "sha256": "7ac3b5e4e9949c6844b387d88cfc5b520c338ad612bb4c189df7b4f358856980"
+        }
+      ]
+    },
+    {
+      "dataset": "loveda",
+      "sample": "019_2807",
+      "size_wh": [
+        1024,
+        1024
+      ],
+      "model_records": {
+        "segearth_ov": {
+          "status": "PASS",
+          "signature": "61d3c0cbefede44e58d887bd6f84ce12fb8a6dc80dd4f70d73733ca1d57bbf36",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV/configs/cfg_loveda.py",
+            "dataset_type": "LoveDADataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "gt": {
+          "status": "PASS",
+          "signature": "20be628afb435f944fda4b9ef718c860421db239213b373aff9a337e4f153bda",
+          "checkpoint": null,
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rskt": {
+          "status": "PASS",
+          "signature": "c85a27b49a684b19e239deab5dfc7335762c3165e58f30b0ffbbd9eb24bbde49",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/rskt/RSKT_ViTL_DLRSD_layer5_model_final.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/rskt_official_vitl_dlrsd_hf.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "segearth_ov3": {
+          "status": "PASS",
+          "signature": "c2038bcb688f5f24773c21f6b61dc3dbb4ef44594920a13b69b105ef8c37cb48",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV-3/configs/cfg_loveda.py",
+            "dataset_type": "LoveDADataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_only": {
+          "status": "PASS",
+          "signature": "80b6298f9bc971016c76809978ec6c6efa4e3123b7b0a544d115b9f48e0b761c",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "full": {
+          "status": "PASS",
+          "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_presence": {
+          "status": "PASS",
+          "signature": "17ad7349cbc4353f2a3769c27787a289dd7bdcf73e378c42856bbc0a0ae47376",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rose_sam3": {
+          "status": "PASS",
+          "signature": "478be0ce82ef96c9fe8c0a5e9bfc7f205ca872923a23cb98a934173734b273f7",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/ROSE-SAM3/configs/cfg_loveda.py",
+            "dataset_type": "LoveDADataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "piseg": {
+          "status": "PASS",
+          "signature": "25cce835e3a322724a8913ee76805e9841f09529367975c3bcd29923dabab6e4",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/piseg/output_vitl_336_DLRSD.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/piseg_v1_dlrsd_vitl.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        }
+      },
+      "source_files": [
+        {
+          "path": "loveda/019_2807/gt_overlay.png",
+          "bytes": 1225977,
+          "sha256": "fcd1942fb48be3b4de379df396345dd3eab77a433027436b78d9eb2227cbbc45"
+        },
+        {
+          "path": "loveda/019_2807/original.png",
+          "bytes": 1334061,
+          "sha256": "e0701b1e0b13daad0f35421a505808cfd1249f5dcf3e23e43f28a440918c76d0"
+        },
+        {
+          "path": "loveda/019_2807/full_overlay.png",
+          "bytes": 1233587,
+          "sha256": "8ddb5435864ebba92921d957dac5aba943ea37779bb169abb2a62afdc068bdc4"
+        },
+        {
+          "path": "loveda/019_2807/piseg_overlay.png",
+          "bytes": 1226697,
+          "sha256": "d74da7ade92b3914f1b877a5eb3e9a1d84f6bba0784475743bc63ec8ff5b622d"
+        },
+        {
+          "path": "loveda/019_2807/rskt_overlay.png",
+          "bytes": 1218043,
+          "sha256": "77ea8dfcf5ab38fe1f15ffe9a8bf5970f41df18c842d289e33b9b66ba723ffd4"
+        },
+        {
+          "path": "loveda/019_2807/segearth_ov_overlay.png",
+          "bytes": 1254050,
+          "sha256": "b9e79b12b33275f4bbcba4796c17409bc50271754e03480038b9e2d41eb428b9"
+        },
+        {
+          "path": "loveda/019_2807/segearth_ov3_overlay.png",
+          "bytes": 1228611,
+          "sha256": "0327612a829c063af385e6b529bb295fbbeb74e667ad472dafdbbe8cf23d97f5"
+        },
+        {
+          "path": "loveda/019_2807/rose_sam3_overlay.png",
+          "bytes": 1228203,
+          "sha256": "841cc506a617a45b5d5568586a1228e5c80a33cbc52772ad3dbb07d70aa31aed"
+        },
+        {
+          "path": "loveda/019_2807/semantic_only_overlay.png",
+          "bytes": 1226615,
+          "sha256": "c1bc172b2623cdac3fd5d1824125f2c98064133476462368cbf92e969bd5ad72"
+        },
+        {
+          "path": "loveda/019_2807/semantic_presence_overlay.png",
+          "bytes": 1218078,
+          "sha256": "e801c67378525df186652acc7e8f586ce9dd4c43a0bef0af9abd641cbfa5fbb9"
+        }
+      ]
+    },
+    {
+      "dataset": "openearthmap",
+      "sample": "002_accra_30",
+      "size_wh": [
+        1024,
+        1024
+      ],
+      "model_records": {
+        "segearth_ov": {
+          "status": "PASS",
+          "signature": "61d3c0cbefede44e58d887bd6f84ce12fb8a6dc80dd4f70d73733ca1d57bbf36",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV/configs/cfg_openearthmap.py",
+            "dataset_type": "OpenEarthMapDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "gt": {
+          "status": "PASS",
+          "signature": "20be628afb435f944fda4b9ef718c860421db239213b373aff9a337e4f153bda",
+          "checkpoint": null,
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rskt": {
+          "status": "PASS",
+          "signature": "c85a27b49a684b19e239deab5dfc7335762c3165e58f30b0ffbbd9eb24bbde49",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/rskt/RSKT_ViTL_DLRSD_layer5_model_final.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/rskt_official_vitl_dlrsd_hf.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "segearth_ov3": {
+          "status": "PASS",
+          "signature": "c2038bcb688f5f24773c21f6b61dc3dbb4ef44594920a13b69b105ef8c37cb48",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV-3/configs/cfg_openearthmap.py",
+            "dataset_type": "OpenEarthMapDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_only": {
+          "status": "PASS",
+          "signature": "25c885aeccc62cdcf3494c5c4f1f0bf4bac15b0ad5bf52f568e0dae2147fdcbf",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "full": {
+          "status": "PASS",
+          "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_presence": {
+          "status": "PASS",
+          "signature": "1b5aedca3207bc028771fc2c9d3f27f79c665608001b731b807b149c238939a0",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rose_sam3": {
+          "status": "PASS",
+          "signature": "8e4a4a890ec8ab23ebe2f62ea825e24cc268fd04f75cb68a6ada0fc319d5bb75",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/ROSE-SAM3/configs/cfg_openearthmap.py",
+            "dataset_type": "OpenEarthMapDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "piseg": {
+          "status": "PASS",
+          "signature": "25cce835e3a322724a8913ee76805e9841f09529367975c3bcd29923dabab6e4",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/piseg/output_vitl_336_DLRSD.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/piseg_v1_dlrsd_vitl.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        }
+      },
+      "source_files": [
+        {
+          "path": "openearthmap/002_accra_30/gt_overlay.png",
+          "bytes": 1517066,
+          "sha256": "f44fda1e54e7f1ffd82f4b9da83e187ad8b187b8b9b7bb23c5df50869664db98"
+        },
+        {
+          "path": "openearthmap/002_accra_30/original.png",
+          "bytes": 1583472,
+          "sha256": "143a4835dd4ecce9edc133c547f1e98525b9f0047951539fb0af4926aacb3bed"
+        },
+        {
+          "path": "openearthmap/002_accra_30/full_overlay.png",
+          "bytes": 1454161,
+          "sha256": "5bfdf71ba4dba7e3e81e3d83db0dbac08999451ccf714113adcb299227b84901"
+        },
+        {
+          "path": "openearthmap/002_accra_30/piseg_overlay.png",
+          "bytes": 1458197,
+          "sha256": "350863460f4c8d4cdfe1cfdcdbf119f1e2c7431809736faba6cc015c09ea72e2"
+        },
+        {
+          "path": "openearthmap/002_accra_30/rskt_overlay.png",
+          "bytes": 1442293,
+          "sha256": "d51505b7a94590e3bc0c5629ff33cebfc3f4d1a94a714ba474268bff87b7b61f"
+        },
+        {
+          "path": "openearthmap/002_accra_30/segearth_ov_overlay.png",
+          "bytes": 1450237,
+          "sha256": "f528db8b71842f4f4d0f691dbbc07e2514a56fdfef0fca076bb168ba7cfc525c"
+        },
+        {
+          "path": "openearthmap/002_accra_30/segearth_ov3_overlay.png",
+          "bytes": 1546305,
+          "sha256": "1b8995f8ab34a0e88623c3eef56890a1234d74be552fa3d5bd3cdc803b90abe0"
+        },
+        {
+          "path": "openearthmap/002_accra_30/rose_sam3_overlay.png",
+          "bytes": 1491018,
+          "sha256": "5738932ab521ffef6470c102b417d3d94409354daadd17831858c1d8e6e3e1a9"
+        },
+        {
+          "path": "openearthmap/002_accra_30/semantic_only_overlay.png",
+          "bytes": 1454434,
+          "sha256": "232c3b2adb9eb317e0112539a3b06d13cf3c1e89a0e9042082d4fade7d28b7cc"
+        },
+        {
+          "path": "openearthmap/002_accra_30/semantic_presence_overlay.png",
+          "bytes": 1451944,
+          "sha256": "c85a4f2a3154f819f0b347088bead5da62c7201d14b78adb891ba370680d4e96"
+        }
+      ]
+    },
+    {
+      "dataset": "potsdam",
+      "sample": "004_2_13_3072_3072_3584_3584",
+      "size_wh": [
+        512,
+        512
+      ],
+      "model_records": {
+        "segearth_ov": {
+          "status": "PASS",
+          "signature": "61d3c0cbefede44e58d887bd6f84ce12fb8a6dc80dd4f70d73733ca1d57bbf36",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV/configs/cfg_potsdam.py",
+            "dataset_type": "PotsdamDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "gt": {
+          "status": "PASS",
+          "signature": "20be628afb435f944fda4b9ef718c860421db239213b373aff9a337e4f153bda",
+          "checkpoint": null,
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rskt": {
+          "status": "PASS",
+          "signature": "c85a27b49a684b19e239deab5dfc7335762c3165e58f30b0ffbbd9eb24bbde49",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/rskt/RSKT_ViTL_DLRSD_layer5_model_final.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/rskt_official_vitl_dlrsd_hf.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "segearth_ov3": {
+          "status": "PASS",
+          "signature": "c2038bcb688f5f24773c21f6b61dc3dbb4ef44594920a13b69b105ef8c37cb48",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV-3/configs/cfg_potsdam.py",
+            "dataset_type": "PotsdamDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_only": {
+          "status": "PASS",
+          "signature": "2ae9a7e9f34325fbf9f7ba24f810afb30ae9f3efee34228de990bfc55e7d0cd7",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "full": {
+          "status": "PASS",
+          "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_presence": {
+          "status": "PASS",
+          "signature": "db213a489cf9b0026495462cc073df5313c4db9badfe132f379c9678ed50696d",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rose_sam3": {
+          "status": "PASS",
+          "signature": "8a0c68e0cf046115e5c19f5289e01ddeeb91ef19b2025d5114e0bf75d4637f03",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/ROSE-SAM3/configs/cfg_potsdam.py",
+            "dataset_type": "PotsdamDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "piseg": {
+          "status": "PASS",
+          "signature": "25cce835e3a322724a8913ee76805e9841f09529367975c3bcd29923dabab6e4",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/piseg/output_vitl_336_DLRSD.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/piseg_v1_dlrsd_vitl.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        }
+      },
+      "source_files": [
+        {
+          "path": "potsdam/004_2_13_3072_3072_3584_3584/gt_overlay.png",
+          "bytes": 381399,
+          "sha256": "e228c7594977d6cc5bd7426b521e2dbe61fbb3ab5b8235976865af45560fe6cd"
+        },
+        {
+          "path": "potsdam/004_2_13_3072_3072_3584_3584/original.png",
+          "bytes": 425430,
+          "sha256": "a86af105ac81372a933c3e3a98c4c052bebb236f05067345282ecbca53a94f77"
+        },
+        {
+          "path": "potsdam/004_2_13_3072_3072_3584_3584/full_overlay.png",
+          "bytes": 364518,
+          "sha256": "4f2d4e5d8c2f897aac1e4ef0571a961986217a695b592173cdc7264c8f815bf4"
+        },
+        {
+          "path": "potsdam/004_2_13_3072_3072_3584_3584/piseg_overlay.png",
+          "bytes": 363963,
+          "sha256": "4cf248487b9502f8b3134f1049af91a5a0665d9b73cf37283b1914b589a20bb8"
+        },
+        {
+          "path": "potsdam/004_2_13_3072_3072_3584_3584/rskt_overlay.png",
+          "bytes": 363058,
+          "sha256": "4c8d4327a5b4187a99b466720af7b2cd44dd5cf84fa6a4b0463f624c55112fdf"
+        },
+        {
+          "path": "potsdam/004_2_13_3072_3072_3584_3584/segearth_ov_overlay.png",
+          "bytes": 366893,
+          "sha256": "5d2ae1d36b6e13fb989144675aa2eed098999c2551e8ecb22aa384ef73cfd982"
+        },
+        {
+          "path": "potsdam/004_2_13_3072_3072_3584_3584/segearth_ov3_overlay.png",
+          "bytes": 373242,
+          "sha256": "32d1946cba38aecac3a8085306e51d9ec15becd633fbee4a4e1694738aa37ab0"
+        },
+        {
+          "path": "potsdam/004_2_13_3072_3072_3584_3584/rose_sam3_overlay.png",
+          "bytes": 370221,
+          "sha256": "efbab5c996219cb9ead2b2f80cd24dfcd2e12fb52dee7f649611a3acf1d78ce5"
+        },
+        {
+          "path": "potsdam/004_2_13_3072_3072_3584_3584/semantic_only_overlay.png",
+          "bytes": 370287,
+          "sha256": "870973c2dbf14bb9bfd50e7a969f190d3c88d1cb7b6b798aa818530f3d2fb704"
+        },
+        {
+          "path": "potsdam/004_2_13_3072_3072_3584_3584/semantic_presence_overlay.png",
+          "bytes": 370327,
+          "sha256": "171470c45a5b4f6a737727fe3b4eaf3a23f8db691de5864675b67e53eb553cee"
+        }
+      ]
+    },
+    {
+      "dataset": "uavid",
+      "sample": "013_seq16_000800_1080_2160_0_1280",
+      "size_wh": [
+        1280,
+        1080
+      ],
+      "model_records": {
+        "segearth_ov": {
+          "status": "PASS",
+          "signature": "61d3c0cbefede44e58d887bd6f84ce12fb8a6dc80dd4f70d73733ca1d57bbf36",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV/configs/cfg_uavid.py",
+            "dataset_type": "UAVidDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "gt": {
+          "status": "PASS",
+          "signature": "20be628afb435f944fda4b9ef718c860421db239213b373aff9a337e4f153bda",
+          "checkpoint": null,
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rskt": {
+          "status": "PASS",
+          "signature": "c85a27b49a684b19e239deab5dfc7335762c3165e58f30b0ffbbd9eb24bbde49",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/rskt/RSKT_ViTL_DLRSD_layer5_model_final.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/rskt_official_vitl_dlrsd_hf.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "segearth_ov3": {
+          "status": "PASS",
+          "signature": "c2038bcb688f5f24773c21f6b61dc3dbb4ef44594920a13b69b105ef8c37cb48",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV-3/configs/cfg_uavid.py",
+            "dataset_type": "UAVidDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_only": {
+          "status": "PASS",
+          "signature": "d6b0ee2a3550a4a8edf27606816c923751c76114a476bb286d0b682abe23e788",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "full": {
+          "status": "PASS",
+          "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_presence": {
+          "status": "PASS",
+          "signature": "ad6155452e09efe02ad85a32776f7fcb1138f1463272826ed0597a281dc5e3d9",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rose_sam3": {
+          "status": "PASS",
+          "signature": "0c9525fe672d0f706ded6fb353ed46946416745ac10fa2f9727ba73f855aadff",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/ROSE-SAM3/configs/cfg_uavid.py",
+            "dataset_type": "UAVidDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "piseg": {
+          "status": "PASS",
+          "signature": "25cce835e3a322724a8913ee76805e9841f09529367975c3bcd29923dabab6e4",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/piseg/output_vitl_336_DLRSD.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/piseg_v1_dlrsd_vitl.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        }
+      },
+      "source_files": [
+        {
+          "path": "uavid/013_seq16_000800_1080_2160_0_1280/gt_overlay.png",
+          "bytes": 1926222,
+          "sha256": "320f655799abe80e8e4a54a5d9ddbe121a60b6209c8a5195a236807be7ce987c"
+        },
+        {
+          "path": "uavid/013_seq16_000800_1080_2160_0_1280/original.png",
+          "bytes": 1876936,
+          "sha256": "3b22e243207d3a05e76f1db181ca0183597d15a9fe9dfd992bdead569b49e142"
+        },
+        {
+          "path": "uavid/013_seq16_000800_1080_2160_0_1280/full_overlay.png",
+          "bytes": 1921750,
+          "sha256": "bceece6a1957eaf92fcdccc35bc62348371c1196c5568a49069c678f2d18f089"
+        },
+        {
+          "path": "uavid/013_seq16_000800_1080_2160_0_1280/piseg_overlay.png",
+          "bytes": 1925074,
+          "sha256": "af8db38185c851c463665fedaf5a45bc0d8bcbd71f82d03156e84beda9ef5819"
+        },
+        {
+          "path": "uavid/013_seq16_000800_1080_2160_0_1280/rskt_overlay.png",
+          "bytes": 1924558,
+          "sha256": "d53d77fc831095f4f587bfbe921dbcef90acf690ee4bc2c5c8e6aae1853b6bd8"
+        },
+        {
+          "path": "uavid/013_seq16_000800_1080_2160_0_1280/segearth_ov_overlay.png",
+          "bytes": 1932717,
+          "sha256": "b1373bdc5557cf074d225c75a52ada6436764690508c34d43177255cdfc27566"
+        },
+        {
+          "path": "uavid/013_seq16_000800_1080_2160_0_1280/segearth_ov3_overlay.png",
+          "bytes": 1926103,
+          "sha256": "41410e09fab74c53c97b784a42cd03140af37f2262c80e8ebfa04b6bddcdd41d"
+        },
+        {
+          "path": "uavid/013_seq16_000800_1080_2160_0_1280/rose_sam3_overlay.png",
+          "bytes": 1949125,
+          "sha256": "94a47948d9f41cc5b16e42d28915908fbc961ef733c17bd285bd1a6852bf7f6e"
+        },
+        {
+          "path": "uavid/013_seq16_000800_1080_2160_0_1280/semantic_only_overlay.png",
+          "bytes": 1924978,
+          "sha256": "a77904b272a667737697b8abc452c4538e8e57c956715afe1598de17161a44eb"
+        },
+        {
+          "path": "uavid/013_seq16_000800_1080_2160_0_1280/semantic_presence_overlay.png",
+          "bytes": 1922339,
+          "sha256": "d8fcfdf45824759d57cb158622c7a8e10cb5dd1edffb4c5297335fc38198086d"
+        }
+      ]
+    },
+    {
+      "dataset": "udd5",
+      "sample": "002_000261",
+      "size_wh": [
+        4096,
+        2160
+      ],
+      "model_records": {
+        "segearth_ov": {
+          "status": "PASS",
+          "signature": "61d3c0cbefede44e58d887bd6f84ce12fb8a6dc80dd4f70d73733ca1d57bbf36",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV/configs/cfg_udd5.py",
+            "dataset_type": "UDD5Dataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "gt": {
+          "status": "PASS",
+          "signature": "20be628afb435f944fda4b9ef718c860421db239213b373aff9a337e4f153bda",
+          "checkpoint": null,
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rskt": {
+          "status": "PASS",
+          "signature": "c85a27b49a684b19e239deab5dfc7335762c3165e58f30b0ffbbd9eb24bbde49",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/rskt/RSKT_ViTL_DLRSD_layer5_model_final.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/rskt_official_vitl_dlrsd_hf.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "segearth_ov3": {
+          "status": "PASS",
+          "signature": "c2038bcb688f5f24773c21f6b61dc3dbb4ef44594920a13b69b105ef8c37cb48",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV-3/configs/cfg_udd5.py",
+            "dataset_type": "UDD5Dataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_only": {
+          "status": "PASS",
+          "signature": "3c0a625415c52dee89d6f4498d43249327818a970e3e725f46c31b88513617bc",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "full": {
+          "status": "PASS",
+          "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_presence": {
+          "status": "PASS",
+          "signature": "157a3558b0b0e50f5bee4a20ddd13692bddc1b41e5ed94e56adb47ad59040bac",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rose_sam3": {
+          "status": "PASS",
+          "signature": "39aa26283280e05b8b70afe4fff4a476789e1d6d0061d130ce840145ffbb0e67",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/ROSE-SAM3/configs/cfg_udd5.py",
+            "dataset_type": "UDD5Dataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "piseg": {
+          "status": "PASS",
+          "signature": "25cce835e3a322724a8913ee76805e9841f09529367975c3bcd29923dabab6e4",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/piseg/output_vitl_336_DLRSD.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/piseg_v1_dlrsd_vitl.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        }
+      },
+      "source_files": [
+        {
+          "path": "udd5/002_000261/gt_overlay.png",
+          "bytes": 4985529,
+          "sha256": "932f80364a1321b4e97f990b89955915ee2acb70109d15dfa10cd102e7b49c92"
+        },
+        {
+          "path": "udd5/002_000261/original.png",
+          "bytes": 4755965,
+          "sha256": "db0bb3162a1abfaa392e058902a3badb57d57bec2edbfdd660b559038eeb051e"
+        },
+        {
+          "path": "udd5/002_000261/full_overlay.png",
+          "bytes": 4937591,
+          "sha256": "df41fdad1f8b830e90cff39e1e1a143990eb66ba86c720ef2660ad75adfa11e2"
+        },
+        {
+          "path": "udd5/002_000261/piseg_overlay.png",
+          "bytes": 4978451,
+          "sha256": "6583a8f0eabf07bdaa8e34c524f58534e96bf3ec3c018f2923c328be0f5d5afa"
+        },
+        {
+          "path": "udd5/002_000261/rskt_overlay.png",
+          "bytes": 4943880,
+          "sha256": "260e9aec3376ab9e53141917db91389d0485f583942bbc59f264200d216bd22d"
+        },
+        {
+          "path": "udd5/002_000261/segearth_ov_overlay.png",
+          "bytes": 5028825,
+          "sha256": "ab691a6339e25bcdfe4f331b1d70baab92e6232cf27f5d8c270d3ebbc1a0455f"
+        },
+        {
+          "path": "udd5/002_000261/segearth_ov3_overlay.png",
+          "bytes": 4978871,
+          "sha256": "bd981367ae0f4bc1b68fca1c2addf9db85db99f192a2dbf475c308b2a0f8ae10"
+        },
+        {
+          "path": "udd5/002_000261/rose_sam3_overlay.png",
+          "bytes": 4980836,
+          "sha256": "bf9250b93c36504911887e38b44e91443a37fc936a6710c5d22035149ec7ef2e"
+        },
+        {
+          "path": "udd5/002_000261/semantic_only_overlay.png",
+          "bytes": 4938650,
+          "sha256": "1d3c28546fd528a63cb5e9d4439988d68b4922982a7cfee41ecdac5581a3ff14"
+        },
+        {
+          "path": "udd5/002_000261/semantic_presence_overlay.png",
+          "bytes": 4937108,
+          "sha256": "02a3f3bab630ecc239b7ceaaba569c14c89ab1ebb5d52b2f59a05d6cd6146bdc"
+        }
+      ]
+    },
+    {
+      "dataset": "vaihingen",
+      "sample": "004_area10_512_1024_1024_1536",
+      "size_wh": [
+        512,
+        512
+      ],
+      "model_records": {
+        "segearth_ov": {
+          "status": "PASS",
+          "signature": "61d3c0cbefede44e58d887bd6f84ce12fb8a6dc80dd4f70d73733ca1d57bbf36",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV/configs/cfg_vaihingen.py",
+            "dataset_type": "ISPRSDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "gt": {
+          "status": "PASS",
+          "signature": "20be628afb435f944fda4b9ef718c860421db239213b373aff9a337e4f153bda",
+          "checkpoint": null,
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rskt": {
+          "status": "PASS",
+          "signature": "c85a27b49a684b19e239deab5dfc7335762c3165e58f30b0ffbbd9eb24bbde49",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/rskt/RSKT_ViTL_DLRSD_layer5_model_final.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/rskt_official_vitl_dlrsd_hf.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "segearth_ov3": {
+          "status": "PASS",
+          "signature": "c2038bcb688f5f24773c21f6b61dc3dbb4ef44594920a13b69b105ef8c37cb48",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV-3/configs/cfg_vaihingen.py",
+            "dataset_type": "ISPRSDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_only": {
+          "status": "PASS",
+          "signature": "797cb482c7ecc70446cde41c65481d5f1b7603e05919224f2d223d3530d893ea",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "full": {
+          "status": "PASS",
+          "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_presence": {
+          "status": "PASS",
+          "signature": "db7cdbef054dc5f70c11c4241092fa9092d7857173d4320ac79686ad1b684bf9",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rose_sam3": {
+          "status": "PASS",
+          "signature": "5e063cf247e11a7f6d3945375d735495ee61d94016623792ba63ea7708f8b7c9",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/ROSE-SAM3/configs/cfg_vaihingen.py",
+            "dataset_type": "ISPRSDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "piseg": {
+          "status": "PASS",
+          "signature": "25cce835e3a322724a8913ee76805e9841f09529367975c3bcd29923dabab6e4",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/piseg/output_vitl_336_DLRSD.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/piseg_v1_dlrsd_vitl.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        }
+      },
+      "source_files": [
+        {
+          "path": "vaihingen/004_area10_512_1024_1024_1536/gt_overlay.png",
+          "bytes": 365769,
+          "sha256": "58374f44448d4e77f6c1fed476e23a98ab2ddf72ad71871c223e12862b35e0c1"
+        },
+        {
+          "path": "vaihingen/004_area10_512_1024_1024_1536/original.png",
+          "bytes": 398143,
+          "sha256": "b703ee22267e3784adb5c148c5075487050acb80dfeb1bcc085c24d779b6a28d"
+        },
+        {
+          "path": "vaihingen/004_area10_512_1024_1024_1536/full_overlay.png",
+          "bytes": 344823,
+          "sha256": "1d49d9daba0de1fd14d29a653e402b3de06396c48a4062e1c8f5e1b15ad75472"
+        },
+        {
+          "path": "vaihingen/004_area10_512_1024_1024_1536/piseg_overlay.png",
+          "bytes": 346386,
+          "sha256": "94115f69a9f2613563d075310ad2ab37219c4d58b12778c8b23944200d2e7f2e"
+        },
+        {
+          "path": "vaihingen/004_area10_512_1024_1024_1536/rskt_overlay.png",
+          "bytes": 344060,
+          "sha256": "545e9493589404892daa46399eac9515bee4ad2ae1f00cabf30ac96940dbffb9"
+        },
+        {
+          "path": "vaihingen/004_area10_512_1024_1024_1536/segearth_ov_overlay.png",
+          "bytes": 349477,
+          "sha256": "912721fec3689da7b59e3d3d3e61cdfe840fe14e3f837c6600db7d356d154209"
+        },
+        {
+          "path": "vaihingen/004_area10_512_1024_1024_1536/segearth_ov3_overlay.png",
+          "bytes": 353193,
+          "sha256": "4ace07b29aac62cb41db02f8e34c9e7c41923aa872485e8b33fe578cf7919481"
+        },
+        {
+          "path": "vaihingen/004_area10_512_1024_1024_1536/rose_sam3_overlay.png",
+          "bytes": 351158,
+          "sha256": "a591fab7d029275f0aff7285a57a933125fde176bcef9f4254158521efdcff81"
+        },
+        {
+          "path": "vaihingen/004_area10_512_1024_1024_1536/semantic_only_overlay.png",
+          "bytes": 347051,
+          "sha256": "c8d746020b6de0ff26962d7abbc75c1dddef167935a44f0b8925f43474272c76"
+        },
+        {
+          "path": "vaihingen/004_area10_512_1024_1024_1536/semantic_presence_overlay.png",
+          "bytes": 347147,
+          "sha256": "f863932ccf249dfd06cee2c86d6381c0f55691f2c6bbee1295dac7f8f057a01b"
+        }
+      ]
+    },
+    {
+      "dataset": "vdd",
+      "sample": "007_DJI_0335",
+      "size_wh": [
+        4000,
+        3000
+      ],
+      "model_records": {
+        "segearth_ov": {
+          "status": "PASS",
+          "signature": "61d3c0cbefede44e58d887bd6f84ce12fb8a6dc80dd4f70d73733ca1d57bbf36",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV/configs/cfg_vdd.py",
+            "dataset_type": "VDDDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "gt": {
+          "status": "PASS",
+          "signature": "20be628afb435f944fda4b9ef718c860421db239213b373aff9a337e4f153bda",
+          "checkpoint": null,
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rskt": {
+          "status": "PASS",
+          "signature": "c85a27b49a684b19e239deab5dfc7335762c3165e58f30b0ffbbd9eb24bbde49",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/rskt/RSKT_ViTL_DLRSD_layer5_model_final.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/rskt_official_vitl_dlrsd_hf.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "segearth_ov3": {
+          "status": "PASS",
+          "signature": "c2038bcb688f5f24773c21f6b61dc3dbb4ef44594920a13b69b105ef8c37cb48",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV-3/configs/cfg_vdd.py",
+            "dataset_type": "VDDDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_only": {
+          "status": "PASS",
+          "signature": "80b34370538cf710898c64272b4f0e27a69da87cd8eeba61bc1ae54188cd4dba",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "full": {
+          "status": "PASS",
+          "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "semantic_presence": {
+          "status": "PASS",
+          "signature": "ca411e34a8dfe1404c50a7290d6e5101763365e4fd6884bb899c0d9acea84328",
+          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rose_sam3": {
+          "status": "PASS",
+          "signature": "9e8cc85f5a20cae314a8ede973d1d32a3b53dfe9565502a8c44906d501e6df25",
+          "checkpoint": null,
+          "config": {
+            "source": "/root/autodl-tmp/ovrs_baselines/repos/ROSE-SAM3/configs/cfg_vdd.py",
+            "dataset_type": "VDDDataset"
+          },
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "piseg": {
+          "status": "PASS",
+          "signature": "25cce835e3a322724a8913ee76805e9841f09529367975c3bcd29923dabab6e4",
+          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/piseg/output_vitl_336_DLRSD.pth",
+          "config": "/root/autodl-tmp/ovrs_baselines/configs/piseg_v1_dlrsd_vitl.yaml",
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        }
+      },
+      "source_files": [
+        {
+          "path": "vdd/007_DJI_0335/gt_overlay.png",
+          "bytes": 20749944,
+          "sha256": "3ff8c2ed6c178debc8f341658b6328d0a0f8ec36ae2acbebd6ea340f6481bcbe"
+        },
+        {
+          "path": "vdd/007_DJI_0335/original.png",
+          "bytes": 23770504,
+          "sha256": "645b594ab9978a4ce11958b93539f1f5dba2cdece5389cccd1d5a1077ee894d7"
+        },
+        {
+          "path": "vdd/007_DJI_0335/full_overlay.png",
+          "bytes": 20717582,
+          "sha256": "a6c835f705e54e9359a469cbe0313211b6cb257a47324bbfc1b9223aafbb1173"
+        },
+        {
+          "path": "vdd/007_DJI_0335/piseg_overlay.png",
+          "bytes": 20758225,
+          "sha256": "7a5afbe21690556e44aefe90fe26745bc3e80df19eae10516e0eb54ba329a86f"
+        },
+        {
+          "path": "vdd/007_DJI_0335/rskt_overlay.png",
+          "bytes": 20728530,
+          "sha256": "0b05a9d6e6f26a0c0817511f5850e0369e49332f16533ef939b5fd6abcce6478"
+        },
+        {
+          "path": "vdd/007_DJI_0335/segearth_ov_overlay.png",
+          "bytes": 20786777,
+          "sha256": "c12628a62b56ce3eeacddbeebe17d59e61e12bdedb2cd18b3253c63ea5a9df70"
+        },
+        {
+          "path": "vdd/007_DJI_0335/segearth_ov3_overlay.png",
+          "bytes": 20768773,
+          "sha256": "bd1519ee324bd856100d67a25eb44bbeeb34d47b7c84d590966fade0041dfd96"
+        },
+        {
+          "path": "vdd/007_DJI_0335/rose_sam3_overlay.png",
+          "bytes": 20773377,
+          "sha256": "6f002c95eeee1e377f631310dd234b119586e37b259f9875c2dd3e61865acbaa"
+        },
+        {
+          "path": "vdd/007_DJI_0335/semantic_only_overlay.png",
+          "bytes": 20731169,
+          "sha256": "c2278b5c378f34cd01066cba6be1bd62be4a383f7c887f2bb0a562ebc38596fe"
+        },
+        {
+          "path": "vdd/007_DJI_0335/semantic_presence_overlay.png",
+          "bytes": 20722278,
+          "sha256": "8dd300c825af29c64c55c5276410b743f7c8743b79d8c86f2225cb437515a723"
+        }
+      ]
+    }
+  ],
+  "storage": "80 figure images are embedded in qualitative_comparison.drawio; standalone PNGs and duplicate status/config exports removed after checksum verification. source_files record original server paths and hashes."
+}

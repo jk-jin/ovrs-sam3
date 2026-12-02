@@ -4,3 +4,7 @@ generated/
 
 # Paper figures are exported only as PDF.
 figures/*.svg
+
+# Editor backups and optional review previews are not paper sources.
+figures/src/.*.bkp
+figures/*_preview.png
