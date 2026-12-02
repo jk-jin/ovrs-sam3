@@ -4,10 +4,24 @@ import importlib.util
 import json
 import tempfile
 import unittest
+import sys
+from unittest.mock import patch
 from types import SimpleNamespace
 from pathlib import Path
 spec=importlib.util.spec_from_file_location('renderer',Path(__file__).with_name('build_experiment_tables.py'))
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+
+def native_csv(paper,path):
+    sys.path.insert(0,str(paper.parent))
+    from utils.experiment_results import scan_results,record_to_long_row,write_csv
+    records,errors=scan_results([paper/'data/native_results/paper_final'])
+    if errors:raise AssertionError(errors)
+    rows=[record_to_long_row(r) for r in records]
+    write_csv(path,list(rows[0]),rows)
+
+def current_native(paper):
+    with tempfile.TemporaryDirectory() as d:
+        p=Path(d)/'native.csv';native_csv(paper,p);return m.read_native(p)
 
 class RendererBoundaries(unittest.TestCase):
     def test_approved_reported_value_preserves_protocol_limit(self):
@@ -18,7 +32,7 @@ class RendererBoundaries(unittest.TestCase):
         approved={'approved_reported_result_ids':['reported']}
         display,value,matched=resolve(approved)
         self.assertEqual(value,25.11)
-        self.assertEqual(display,'25.11')
+        self.assertEqual(display,'25.1')
         self.assertFalse(matched)
         row['panel']='native'
         with self.assertRaises(m.DataError):resolve(approved)
@@ -26,9 +40,9 @@ class RendererBoundaries(unittest.TestCase):
         self.assertEqual(resolve(approved),('--',None,False))
 
     def test_zero_missing_and_units(self):
-        self.assertEqual(m.scalar_literature({'value':'0','unit':'percent'}),('0',0))
+        self.assertEqual(m.scalar_literature({'value':'0','unit':'percent'}),('0.0',0))
         self.assertEqual(m.scalar_literature({'value':'','unit':'percent'}),('--',None))
-        self.assertEqual(m.scalar_literature({'value':'0.25','unit':'fraction'}),('25.00',25))
+        self.assertEqual(m.scalar_literature({'value':'0.25','unit':'fraction'}),('25.0',25))
         for n in ['NaN','inf','-0.1','100.01','--']:
             with self.assertRaises(m.DataError):m.number(n,100)
         with self.assertRaises(m.DataError):m.number('25',1)
@@ -112,7 +126,8 @@ class RendererBoundaries(unittest.TestCase):
         paper=Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as d:
             args=SimpleNamespace(spec=paper/'data/table_spec.json',literature=paper/'data/literature_results.csv',
-                                 native=Path(d)/'absent.csv',output=Path(d)/'tables',draft=True)
+                                 native=Path(d)/'native.csv',output=Path(d)/'tables',draft=True)
+            native_csv(paper,args.native)
             m.build(args)
             expected={'main_rskt8.tex','main_segearth8.tex','loveda_per_class.tex',
                       'ablation_core.tex','ablation_freeze.tex','efficiency.tex'}
@@ -164,12 +179,12 @@ class RendererBoundaries(unittest.TestCase):
         row=next(r for r in config['main_rows'] if r['row_id']=='rskt_seg_dlrsd_large')
         cells=m.comparison_cells(row,records,{},config,[],first)
         self.assertEqual(len(cells),9)
-        self.assertEqual(cells[1],'54.32')
-        self.assertEqual(cells[-1],'46.21')
+        self.assertEqual(cells[1],'54.3')
+        self.assertEqual(cells[-1],'46.2')
         row=next(r for r in config['main_rows'] if r['row_id']=='ov3_original')
         cells=m.comparison_cells(row,records,{},config,[],second)
         self.assertEqual(cells[:2],['42.9','27.6'])
-        self.assertEqual(cells[-1],'53.42')
+        self.assertEqual(cells[-1],'53.4')
         row=dict(row,reported_protocols={'iSAID':'15-IgnBG'})
         cells=m.comparison_cells(row,records,{},config,[],second)
         self.assertEqual(cells[1],'--');self.assertEqual(cells[-1],'--')
@@ -191,7 +206,7 @@ class RendererBoundaries(unittest.TestCase):
             self.assertEqual(len(layout['row_ids']),count)
             self.assertTrue({'full','semantic_only','semantic_presence'} <= set(layout['row_ids']))
             for rid in layout['row_ids']:
-                cells=m.comparison_cells(registry[rid],records,{},config,[],layout)
+                cells=m.comparison_cells(registry[rid],records,current_native(paper),config,[],layout)
                 self.assertEqual(len(cells),9)
                 self.assertNotIn(r'\multicolumn',' & '.join(cells))
             content=(paper/'tables'/layout['file']).read_text()
@@ -226,14 +241,16 @@ class RendererBoundaries(unittest.TestCase):
             row['native_selection'][key]=dict(eval_ids=ids,expected_seeds=[1,2],
                 checkpoint_sha256_by_seed={'1':'1'*64,'2':'2'*64},eval_protocol_id=key,eval_split='val')
         result=m.comparison_cells(row,{},records,config,[],layout)
-        self.assertEqual(result[-1],r'50.00 $\pm$ 0.00')
-        self.assertIn(r'$\pm$ 42.43',result[0])
+        self.assertEqual(result[-1],r'50.0 $\pm$ 0.0')
+        self.assertIn(r'$\pm$ 42.4',result[0])
         row['native_selection'].pop('VDD')
         self.assertEqual(m.comparison_cells(row,{},records,config,[],layout)[-1],'--')
 
     def test_isaid_dual_protocol_reuses_weights_but_not_protocol_id(self):
         paper=Path(__file__).resolve().parents[1]
         config=json.loads((paper/'data/table_spec.json').read_text())
+        for row in config['main_rows']:row['native_selection']={}
+        config['ablation_native_selection']={}
         full=next(r for r in config['main_rows'] if r['row_id']=='full')
         selector=dict(eval_ids=['one'],expected_seeds=[42],checkpoint_sha256_by_seed={'42':'a'*64},
                       eval_protocol_id='ignore-bg',eval_split='val')
@@ -325,7 +342,7 @@ class RendererBoundaries(unittest.TestCase):
             path.write_text(json.dumps({'eval_id':'measure','checkpoint':{'sha256':h},'efficiency':{'latency_ms':0}}))
             r={'source':'native','status':'completed','role':'evaluation','is_full':'true','result_path':str(path),'checkpoint_sha256':h}
             selected={'eval_id':'measure','checkpoint_sha256':h,'json_path':'efficiency.latency_ms','display_scale':1}
-            self.assertEqual(m.measurement(selected,{'measure':r},'P00','time_ms',[]),'0.00')
+            self.assertEqual(m.measurement(selected,{'measure':r},'P00','time_ms',[]),'0.0')
             selected['checkpoint_sha256']='d'*64
             with self.assertRaises(m.DataError):m.measurement(selected,{'measure':r},'P00','time_ms',[])
             missing=[]
@@ -349,6 +366,23 @@ class RendererBoundaries(unittest.TestCase):
             with self.assertRaises(m.DataError):m.read_literature(out)
         row=dict(row_id='r',method_id='x',variant_id='y',literature_record_ids={'LoveDA':['first','second']})
         with self.assertRaises(m.DataError):m.resolve(row,'LoveDA',{}, {}, {}, [])
+
+    def test_best_values_use_displayed_precision_and_keep_all_ties(self):
+        rows=[['A','10.04','--'],['B','10.03','0'],r'\midrule',['C','9.9','1.0']]
+        result=m.format_and_bold(rows)
+        self.assertEqual(result[0][1],r'\textbf{10.0}')
+        self.assertEqual(result[1][1],r'\textbf{10.0}')
+        self.assertEqual(result[1][2],'0.0')
+        self.assertEqual(result[3][2],r'\textbf{1.0}')
+        self.assertEqual(m.format_and_bold([['A','2.0'],['B','1.0']],True)[1][1],r'\textbf{1.0}')
+
+    def test_ablation_average_uses_unrounded_seed_scores(self):
+        config=dict(ablation_datasets=['A','B','C'],native_decimals=1)
+        row=dict(native_selection={ds:{} for ds in config['ablation_datasets']})
+        with patch.object(m,'native_scores',side_effect=[{42:10.049},{42:10.049},{42:10.069}]):
+            self.assertEqual(m.ablation_average(row,{},config),'10.1')
+        row['native_selection'].pop('C')
+        self.assertEqual(m.ablation_average(row,{},config),'--')
 
 if __name__=='__main__':unittest.main()
 

@@ -10,25 +10,25 @@
 Method & \shortstack{Adaptation\\data} & DLRSD & \shortstack{iSAID\\15 cls.\\IgnBG} & LoveDA & Potsdam & Vaihingen & UAVid & UDD5 & VDD & Avg.\\
 \midrule
 \multicolumn{11}{l}{\textbf{Training on remote sensing segmentation data}}\\
-SCAN~\cite{liu2024openvocabularysegmentationsemanticassistedcalibration} & DLRSD & 52.42 & 44.28 & 23.17 & 27.45 & 15.23 & 20.28 & 34.14 & 29.24 & 30.78\\
-SAN~\cite{xu2023adapternetworkopenvocabularysemantic} & DLRSD & 86.45 & 49.56 & 25.33 & 37.25 & 39.22 & 23.53 & 37.23 & 35.83 & 41.80\\
-SED~\cite{xie2024sedsimpleencoderdecoderopenvocabulary} & DLRSD & 87.68 & 51.23 & 24.55 & 29.35 & 39.02 & 21.33 & 35.73 & 32.53 & 40.18\\
-CAT-Seg~\cite{choCATSegCostAggregation2024} & DLRSD & 88.68 & 53.34 & 28.64 & 35.75 & 42.30 & 25.73 & 40.24 & 39.14 & 44.23\\
-OVRS~\cite{caoOVRSHighResolution2025} & DLRSD & 88.85 & 52.65 & 31.53 & 36.44 & 43.50 & 24.13 & 40.82 & 37.23 & 44.39\\
-GSNet~\cite{yeOpenVocabularyRemoteSensing2025} & DLRSD & 86.02 & 53.73 & 32.52 & 37.85 & 44.13 & 24.22 & 40.92 & 37.34 & 44.59\\
-RSKT-Seg~\cite{liExploringEfficientOpenVocabulary2026} & DLRSD & 93.49 & 54.32 & 33.23 & 38.44 & 42.69 & 25.72 & 42.10 & 39.69 & 46.21\\
-Pi-Seg~\cite{liPerturbationRegularizedOpenVocabularyRemote2026} & DLRSD & -- & -- & 39.00 & 35.33 & 44.18 & 33.58 & 59.08 & 47.73 & --\\
-UGDMoE~\cite{quUGDMoE2026} & DLRSD & 93.35 & -- & 34.17 & 38.21 & 44.92 & 26.85 & 43.78 & 40.12 & --\\
-SkySense-O~\cite{zhuSkySenseOOpenWorldRemote2025a} & Sky-SA & -- & -- & 38.30 & 54.10 & 51.64 & -- & -- & -- & --\\
-ReCA-SAM3 & DLRSD & -- & -- & -- & -- & -- & -- & -- & -- & --\\
+SCAN~\cite{liu2024openvocabularysegmentationsemanticassistedcalibration} & DLRSD & 52.4 & 44.3 & 23.2 & 27.5 & 15.2 & 20.3 & 34.1 & 29.2 & 30.8\\
+SAN~\cite{xu2023adapternetworkopenvocabularysemantic} & DLRSD & 86.5 & 49.6 & 25.3 & 37.3 & 39.2 & 23.5 & 37.2 & 35.8 & 41.8\\
+SED~\cite{xie2024sedsimpleencoderdecoderopenvocabulary} & DLRSD & 87.7 & 51.2 & 24.6 & 29.4 & 39.0 & 21.3 & 35.7 & 32.5 & 40.2\\
+CAT-Seg~\cite{choCATSegCostAggregation2024} & DLRSD & 88.7 & 53.3 & 28.6 & 35.8 & 42.3 & 25.7 & 40.2 & 39.1 & 44.2\\
+OVRS~\cite{caoOVRSHighResolution2025} & DLRSD & 88.9 & 52.7 & 31.5 & 36.4 & 43.5 & 24.1 & 40.8 & 37.2 & 44.4\\
+GSNet~\cite{yeOpenVocabularyRemoteSensing2025} & DLRSD & 86.0 & 53.7 & 32.5 & 37.9 & 44.1 & 24.2 & 40.9 & 37.3 & 44.6\\
+RSKT-Seg~\cite{liExploringEfficientOpenVocabulary2026} & DLRSD & \textbf{93.5} & 54.3 & 33.2 & 38.4 & 42.7 & 25.7 & 42.1 & 39.7 & 46.2\\
+Pi-Seg~\cite{liPerturbationRegularizedOpenVocabularyRemote2026} & DLRSD & -- & -- & 39.0 & 35.3 & 44.2 & 33.6 & 59.1 & 47.7 & --\\
+UGDMoE~\cite{quUGDMoE2026} & DLRSD & 93.4 & -- & 34.2 & 38.2 & 44.9 & 26.9 & 43.8 & 40.1 & --\\
+SkySense-O~\cite{zhuSkySenseOOpenWorldRemote2025a} & Sky-SA & -- & -- & 38.3 & 54.1 & 51.6 & -- & -- & -- & --\\
+ReCA-SAM3 & DLRSD & 74.1 & \textbf{72.3} & \textbf{51.1} & \textbf{61.7} & \textbf{66.9} & 61.0 & \textbf{69.9} & \textbf{65.6} & \textbf{65.3}\\
 \midrule
 \multicolumn{11}{l}{\textbf{Training-free}}\\
-SAM 3 Semantic-only & None & -- & -- & -- & -- & -- & -- & -- & -- & --\\
-SAM 3 Semantic $\times$ Presence & None & -- & -- & -- & -- & -- & -- & -- & -- & --\\
+SAM 3 Semantic-only & None & 22.8 & 31.7 & 35.2 & 54.0 & 63.3 & 50.4 & 66.4 & 44.4 & 46.0\\
+SAM 3 Semantic $\times$ Presence & None & 35.5 & 35.1 & 40.5 & 54.5 & 64.9 & \textbf{61.5} & 68.2 & 63.8 & 53.0\\
 \bottomrule
 \end{tabularx}
 \par\vspace{3pt}
 \begin{minipage}{\linewidth}
-\footnotesize Literature values follow the cited sources. SCAN, SAN, SED, CAT-Seg, OVRS and GSNet use the DLRSD results reported by RSKT-Seg~\cite{liExploringEfficientOpenVocabulary2026}. Avg.: arithmetic mean over all eight dataset scores, including the DLRSD source domain; -- if any score is missing. IgnBG: ground-truth background pixels ignored. The two original SAM 3 baselines use no adaptation data.\par iSAID references (protocol unspecified; mIoU, \%): Pi-Seg: 53.50; UGDMoE: 54.38; SkySense-O: 43.92.
+\footnotesize Literature values follow the cited sources. SCAN, SAN, SED, CAT-Seg, OVRS and GSNet use the DLRSD results reported by RSKT-Seg~\cite{liExploringEfficientOpenVocabulary2026}. Avg.: arithmetic mean over all eight dataset scores, including the DLRSD source domain; -- if any score is missing. IgnBG: ground-truth background pixels ignored. The two original SAM 3 baselines use no adaptation data.\par iSAID references (protocol unspecified; mIoU, \%): Pi-Seg: 53.5; UGDMoE: 54.4; SkySense-O: 43.9. Bold: column best; displayed ties are retained.
 \end{minipage}
 \end{table*}

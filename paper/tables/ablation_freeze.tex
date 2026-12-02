@@ -7,16 +7,16 @@
 \setlength{\tabcolsep}{2pt}
 \begin{tabularx}{\linewidth}{@{}L{0.17\linewidth}L{0.17\linewidth}*{4}{C}@{}}
 \toprule
-\shortstack{Text\\encoder} & \shortstack{Image\\encoder} & LoveDA & Potsdam & UAVid & \shortstack{Trainable\\(M)}\\
+\shortstack{Text\\encoder} & \shortstack{Image\\encoder} & LoveDA & Potsdam & UAVid & Avg.\\
 \midrule
-Attention & Attention & -- & -- & -- & --\\
-Frozen & Frozen & -- & -- & -- & --\\
-Frozen & Attention & -- & -- & -- & --\\
-Attention & Frozen & -- & -- & -- & --\\
+Attention & Attention & \textbf{51.1} & \textbf{61.7} & 61.0 & \textbf{57.9}\\
+Frozen & Frozen & 42.7 & 57.2 & 60.5 & 53.5\\
+Frozen & Attention & 49.3 & 58.5 & 59.9 & 55.9\\
+Attention & Frozen & 45.8 & 59.7 & \textbf{61.1} & 55.5\\
 \bottomrule
 \end{tabularx}
 \par\vspace{3pt}
 \begin{minipage}{\linewidth}
-\footnotesize Attention: attention-parameter tuning; Frozen: no encoder updates. M: million parameters. --: not reported.
+\footnotesize Attention: attention-parameter tuning; Frozen: no encoder updates. Avg.: arithmetic mean over all three dataset scores. --: not reported. Bold: column best; displayed ties are retained.
 \end{minipage}
 \end{table}

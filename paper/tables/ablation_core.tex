@@ -7,19 +7,19 @@
 \setlength{\tabcolsep}{2pt}
 \begin{tabularx}{\linewidth}{@{}L{0.43\linewidth}*{4}{C}@{}}
 \toprule
-Variant & LoveDA & Potsdam & UAVid & \shortstack{Trainable\\(M)}\\
+Variant & LoveDA & Potsdam & UAVid & Avg.\\
 \midrule
-Full (shared multiscale) & -- & -- & -- & --\\
-Strict prompt self-interaction & -- & -- & -- & --\\
-Without RemoteCLIP guidance & -- & -- & -- & --\\
-Without intra-class attention & -- & -- & -- & --\\
-Single-scale window (36 x 36) & -- & -- & -- & --\\
-Unshared multiscale windows & -- & -- & -- & --\\
-Without distillation & -- & -- & -- & --\\
+Full (shared multiscale) & \textbf{51.1} & 61.7 & 61.0 & \textbf{57.9}\\
+Strict prompt self-interaction & 49.6 & 59.5 & 59.3 & 56.1\\
+Without RemoteCLIP guidance & 41.2 & 58.0 & 60.1 & 53.1\\
+Without intra-class attention & 50.2 & 60.5 & \textbf{62.0} & 57.6\\
+Single-scale window (36 x 36) & 50.7 & 61.3 & 59.9 & 57.3\\
+Unshared multiscale windows & 51.0 & 61.5 & 59.9 & 57.5\\
+Without distillation & 51.0 & \textbf{62.1} & 54.3 & 55.8\\
 \bottomrule
 \end{tabularx}
 \par\vspace{3pt}
 \begin{minipage}{\linewidth}
-\footnotesize Each row changes one factor relative to Full. Strict self-interaction allows each prompt to attend only to itself. M: million parameters. --: not reported.
+\footnotesize Each row changes one factor relative to Full. Strict self-interaction allows each prompt to attend only to itself. Avg.: arithmetic mean over all three dataset scores. --: not reported. Bold: column best; displayed ties are retained.
 \end{minipage}
 \end{table}

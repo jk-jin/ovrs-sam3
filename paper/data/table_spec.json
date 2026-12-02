@@ -263,7 +263,138 @@
       "variant_id": "full",
       "label": "ReCA-SAM3",
       "panel": "native",
-      "native_selection": {},
+      "native_selection": {
+        "Potsdam": {
+          "eval_ids": [
+            "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_aa601159"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "potsdam_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "LoveDA": {
+          "eval_ids": [
+            "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_02100fe6"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "loveda_7class_resize1008_v1",
+          "eval_split": "val"
+        },
+        "UDD5": {
+          "eval_ids": [
+            "evaluation_udd_val_step3000_udd_val_resize1008_v1_3de768d0"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "udd_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "DLRSD": {
+          "eval_ids": [
+            "evaluation_dlrsd_val_step3000_dlrsd_ovrsisbench_official_val_resize1008_v1_206c6ccc"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "dlrsd_ovrsisbench_official_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "UAVid": {
+          "eval_ids": [
+            "evaluation_uavid_val_step3000_uavid_7class_merged_car_val_resize1008_v2_a8bc36e8"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "uavid_7class_merged_car_val_resize1008_v2",
+          "eval_split": "val"
+        },
+        "iSAID-16-BG": {
+          "eval_ids": [
+            "evaluation_isaid_val_step3000_isaid_16_bg_val_resize1008_v1_b35ee48a"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "isaid_16_bg_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "iSAID-15-IgnBG": {
+          "eval_ids": [
+            "evaluation_isaid_val_step3000_isaid_15_ignbg_val_resize1008_v1_bc2d1390"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "isaid_15_ignbg_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "Vaihingen": {
+          "eval_ids": [
+            "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_b9916224"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "vaihingen_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "OpenEarthMap": {
+          "eval_ids": [
+            "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_8899e3a2"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+          "eval_split": "val"
+        },
+        "VDD": {
+          "eval_ids": [
+            "evaluation_vdd_val_step3000_vdd_val_resize1008_v1_d26436b0"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "vdd_val_resize1008_v1",
+          "eval_split": "val"
+        }
+      },
       "adaptation_data": "DLRSD",
       "training_dataset": "dlrsd",
       "comparison_group": "Training on remote sensing segmentation data",
@@ -573,7 +704,138 @@
       "panel": "native",
       "adaptation_data": "None",
       "training_dataset": "none",
-      "native_selection": {},
+      "native_selection": {
+        "Potsdam": {
+          "eval_ids": [
+            "evaluation_potsdam_val_step0_potsdam_val_resize1008_v1_944dd7ee"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "potsdam_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "LoveDA": {
+          "eval_ids": [
+            "evaluation_loveda_val_step0_loveda_7class_resize1008_v1_73b8ae32"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "loveda_7class_resize1008_v1",
+          "eval_split": "val"
+        },
+        "UDD5": {
+          "eval_ids": [
+            "evaluation_udd_val_step0_udd_val_resize1008_v1_8bb82e36"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "udd_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "DLRSD": {
+          "eval_ids": [
+            "evaluation_dlrsd_val_step0_dlrsd_ovrsisbench_official_val_resize1008_v1_01ba3a86"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "dlrsd_ovrsisbench_official_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "UAVid": {
+          "eval_ids": [
+            "evaluation_uavid_val_step0_uavid_7class_merged_car_val_resize1008_v2_8cfa9641"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "uavid_7class_merged_car_val_resize1008_v2",
+          "eval_split": "val"
+        },
+        "iSAID-16-BG": {
+          "eval_ids": [
+            "evaluation_isaid_val_step0_isaid_16_bg_val_resize1008_v1_0d5e4b69"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "isaid_16_bg_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "iSAID-15-IgnBG": {
+          "eval_ids": [
+            "evaluation_isaid_val_step0_isaid_15_ignbg_val_resize1008_v1_c9407282"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "isaid_15_ignbg_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "Vaihingen": {
+          "eval_ids": [
+            "evaluation_vaihingen_val_step0_vaihingen_val_resize1008_v1_ab8c054a"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "vaihingen_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "OpenEarthMap": {
+          "eval_ids": [
+            "evaluation_openearthmap_val_step0_openearthmap_wo_xbd_val384_native9_resize1008_v1_b5bbe447"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+          "eval_split": "val"
+        },
+        "VDD": {
+          "eval_ids": [
+            "evaluation_vdd_val_step0_vdd_val_resize1008_v1_23164efd"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "vdd_val_resize1008_v1",
+          "eval_split": "val"
+        }
+      },
       "comparison_group": "Training-free"
     },
     {
@@ -584,7 +846,138 @@
       "panel": "native",
       "adaptation_data": "None",
       "training_dataset": "none",
-      "native_selection": {},
+      "native_selection": {
+        "Potsdam": {
+          "eval_ids": [
+            "evaluation_potsdam_val_step0_potsdam_val_resize1008_v1_a882ebcc"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "potsdam_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "LoveDA": {
+          "eval_ids": [
+            "evaluation_loveda_val_step0_loveda_7class_resize1008_v1_82c33e09"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "loveda_7class_resize1008_v1",
+          "eval_split": "val"
+        },
+        "UDD5": {
+          "eval_ids": [
+            "evaluation_udd_val_step0_udd_val_resize1008_v1_11b3699b"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "udd_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "DLRSD": {
+          "eval_ids": [
+            "evaluation_dlrsd_val_step0_dlrsd_ovrsisbench_official_val_resize1008_v1_75961767"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "dlrsd_ovrsisbench_official_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "UAVid": {
+          "eval_ids": [
+            "evaluation_uavid_val_step0_uavid_7class_merged_car_val_resize1008_v2_e48d53be"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "uavid_7class_merged_car_val_resize1008_v2",
+          "eval_split": "val"
+        },
+        "iSAID-16-BG": {
+          "eval_ids": [
+            "evaluation_isaid_val_step0_isaid_16_bg_val_resize1008_v1_15257675"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "isaid_16_bg_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "iSAID-15-IgnBG": {
+          "eval_ids": [
+            "evaluation_isaid_val_step0_isaid_15_ignbg_val_resize1008_v1_e26299c7"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "isaid_15_ignbg_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "Vaihingen": {
+          "eval_ids": [
+            "evaluation_vaihingen_val_step0_vaihingen_val_resize1008_v1_bd9ff481"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "vaihingen_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "OpenEarthMap": {
+          "eval_ids": [
+            "evaluation_openearthmap_val_step0_openearthmap_wo_xbd_val384_native9_resize1008_v1_3187d242"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+          "eval_split": "val"
+        },
+        "VDD": {
+          "eval_ids": [
+            "evaluation_vdd_val_step0_vdd_val_resize1008_v1_d995c113"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+          },
+          "eval_protocol_id": "vdd_val_resize1008_v1",
+          "eval_split": "val"
+        }
+      },
       "comparison_group": "Training-free"
     }
   ],
@@ -610,8 +1003,419 @@
     "Potsdam",
     "UAVid"
   ],
-  "ablation_native_selection": {},
-  "native_decimals": 2,
+  "ablation_native_selection": {
+    "text_only": {
+      "LoveDA": {
+        "eval_ids": [
+          "evaluation_loveda_val_step2000_loveda_7class_resize1008_v1_b0201ca9"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d"
+        },
+        "eval_protocol_id": "loveda_7class_resize1008_v1",
+        "eval_split": "val"
+      },
+      "Potsdam": {
+        "eval_ids": [
+          "evaluation_potsdam_val_step2000_potsdam_val_resize1008_v1_17e8092c"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d"
+        },
+        "eval_protocol_id": "potsdam_val_resize1008_v1",
+        "eval_split": "val"
+      },
+      "UAVid": {
+        "eval_ids": [
+          "evaluation_uavid_val_step2000_uavid_7class_merged_car_val_resize1008_v2_40fde916"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d"
+        },
+        "eval_protocol_id": "uavid_7class_merged_car_val_resize1008_v2",
+        "eval_split": "val"
+      }
+    },
+    "full": {
+      "LoveDA": {
+        "eval_ids": [
+          "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_02100fe6"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+        },
+        "eval_protocol_id": "loveda_7class_resize1008_v1",
+        "eval_split": "val"
+      },
+      "Potsdam": {
+        "eval_ids": [
+          "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_aa601159"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+        },
+        "eval_protocol_id": "potsdam_val_resize1008_v1",
+        "eval_split": "val"
+      },
+      "UAVid": {
+        "eval_ids": [
+          "evaluation_uavid_val_step3000_uavid_7class_merged_car_val_resize1008_v2_a8bc36e8"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+        },
+        "eval_protocol_id": "uavid_7class_merged_car_val_resize1008_v2",
+        "eval_split": "val"
+      }
+    },
+    "image_only": {
+      "LoveDA": {
+        "eval_ids": [
+          "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_6a1aa917"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "c72692fa77c62cde31cbb2ba91db724d09ac3006c605287e19ca50a4754c7037"
+        },
+        "eval_protocol_id": "loveda_7class_resize1008_v1",
+        "eval_split": "val"
+      },
+      "Potsdam": {
+        "eval_ids": [
+          "evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_9c050256"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "c72692fa77c62cde31cbb2ba91db724d09ac3006c605287e19ca50a4754c7037"
+        },
+        "eval_protocol_id": "potsdam_val_resize1008_v1",
+        "eval_split": "val"
+      },
+      "UAVid": {
+        "eval_ids": [
+          "evaluation_uavid_val_step4000_uavid_7class_merged_car_val_resize1008_v2_7e09aeec"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "c72692fa77c62cde31cbb2ba91db724d09ac3006c605287e19ca50a4754c7037"
+        },
+        "eval_protocol_id": "uavid_7class_merged_car_val_resize1008_v2",
+        "eval_split": "val"
+      }
+    },
+    "frozen_remoteclip": {
+      "LoveDA": {
+        "eval_ids": [
+          "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_d114beb5"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea"
+        },
+        "eval_protocol_id": "loveda_7class_resize1008_v1",
+        "eval_split": "val"
+      },
+      "Potsdam": {
+        "eval_ids": [
+          "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_aba669ec"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea"
+        },
+        "eval_protocol_id": "potsdam_val_resize1008_v1",
+        "eval_split": "val"
+      },
+      "UAVid": {
+        "eval_ids": [
+          "evaluation_uavid_val_step3000_uavid_7class_merged_car_val_resize1008_v2_c6cf5447"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea"
+        },
+        "eval_protocol_id": "uavid_7class_merged_car_val_resize1008_v2",
+        "eval_split": "val"
+      }
+    },
+    "unshared_windows": {
+      "LoveDA": {
+        "eval_ids": [
+          "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_5195b625"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796"
+        },
+        "eval_protocol_id": "loveda_7class_resize1008_v1",
+        "eval_split": "val"
+      },
+      "Potsdam": {
+        "eval_ids": [
+          "evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_01159a9d"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796"
+        },
+        "eval_protocol_id": "potsdam_val_resize1008_v1",
+        "eval_split": "val"
+      },
+      "UAVid": {
+        "eval_ids": [
+          "evaluation_uavid_val_step4000_uavid_7class_merged_car_val_resize1008_v2_20822c61"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796"
+        },
+        "eval_protocol_id": "uavid_7class_merged_car_val_resize1008_v2",
+        "eval_split": "val"
+      }
+    },
+    "self_only": {
+      "LoveDA": {
+        "eval_ids": [
+          "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_186e7f4d"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "1745641dcf8d37feaab3896c74c995bcc2d8b68a581977c7c2adb53a99d1f657"
+        },
+        "eval_protocol_id": "loveda_7class_resize1008_v1",
+        "eval_split": "val"
+      },
+      "Potsdam": {
+        "eval_ids": [
+          "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_82b3576f"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "1745641dcf8d37feaab3896c74c995bcc2d8b68a581977c7c2adb53a99d1f657"
+        },
+        "eval_protocol_id": "potsdam_val_resize1008_v1",
+        "eval_split": "val"
+      },
+      "UAVid": {
+        "eval_ids": [
+          "evaluation_uavid_val_step3000_uavid_7class_merged_car_val_resize1008_v2_95db04ad"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "1745641dcf8d37feaab3896c74c995bcc2d8b68a581977c7c2adb53a99d1f657"
+        },
+        "eval_protocol_id": "uavid_7class_merged_car_val_resize1008_v2",
+        "eval_split": "val"
+      }
+    },
+    "no_remoteclip_guidance": {
+      "LoveDA": {
+        "eval_ids": [
+          "evaluation_loveda_val_step1000_loveda_7class_resize1008_v1_71be64e7"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1"
+        },
+        "eval_protocol_id": "loveda_7class_resize1008_v1",
+        "eval_split": "val"
+      },
+      "Potsdam": {
+        "eval_ids": [
+          "evaluation_potsdam_val_step1000_potsdam_val_resize1008_v1_e4cf2940"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1"
+        },
+        "eval_protocol_id": "potsdam_val_resize1008_v1",
+        "eval_split": "val"
+      },
+      "UAVid": {
+        "eval_ids": [
+          "evaluation_uavid_val_step1000_uavid_7class_merged_car_val_resize1008_v2_7bf12fc1"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1"
+        },
+        "eval_protocol_id": "uavid_7class_merged_car_val_resize1008_v2",
+        "eval_split": "val"
+      }
+    },
+    "no_intra": {
+      "LoveDA": {
+        "eval_ids": [
+          "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_8f412d51"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "e13b5b27621268ea1971089ba07b53e41fa23e3ebc33bebf9f08ee5cc3be9430"
+        },
+        "eval_protocol_id": "loveda_7class_resize1008_v1",
+        "eval_split": "val"
+      },
+      "Potsdam": {
+        "eval_ids": [
+          "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_0a51f78d"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "e13b5b27621268ea1971089ba07b53e41fa23e3ebc33bebf9f08ee5cc3be9430"
+        },
+        "eval_protocol_id": "potsdam_val_resize1008_v1",
+        "eval_split": "val"
+      },
+      "UAVid": {
+        "eval_ids": [
+          "evaluation_uavid_val_step3000_uavid_7class_merged_car_val_resize1008_v2_190a675b"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "e13b5b27621268ea1971089ba07b53e41fa23e3ebc33bebf9f08ee5cc3be9430"
+        },
+        "eval_protocol_id": "uavid_7class_merged_car_val_resize1008_v2",
+        "eval_split": "val"
+      }
+    },
+    "single_scale": {
+      "LoveDA": {
+        "eval_ids": [
+          "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_a5114374"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "0c66f2781460158d01f1308ee83399f5f0d67d8d77510b9cfef38b23df980e5c"
+        },
+        "eval_protocol_id": "loveda_7class_resize1008_v1",
+        "eval_split": "val"
+      },
+      "Potsdam": {
+        "eval_ids": [
+          "evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_b53879d7"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "0c66f2781460158d01f1308ee83399f5f0d67d8d77510b9cfef38b23df980e5c"
+        },
+        "eval_protocol_id": "potsdam_val_resize1008_v1",
+        "eval_split": "val"
+      },
+      "UAVid": {
+        "eval_ids": [
+          "evaluation_uavid_val_step4000_uavid_7class_merged_car_val_resize1008_v2_66e77cd3"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "0c66f2781460158d01f1308ee83399f5f0d67d8d77510b9cfef38b23df980e5c"
+        },
+        "eval_protocol_id": "uavid_7class_merged_car_val_resize1008_v2",
+        "eval_split": "val"
+      }
+    },
+    "no_distillation": {
+      "LoveDA": {
+        "eval_ids": [
+          "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_88c85b16"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "12025d54f1f501ed467fbbb425f305bd4841eef1717febbcb187b97791d76458"
+        },
+        "eval_protocol_id": "loveda_7class_resize1008_v1",
+        "eval_split": "val"
+      },
+      "Potsdam": {
+        "eval_ids": [
+          "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_53482de2"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "12025d54f1f501ed467fbbb425f305bd4841eef1717febbcb187b97791d76458"
+        },
+        "eval_protocol_id": "potsdam_val_resize1008_v1",
+        "eval_split": "val"
+      },
+      "UAVid": {
+        "eval_ids": [
+          "evaluation_uavid_val_step3000_uavid_7class_merged_car_val_resize1008_v2_fb902fe9"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "12025d54f1f501ed467fbbb425f305bd4841eef1717febbcb187b97791d76458"
+        },
+        "eval_protocol_id": "uavid_7class_merged_car_val_resize1008_v2",
+        "eval_split": "val"
+      }
+    }
+  },
+  "native_decimals": 1,
   "std_ddof": 1,
   "efficiency_selection": {},
   "approved_reported_result_ids": [
@@ -698,13 +1502,11 @@
       "name": "ReCA-SAM3 (unshared)"
     }
   ],
-  "freeze_parameter_selection": {},
-  "protocol_locked": false,
+  "protocol_locked": true,
   "dataset_roles": {
     "DLRSD": "Source",
     "LoveDA": "Dev."
   },
-  "core_parameter_selection": {},
   "per_class_names": [
     "background",
     "building",
@@ -881,5 +1683,11 @@
     "average": "Equal-weight arithmetic mean over exactly eight displayed numeric dataset cells; incomplete rows show --. Native: average per seed across datasets before computing mean and sample standard deviation.",
     "cross_table_weights": "Full and both original baselines use one checkpoint per method/seed across both protocols.",
     "openearthmap_native": "384 non-xBD validation images; use native nine-class miou (background plus eight land-cover classes), not the landcover8 subgroup."
+  },
+  "formatting": {
+    "decimals": 1,
+    "bold_best": true,
+    "tie_policy": "all ties at displayed precision",
+    "ablation_summary": "equal mean of LoveDA, Potsdam and UAVid; within seed before seed aggregation"
   }
 }

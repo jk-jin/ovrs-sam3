@@ -18,7 +18,7 @@
 | SegEarth 协议表 | main_segearth8.tex：以 OpenEarthMap 替换 DLRSD，其余七域相同；iSAID 为含背景十六类 BG |
 | 表内分组 | Training on remote sensing segmentation data / Training-free；ReCA-SAM3 始终属于前者，使用何种评测协议不改变训练属性 |
 | 本地方法 | 两张表均包含 ReCA-SAM3、SAM 3 Semantic-only、SAM 3 Semantic × Presence；从同一 main_rows 注册表选择，不复制结果选择器 |
-| 平均值 | 每表最后一列 Avg.，严格对八项数据集 mIoU 等权平均、保留两位小数；缺项或 iSAID 口径未归类则为 --，不对剩余项求均值 |
+| 平均值 | 每表最后一列 Avg.，严格对八项数据集 mIoU 等权平均、保留一位小数；缺项或 iSAID 口径未归类则为 --，不对剩余项求均值 |
 | 多种子平均 | 先为每个种子计算八域平均，再汇总均值与样本标准差；不能平均各域标准差 |
 | iSAID | 每张表仅展示对应的一个协议；不同真实协议使用各自 eval_id，不能换算或重复引用同一成绩 |
 | 未分类 iSAID | 协议列保留 --，原值按方法名在所属表的一条紧凑参考注中列一次，不按训练属性猜测归类 |
@@ -41,3 +41,7 @@ OpenEarthMap 数值从各行既定来源的同一版本、同一表补入。RSGP
 ## 排除方法与 Zotero
 
 GFMR、ConceptBank、PRS-Seg 不纳入比较或正文引用；VLex-SAM3、ConceptSeg 数据继续排除。references.bib 保持 Zotero 自动导出，references_extra.bib 保存人工补充；本轮不改写两份文献库。删除正文引用不要求删除 Zotero 条目，操作见 [zotero_sync.md](zotero_sync.md)。
+
+## 当前本地填表记录与显示
+
+本地成绩使用data/native_results/paper_final中的57份完整正式评测记录（seed42），源JSON与SHA256清单原样保留，导入与协议/权重/类别IoU复核见data/native_results/import_audit.json。两种SAM3基线共享原始checkpoint，各训练变体在所有域使用同一checkpoint。两张消融表以三域mIoU等权Avg.替代Trainable列。成绩列最大值加粗，效率列最小值加粗；显示到一位小数后并列的值全部保留粗体。原始数值不改写，均值使用舍入前数值。效率未测，不从评测日志估算。

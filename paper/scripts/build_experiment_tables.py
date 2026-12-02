@@ -6,7 +6,7 @@ import csv
 import json
 import re
 import statistics
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 
 class DataError(ValueError):
@@ -162,11 +162,47 @@ def scalar_literature(r):
     n=number(r['value'],100 if r['unit']=='percent' else 1)
     if n is None:
         return '--',None
-    # Preserve the number of reported decimal places; multiply fraction exactly once.
-    if r['unit']=='percent':
-        return r['value'],float(n)
-    value=n*100
-    return format(value,'f'),float(value)
+    value=n if r['unit']=='percent' else n*100
+    return f'{value.quantize(Decimal("0.1"), rounding=ROUND_HALF_UP):.1f}',float(value)
+
+
+def displayed_number(cell):
+    match=re.fullmatch(r'([0-9]+(?:\.[0-9]+)?)(?: \$\\pm\$ ([0-9]+(?:\.[0-9]+)?))?',cell)
+    return (Decimal(match[1]), Decimal(match[2]) if match[2] else None) if match else None
+
+
+def format_and_bold(rows, lower_is_better=False):
+    result=[]
+    for row in rows:
+        if isinstance(row,str):
+            result.append(row);continue
+        cells=[]
+        for cell in row:
+            parsed=displayed_number(cell)
+            if parsed:
+                mean,std=parsed
+                cell=f'{mean.quantize(Decimal("0.1"),rounding=ROUND_HALF_UP):.1f}'
+                if std is not None:cell+=rf' $\pm$ {std.quantize(Decimal("0.1"),rounding=ROUND_HALF_UP):.1f}'
+            cells.append(cell)
+        result.append(cells)
+    width=max((len(r) for r in result if isinstance(r,list)),default=0)
+    for col in range(width):
+        selected=[(r,displayed_number(r[col])) for r in result if isinstance(r,list) and col<len(r) and displayed_number(r[col])]
+        if not selected:continue
+        best=(min if lower_is_better else max)(n[0] for _,n in selected)
+        for row,n in selected:
+            if n[0]==best:row[col]=r'\textbf{'+row[col]+'}'
+    return result
+
+
+def ablation_average(row,native,spec):
+    selectors=row.get('native_selection',{})
+    if any(ds not in selectors for ds in spec['ablation_datasets']):return '--'
+    scores=[native_scores(selectors[ds],native,row,ds,spec) for ds in spec['ablation_datasets']]
+    seeds=set(scores[0])
+    if any(set(s)!=seeds for s in scores):raise DataError('Ablation averages require identical seed sets')
+    return format_native([statistics.mean(s[seed] for s in scores) for seed in sorted(seeds)],spec)[0]
+
 
 def resolve(row,dataset,lit,native,spec,missing):
     rid=row.get('literature_record_ids',{}).get(dataset)
@@ -227,10 +263,12 @@ def measurement(selection, native, row_id, field, missing):
     if n is None:raise DataError('Selected efficiency measurement is null')
     scale=Decimal(str(selection['display_scale']))
     if not scale.is_finite() or scale<=0:raise DataError('Positive explicit display_scale required')
-    return f'{n*scale:.2f}'
+    return f'{n*scale:.1f}'
 
 
 def table(caption,label,columns,rows,align,wide=False,note=''):
+    rows=format_and_bold(rows,lower_is_better=label=='tab:efficiency')
+    note += (' Bold: column minimum.' if label=='tab:efficiency' else ' Bold: column best; displayed ties are retained.')
     env='table*' if wide else 'table'
     align=align.replace('p{','L{')
     content=[f'\\begin{{{env}}}'+('[!tbp]' if wide else '[!htbp]'),r'\centering',f'\\caption{{{caption}}}',f'\\label{{{label}}}',r'\footnotesize',r'\setlength{\tabcolsep}{2pt}',f'\\begin{{tabularx}}{{\\linewidth}}{{{align}}}',r'\toprule',' & '.join(columns)+r'\\',r'\midrule']
@@ -406,23 +444,20 @@ def build(args):
             row = dict(row_id=variant, method_id='reca_sam3', variant_id=variant,
                        native_selection=spec['ablation_native_selection'].get(variant, {}))
             values = [resolve(row,d,lit,native,spec,missing)[0] for d in spec['ablation_datasets']]
+            average=ablation_average(row,native,spec)
             if key == 'ablation_rows':
-                parameters = measurement(spec['core_parameter_selection'].get(variant), native,
-                                         'core_params_' + variant, 'trainable_parameters_m', missing)
-                body.append([latex(p['name'])] + values + [parameters])
+                body.append([latex(p['name'])] + values + [average])
             else:
-                parameters = measurement(spec['freeze_parameter_selection'].get(variant), native,
-                                         'freeze_params_' + variant, 'trainable_parameters_m', missing)
-                body.append([latex(p['text_encoder']), latex(p['image_encoder'])] + values + [parameters])
+                body.append([latex(p['text_encoder']),latex(p['image_encoder'])] + values + [average])
         if key == 'ablation_rows':
-            columns = ['Variant'] + spec['ablation_datasets'] + [r'\shortstack{Trainable\\(M)}']
+            columns = ['Variant'] + spec['ablation_datasets'] + ['Avg.']
             align = r'@{}L{0.43\linewidth}*{4}{C}@{}'
             note = ('Each row changes one factor relative to Full. Strict self-interaction allows each prompt to attend only to itself. '
-                    'M: million parameters. --: not reported.')
+                    'Avg.: arithmetic mean over all three dataset scores. --: not reported.')
         else:
-            columns = [r'\shortstack{Text\\encoder}',r'\shortstack{Image\\encoder}'] + spec['ablation_datasets'] + [r'\shortstack{Trainable\\(M)}']
+            columns = [r'\shortstack{Text\\encoder}',r'\shortstack{Image\\encoder}'] + spec['ablation_datasets'] + ['Avg.']
             align = r'@{}L{0.17\linewidth}L{0.17\linewidth}*{4}{C}@{}'
-            note = 'Attention: attention-parameter tuning; Frozen: no encoder updates. M: million parameters. --: not reported.'
+            note = 'Attention: attention-parameter tuning; Frozen: no encoder updates. Avg.: arithmetic mean over all three dataset scores. --: not reported.'
         outputs[filename] = table(caption,label,columns,body,align,False,note)
 
     body = []
@@ -445,8 +480,6 @@ def build(args):
                   note='Ten planned training variants and two original SAM3 baselines; no synthetic scores.')
     required = {r['row_id'] for r in spec['main_rows'] if r['panel']=='native'}
     required |= {p['variant_id'] for p in spec['ablation_rows'] + spec['freeze_rows']}
-    required |= {'freeze_params_' + p['variant_id'] for p in spec['freeze_rows']}
-    required |= {'core_params_' + p['variant_id'] for p in spec['ablation_rows']}
     required |= {'cost_' + p['row_id'] for p in spec['efficiency_rows']}
     if not args.draft and (any(m['row'] in required for m in missing) or not spec['protocol_locked']):
         raise DataError('Formal mode: required results/protocol lock are incomplete; use --draft for placeholders')
