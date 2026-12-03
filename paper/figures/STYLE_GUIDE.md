@@ -327,3 +327,7 @@ latexmk -xelatex -halt-on-error -file-line-error -outdir=build main.tex
 | 文件与记录 | 源图、PDF、清单及实际检查记录同步；未完成项只在状态文档 |
 
 后续新增风格规则优先修改本文件；图目录 README 维护文件索引和当前结构定义，避免在多个文档中各写一套相互矛盾的颜色、边距或叠框标准。
+
+### Figure 4 定性图网格
+
+当前采用8行×9列：Input、Ground truth、五个外部方法、SAM 3 Semantic-only、ReCA-SAM3。所有图片采用180×180显示单元，非方形图片直接拉伸、不裁剪；列间距8，删除列时同步收紧画布宽度。GT和预测沿用服务器真实overlay及透明度0.4。

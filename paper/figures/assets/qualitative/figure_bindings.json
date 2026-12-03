@@ -8,7 +8,6 @@
     "SegEarth-OV3",
     "ROSE-SAM3",
     "SAM 3 Semantic-only",
-    "SAM 3 Semantic \u00d7 Presence",
     "ReCA-SAM3 (Ours)"
   ],
   "rows": [
@@ -107,16 +106,6 @@
     {
       "dataset": "isaid",
       "sample": "077_P2363_1021_1917_0_896",
-      "column": "SAM 3 Semantic \u00d7 Presence",
-      "sha256": "7ac3b5e4e9949c6844b387d88cfc5b520c338ad612bb4c189df7b4f358856980",
-      "original_asset_path": "paper/figures/assets/qualitative/isaid/077_P2363_1021_1917_0_896/semantic_presence_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/isaid/077_P2363_1021_1917_0_896/semantic_presence_overlay.png",
-      "embedded_cell_id": "21",
-      "embedded_png_sha256": "fbdcb882424081cef9d1f6e93dec98bbfd94b685f28249ca4d0758931880fc82"
-    },
-    {
-      "dataset": "isaid",
-      "sample": "077_P2363_1021_1917_0_896",
       "column": "ReCA-SAM3 (Ours)",
       "sha256": "3dd38ddca64f0ad933a8ed846a8cf8f1bae6bc539deed13074903600b4405b21",
       "original_asset_path": "paper/figures/assets/qualitative/isaid/077_P2363_1021_1917_0_896/full_overlay.png",
@@ -203,16 +192,6 @@
       "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/loveda/019_2807/semantic_only_overlay.png",
       "embedded_cell_id": "31",
       "embedded_png_sha256": "0c994dcd753855a8aa77b9fab7fe9b8190893c9da9a42ec65f3fe377c22bbc25"
-    },
-    {
-      "dataset": "loveda",
-      "sample": "019_2807",
-      "column": "SAM 3 Semantic \u00d7 Presence",
-      "sha256": "e801c67378525df186652acc7e8f586ce9dd4c43a0bef0af9abd641cbfa5fbb9",
-      "original_asset_path": "paper/figures/assets/qualitative/loveda/019_2807/semantic_presence_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/loveda/019_2807/semantic_presence_overlay.png",
-      "embedded_cell_id": "32",
-      "embedded_png_sha256": "96bd8ca9a43eab31a81c00ac33bdbf07258807f8de37df082c20a7106ec9a4f1"
     },
     {
       "dataset": "loveda",
@@ -307,16 +286,6 @@
     {
       "dataset": "openearthmap",
       "sample": "002_accra_30",
-      "column": "SAM 3 Semantic \u00d7 Presence",
-      "sha256": "c85a4f2a3154f819f0b347088bead5da62c7201d14b78adb891ba370680d4e96",
-      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/002_accra_30/semantic_presence_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/openearthmap/002_accra_30/semantic_presence_overlay.png",
-      "embedded_cell_id": "43",
-      "embedded_png_sha256": "2b0f64d0bb5dab6b4974d25777bd2f789c904c1045ca0a545919466d2c57bd75"
-    },
-    {
-      "dataset": "openearthmap",
-      "sample": "002_accra_30",
       "column": "ReCA-SAM3 (Ours)",
       "sha256": "5bfdf71ba4dba7e3e81e3d83db0dbac08999451ccf714113adcb299227b84901",
       "original_asset_path": "paper/figures/assets/qualitative/openearthmap/002_accra_30/full_overlay.png",
@@ -407,16 +376,6 @@
     {
       "dataset": "potsdam",
       "sample": "004_2_13_3072_3072_3584_3584",
-      "column": "SAM 3 Semantic \u00d7 Presence",
-      "sha256": "171470c45a5b4f6a737727fe3b4eaf3a23f8db691de5864675b67e53eb553cee",
-      "original_asset_path": "paper/figures/assets/qualitative/potsdam/004_2_13_3072_3072_3584_3584/semantic_presence_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/potsdam/004_2_13_3072_3072_3584_3584/semantic_presence_overlay.png",
-      "embedded_cell_id": "54",
-      "embedded_png_sha256": "171470c45a5b4f6a737727fe3b4eaf3a23f8db691de5864675b67e53eb553cee"
-    },
-    {
-      "dataset": "potsdam",
-      "sample": "004_2_13_3072_3072_3584_3584",
       "column": "ReCA-SAM3 (Ours)",
       "sha256": "4f2d4e5d8c2f897aac1e4ef0571a961986217a695b592173cdc7264c8f815bf4",
       "original_asset_path": "paper/figures/assets/qualitative/potsdam/004_2_13_3072_3072_3584_3584/full_overlay.png",
@@ -426,103 +385,93 @@
     },
     {
       "dataset": "uavid",
-      "sample": "013_seq16_000800_1080_2160_0_1280",
+      "sample": "000_seq21_000100_0_1080_0_1280",
       "column": "Input",
-      "sha256": "3b22e243207d3a05e76f1db181ca0183597d15a9fe9dfd992bdead569b49e142",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/013_seq16_000800_1080_2160_0_1280/original.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/013_seq16_000800_1080_2160_0_1280/original.png",
+      "sha256": "81d5de19e219e38dfd99c608f9ae5f9c8911bcf37723554a320dea54129c1f92",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/original.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/original.png",
       "embedded_cell_id": "57",
-      "embedded_png_sha256": "0ba9847b9cd23b8c94bd0a944626372ac3f8733dc5625fd8807db3bfe0f74074"
+      "embedded_png_sha256": "8daf9a7c772f8b0d9040904ea0f84a813357ffe617b06539ba9d0457033666c5"
     },
     {
       "dataset": "uavid",
-      "sample": "013_seq16_000800_1080_2160_0_1280",
+      "sample": "000_seq21_000100_0_1080_0_1280",
       "column": "Ground truth",
-      "sha256": "320f655799abe80e8e4a54a5d9ddbe121a60b6209c8a5195a236807be7ce987c",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/013_seq16_000800_1080_2160_0_1280/gt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/013_seq16_000800_1080_2160_0_1280/gt_overlay.png",
+      "sha256": "53d38c8b4daa36f12dd4686958dafa02111a6af77bb473a6ab2d6ca526d57298",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/gt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/gt_overlay.png",
       "embedded_cell_id": "58",
-      "embedded_png_sha256": "83ebebdb140546fbe1463a9af433cb22f32551a121111badba987c400aa6bc0e"
+      "embedded_png_sha256": "b8f911f019b739414b44ceb41151ec5c3e79aa21e63afa8efab9175bd57ae92b"
     },
     {
       "dataset": "uavid",
-      "sample": "013_seq16_000800_1080_2160_0_1280",
+      "sample": "000_seq21_000100_0_1080_0_1280",
       "column": "Pi-Seg",
-      "sha256": "af8db38185c851c463665fedaf5a45bc0d8bcbd71f82d03156e84beda9ef5819",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/013_seq16_000800_1080_2160_0_1280/piseg_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/013_seq16_000800_1080_2160_0_1280/piseg_overlay.png",
+      "sha256": "8250837d164091b3bcfa73d6588ec104cda02b5a17b535f17127bdeef5aaf32b",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/piseg_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/piseg_overlay.png",
       "embedded_cell_id": "59",
-      "embedded_png_sha256": "14f00193cec9aee852b71243cf8840951ca301dfcc174fc1f8de31df46e075fa"
+      "embedded_png_sha256": "8cc5191732602287cac3d511761afb51499bc3fc2343610cf11fc1ea471aa2be"
     },
     {
       "dataset": "uavid",
-      "sample": "013_seq16_000800_1080_2160_0_1280",
+      "sample": "000_seq21_000100_0_1080_0_1280",
       "column": "RSKT-Seg",
-      "sha256": "d53d77fc831095f4f587bfbe921dbcef90acf690ee4bc2c5c8e6aae1853b6bd8",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/013_seq16_000800_1080_2160_0_1280/rskt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/013_seq16_000800_1080_2160_0_1280/rskt_overlay.png",
+      "sha256": "cac9d0dcd5ae497ada091b61107216d29773eb6ac436a6e7f0b69b1f92c3416a",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/rskt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/rskt_overlay.png",
       "embedded_cell_id": "60",
-      "embedded_png_sha256": "54ec51f003225a24b1090c6a2e926a319b97d7c5aec5862ea57e02cbf710491a"
+      "embedded_png_sha256": "82662247b420f5cad5bfa64559f26f264c212367d645d43b7db447efd4e39624"
     },
     {
       "dataset": "uavid",
-      "sample": "013_seq16_000800_1080_2160_0_1280",
+      "sample": "000_seq21_000100_0_1080_0_1280",
       "column": "SegEarth-OV",
-      "sha256": "b1373bdc5557cf074d225c75a52ada6436764690508c34d43177255cdfc27566",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/013_seq16_000800_1080_2160_0_1280/segearth_ov_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/013_seq16_000800_1080_2160_0_1280/segearth_ov_overlay.png",
+      "sha256": "708466992260157be1c97ec8aebb7c785dd2b55e1fc53d30ea2908b059ba1fa4",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/segearth_ov_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/segearth_ov_overlay.png",
       "embedded_cell_id": "61",
-      "embedded_png_sha256": "be4e063d50112fa9c6c9b12d8d51e57f83c6618e600f7904692425edd569cb48"
+      "embedded_png_sha256": "45c2d3d0d24c459146bfafccdb1b29b37a91a7d9ec7d12cbc419c5fc9d9ae489"
     },
     {
       "dataset": "uavid",
-      "sample": "013_seq16_000800_1080_2160_0_1280",
+      "sample": "000_seq21_000100_0_1080_0_1280",
       "column": "SegEarth-OV3",
-      "sha256": "41410e09fab74c53c97b784a42cd03140af37f2262c80e8ebfa04b6bddcdd41d",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/013_seq16_000800_1080_2160_0_1280/segearth_ov3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/013_seq16_000800_1080_2160_0_1280/segearth_ov3_overlay.png",
+      "sha256": "ce94efaab106ce6aa4ec2732c122ad77fd6653b135193fa8af52b618ad0115ae",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/segearth_ov3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/segearth_ov3_overlay.png",
       "embedded_cell_id": "62",
-      "embedded_png_sha256": "10d26d8eb381c6fb823560e170ed63f0186c82ae56cad1d14d7a49d5319ce631"
+      "embedded_png_sha256": "29c9bb23e48d60817b6c2274b94e3a983caca2fdcec6ccd10029021c9064847a"
     },
     {
       "dataset": "uavid",
-      "sample": "013_seq16_000800_1080_2160_0_1280",
+      "sample": "000_seq21_000100_0_1080_0_1280",
       "column": "ROSE-SAM3",
-      "sha256": "94a47948d9f41cc5b16e42d28915908fbc961ef733c17bd285bd1a6852bf7f6e",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/013_seq16_000800_1080_2160_0_1280/rose_sam3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/013_seq16_000800_1080_2160_0_1280/rose_sam3_overlay.png",
+      "sha256": "95b9e42ba4cce22208380d3388b0d0b53ed5f6f966c43a60e99ffd855242fde3",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/rose_sam3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/rose_sam3_overlay.png",
       "embedded_cell_id": "63",
-      "embedded_png_sha256": "e72650e518c58fbe95b8ec7f8ed2237f99514e2318ec3a2c4222325b7c955bdf"
+      "embedded_png_sha256": "9902da89ec507805cef5577f145e3eb9903025e0cc10ca99084397a379ad2348"
     },
     {
       "dataset": "uavid",
-      "sample": "013_seq16_000800_1080_2160_0_1280",
+      "sample": "000_seq21_000100_0_1080_0_1280",
       "column": "SAM 3 Semantic-only",
-      "sha256": "a77904b272a667737697b8abc452c4538e8e57c956715afe1598de17161a44eb",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/013_seq16_000800_1080_2160_0_1280/semantic_only_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/013_seq16_000800_1080_2160_0_1280/semantic_only_overlay.png",
+      "sha256": "6ca8d24c0b469ab66871329f7c88c300dcb2a701546a45adeda43d916168b4ea",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/semantic_only_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/semantic_only_overlay.png",
       "embedded_cell_id": "64",
-      "embedded_png_sha256": "e83a810860aa6a4a2c35e098e8e6280442bb2620ab2c83573b82ac153d407041"
+      "embedded_png_sha256": "b9c825f16ff9d692dac6e0eff2bc6615c515d3bbf6ffcccf1f9e5c4859505dbc"
     },
     {
       "dataset": "uavid",
-      "sample": "013_seq16_000800_1080_2160_0_1280",
-      "column": "SAM 3 Semantic \u00d7 Presence",
-      "sha256": "d8fcfdf45824759d57cb158622c7a8e10cb5dd1edffb4c5297335fc38198086d",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/013_seq16_000800_1080_2160_0_1280/semantic_presence_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/013_seq16_000800_1080_2160_0_1280/semantic_presence_overlay.png",
-      "embedded_cell_id": "65",
-      "embedded_png_sha256": "bf0c76b924ecf94445c434260e20a0c709e7a6c0728ab5bcb8df5fe5715e7430"
-    },
-    {
-      "dataset": "uavid",
-      "sample": "013_seq16_000800_1080_2160_0_1280",
+      "sample": "000_seq21_000100_0_1080_0_1280",
       "column": "ReCA-SAM3 (Ours)",
-      "sha256": "bceece6a1957eaf92fcdccc35bc62348371c1196c5568a49069c678f2d18f089",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/013_seq16_000800_1080_2160_0_1280/full_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/013_seq16_000800_1080_2160_0_1280/full_overlay.png",
+      "sha256": "1c0a303700b22b361d50f437cb7834b94be3507e0e39969c291019a4e4eb4a27",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/full_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/full_overlay.png",
       "embedded_cell_id": "66",
-      "embedded_png_sha256": "d69b6aa8564f733b7bc49ba7de9db1bd295f2e96583d3a74aa02a6e452b06753"
+      "embedded_png_sha256": "9772d501b5a62c6b3421e8e89fedb5aebc438e9ff9f0d8bc943584c8ada03fb4"
     },
     {
       "dataset": "udd5",
@@ -603,16 +552,6 @@
       "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/udd5/002_000261/semantic_only_overlay.png",
       "embedded_cell_id": "75",
       "embedded_png_sha256": "2fa7742d01d9dc5f5944dde23d3f3ddefa3b34cbbe53a0507131dd686b83889a"
-    },
-    {
-      "dataset": "udd5",
-      "sample": "002_000261",
-      "column": "SAM 3 Semantic \u00d7 Presence",
-      "sha256": "02a3f3bab630ecc239b7ceaaba569c14c89ab1ebb5d52b2f59a05d6cd6146bdc",
-      "original_asset_path": "paper/figures/assets/qualitative/udd5/002_000261/semantic_presence_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/udd5/002_000261/semantic_presence_overlay.png",
-      "embedded_cell_id": "76",
-      "embedded_png_sha256": "3a2a42f4c45f091b06acfee24c8ce8c211711b142232e70d9f762af72099f6c7"
     },
     {
       "dataset": "udd5",
@@ -707,16 +646,6 @@
     {
       "dataset": "vaihingen",
       "sample": "004_area10_512_1024_1024_1536",
-      "column": "SAM 3 Semantic \u00d7 Presence",
-      "sha256": "f863932ccf249dfd06cee2c86d6381c0f55691f2c6bbee1295dac7f8f057a01b",
-      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/004_area10_512_1024_1024_1536/semantic_presence_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vaihingen/004_area10_512_1024_1024_1536/semantic_presence_overlay.png",
-      "embedded_cell_id": "87",
-      "embedded_png_sha256": "f863932ccf249dfd06cee2c86d6381c0f55691f2c6bbee1295dac7f8f057a01b"
-    },
-    {
-      "dataset": "vaihingen",
-      "sample": "004_area10_512_1024_1024_1536",
       "column": "ReCA-SAM3 (Ours)",
       "sha256": "1d49d9daba0de1fd14d29a653e402b3de06396c48a4062e1c8f5e1b15ad75472",
       "original_asset_path": "paper/figures/assets/qualitative/vaihingen/004_area10_512_1024_1024_1536/full_overlay.png",
@@ -726,103 +655,93 @@
     },
     {
       "dataset": "vdd",
-      "sample": "007_DJI_0335",
+      "sample": "034_DJI_10529",
       "column": "Input",
-      "sha256": "645b594ab9978a4ce11958b93539f1f5dba2cdece5389cccd1d5a1077ee894d7",
-      "original_asset_path": "paper/figures/assets/qualitative/vdd/007_DJI_0335/original.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/007_DJI_0335/original.png",
+      "sha256": "a7c8960d72c204c7ea7c525b29488b2edab08e97e7172c6adbf19c9540915f8a",
+      "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/original.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/original.png",
       "embedded_cell_id": "90",
-      "embedded_png_sha256": "59de20a9e78dffc9b4af878fe2fdf6994209038b339b5d05fded3d10e18d9ed0"
+      "embedded_png_sha256": "b7b55a9676646f14ff3a11a3772998fc6a3db8b9e765386a33973b06309f3b45"
     },
     {
       "dataset": "vdd",
-      "sample": "007_DJI_0335",
+      "sample": "034_DJI_10529",
       "column": "Ground truth",
-      "sha256": "3ff8c2ed6c178debc8f341658b6328d0a0f8ec36ae2acbebd6ea340f6481bcbe",
-      "original_asset_path": "paper/figures/assets/qualitative/vdd/007_DJI_0335/gt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/007_DJI_0335/gt_overlay.png",
+      "sha256": "0f06fcf3ac9d61ea5e6f905e5ae2bde3cdc6f31036f763127c50c0fabfffea1c",
+      "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/gt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/gt_overlay.png",
       "embedded_cell_id": "91",
-      "embedded_png_sha256": "38bba93bde8ab97f76bc8e8bf176193b367d06d525217bf8d61d369069eaafe6"
+      "embedded_png_sha256": "e4ac83f054f821761daa1281a10eb9c3a9c54cc6c3b26bb5e7a9646b32f408e5"
     },
     {
       "dataset": "vdd",
-      "sample": "007_DJI_0335",
+      "sample": "034_DJI_10529",
       "column": "Pi-Seg",
-      "sha256": "7a5afbe21690556e44aefe90fe26745bc3e80df19eae10516e0eb54ba329a86f",
-      "original_asset_path": "paper/figures/assets/qualitative/vdd/007_DJI_0335/piseg_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/007_DJI_0335/piseg_overlay.png",
+      "sha256": "28b1cc68de5e273e284c47bb75e13304d5d3dc99277ab17eaf6312957ef372c0",
+      "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/piseg_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/piseg_overlay.png",
       "embedded_cell_id": "92",
-      "embedded_png_sha256": "d54437bd18370a1c5221efeda8530c69512cd2f2ba265f71a78aae49c0fd0724"
+      "embedded_png_sha256": "01785ee9faa1f70d4884003de0feba9db9331a8c87c3e48e56dffbb657edd824"
     },
     {
       "dataset": "vdd",
-      "sample": "007_DJI_0335",
+      "sample": "034_DJI_10529",
       "column": "RSKT-Seg",
-      "sha256": "0b05a9d6e6f26a0c0817511f5850e0369e49332f16533ef939b5fd6abcce6478",
-      "original_asset_path": "paper/figures/assets/qualitative/vdd/007_DJI_0335/rskt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/007_DJI_0335/rskt_overlay.png",
+      "sha256": "67f0022841f3f5034ea0aef9bb1d723bd353963b9cef1e532ab67391b2031644",
+      "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/rskt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/rskt_overlay.png",
       "embedded_cell_id": "93",
-      "embedded_png_sha256": "2943e7eeac6f1c6cd79cf07c7795626d58c48488f2998145cf16cc9a6fe3f6db"
+      "embedded_png_sha256": "86cba019f25d195c820d2c254f4dc2b6a8d4bccf347cd36e9f013392a52a99a2"
     },
     {
       "dataset": "vdd",
-      "sample": "007_DJI_0335",
+      "sample": "034_DJI_10529",
       "column": "SegEarth-OV",
-      "sha256": "c12628a62b56ce3eeacddbeebe17d59e61e12bdedb2cd18b3253c63ea5a9df70",
-      "original_asset_path": "paper/figures/assets/qualitative/vdd/007_DJI_0335/segearth_ov_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/007_DJI_0335/segearth_ov_overlay.png",
+      "sha256": "83747393b19d006c437e6d058ba68ab66306a12cf16235c1a09578af1a38d1ea",
+      "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/segearth_ov_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/segearth_ov_overlay.png",
       "embedded_cell_id": "94",
-      "embedded_png_sha256": "1982877e78961ca57d5672a33c58475b29bf8bb9f00b96284a1e1c0e726c1cf8"
+      "embedded_png_sha256": "44585dc84784ec2b22f8c2491a727cc4f1c94f340366c96856870632a706619e"
     },
     {
       "dataset": "vdd",
-      "sample": "007_DJI_0335",
+      "sample": "034_DJI_10529",
       "column": "SegEarth-OV3",
-      "sha256": "bd1519ee324bd856100d67a25eb44bbeeb34d47b7c84d590966fade0041dfd96",
-      "original_asset_path": "paper/figures/assets/qualitative/vdd/007_DJI_0335/segearth_ov3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/007_DJI_0335/segearth_ov3_overlay.png",
+      "sha256": "76c6b1ef4e90c1822935c7e3bccbb6b8f0cfdeb38167686fd25edaf4ae3f8127",
+      "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/segearth_ov3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/segearth_ov3_overlay.png",
       "embedded_cell_id": "95",
-      "embedded_png_sha256": "ccc827d3c6d4e944103f46dd626a2de9517a3025518a885f7fc163010acd4894"
+      "embedded_png_sha256": "b37275c292000055ad678240b1487dcfab37b4225096ebf7a7538b2297a6be24"
     },
     {
       "dataset": "vdd",
-      "sample": "007_DJI_0335",
+      "sample": "034_DJI_10529",
       "column": "ROSE-SAM3",
-      "sha256": "6f002c95eeee1e377f631310dd234b119586e37b259f9875c2dd3e61865acbaa",
-      "original_asset_path": "paper/figures/assets/qualitative/vdd/007_DJI_0335/rose_sam3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/007_DJI_0335/rose_sam3_overlay.png",
+      "sha256": "eb63568277399ca73e8c978d4d8493d1acff1f2aa87db510b004fb4ad433cceb",
+      "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/rose_sam3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/rose_sam3_overlay.png",
       "embedded_cell_id": "96",
-      "embedded_png_sha256": "0c577d2abc4afdb81b4ef846a4f88722ed43c86fed22f65c1043af7758dca7cb"
+      "embedded_png_sha256": "c5788ec0fdfa1c357d0cae9a790850f7f9d34d371a1b64552706c6e6ae50279c"
     },
     {
       "dataset": "vdd",
-      "sample": "007_DJI_0335",
+      "sample": "034_DJI_10529",
       "column": "SAM 3 Semantic-only",
-      "sha256": "c2278b5c378f34cd01066cba6be1bd62be4a383f7c887f2bb0a562ebc38596fe",
-      "original_asset_path": "paper/figures/assets/qualitative/vdd/007_DJI_0335/semantic_only_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/007_DJI_0335/semantic_only_overlay.png",
+      "sha256": "4da5ba26373052959bb35101b96062505774becc52be814bac4824f2384c448d",
+      "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/semantic_only_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/semantic_only_overlay.png",
       "embedded_cell_id": "97",
-      "embedded_png_sha256": "49f3bd22e20964123cc5a94995ff23b21d92f333a72c587c7f5ab56af5ad51f6"
+      "embedded_png_sha256": "b0bfa9f1c07664c90cc447363ed483b4e28f5deada2c5f1e8ac3b206d83d2484"
     },
     {
       "dataset": "vdd",
-      "sample": "007_DJI_0335",
-      "column": "SAM 3 Semantic \u00d7 Presence",
-      "sha256": "8dd300c825af29c64c55c5276410b743f7c8743b79d8c86f2225cb437515a723",
-      "original_asset_path": "paper/figures/assets/qualitative/vdd/007_DJI_0335/semantic_presence_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/007_DJI_0335/semantic_presence_overlay.png",
-      "embedded_cell_id": "98",
-      "embedded_png_sha256": "d76e3975df98e5b0b2994f2b23600936cc8f0a1594a619a3863f73f02e98ef72"
-    },
-    {
-      "dataset": "vdd",
-      "sample": "007_DJI_0335",
+      "sample": "034_DJI_10529",
       "column": "ReCA-SAM3 (Ours)",
-      "sha256": "a6c835f705e54e9359a469cbe0313211b6cb257a47324bbfc1b9223aafbb1173",
-      "original_asset_path": "paper/figures/assets/qualitative/vdd/007_DJI_0335/full_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/007_DJI_0335/full_overlay.png",
+      "sha256": "d72c0ef8afa9ee8ae6de26f2f0c8e6d5ccfda6d498a56f65d1650b7375fc3237",
+      "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/full_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/full_overlay.png",
       "embedded_cell_id": "99",
-      "embedded_png_sha256": "c1177e01534f44c5b5da1e2e7fafb43fcfea4ea7df230dd5fe5101f4a6ca5f25"
+      "embedded_png_sha256": "9ff3a35ed8c749cd02d486c94d0ad1e0afbce30c4c2ca910f9ca8e584c9626ba"
     }
   ],
   "storage": "Images are self-contained in figures/src/qualitative_comparison.drawio. Original server file hashes are provenance records, not retained external assets.",
@@ -830,5 +749,6 @@
     180,
     180
   ],
-  "display_transform": "Nonuniform scaling to square display cells; embedded source image data unchanged"
+  "display_transform": "Nonuniform scaling to square display cells; embedded source image data unchanged",
+  "embedded_preprocessing": "New UAVid/VDD source panels downsampled to maximum 512 pixels per side for embedding; all display cells stretched to 180x180 without cropping."
 }

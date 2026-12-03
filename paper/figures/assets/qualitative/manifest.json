@@ -63,14 +63,6 @@
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         },
-        "semantic_presence": {
-          "status": "PASS",
-          "signature": "530233d93bc401344078b8e83d93a77bb0779f7a95b70f091612018e80216a28",
-          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
-          "config": null,
-          "alpha": 0.4,
-          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
-        },
         "rose_sam3": {
           "status": "PASS",
           "signature": "358fe4f0d9921ca54aee0ed1f6a840e0a861e4778c1e86fa0c74c1b0edd08b80",
@@ -136,11 +128,6 @@
           "path": "isaid/077_P2363_1021_1917_0_896/semantic_only_overlay.png",
           "bytes": 989334,
           "sha256": "97d2903f8e5c78e5bdb160b4102060ad020bf2c75bfe0922af289a95b1f8e1a8"
-        },
-        {
-          "path": "isaid/077_P2363_1021_1917_0_896/semantic_presence_overlay.png",
-          "bytes": 975487,
-          "sha256": "7ac3b5e4e9949c6844b387d88cfc5b520c338ad612bb4c189df7b4f358856980"
         }
       ]
     },
@@ -203,14 +190,6 @@
           "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
           "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
           "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
-          "alpha": 0.4,
-          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
-        },
-        "semantic_presence": {
-          "status": "PASS",
-          "signature": "17ad7349cbc4353f2a3769c27787a289dd7bdcf73e378c42856bbc0a0ae47376",
-          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
-          "config": null,
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         },
@@ -279,11 +258,6 @@
           "path": "loveda/019_2807/semantic_only_overlay.png",
           "bytes": 1226615,
           "sha256": "c1bc172b2623cdac3fd5d1824125f2c98064133476462368cbf92e969bd5ad72"
-        },
-        {
-          "path": "loveda/019_2807/semantic_presence_overlay.png",
-          "bytes": 1218078,
-          "sha256": "e801c67378525df186652acc7e8f586ce9dd4c43a0bef0af9abd641cbfa5fbb9"
         }
       ]
     },
@@ -346,14 +320,6 @@
           "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
           "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
           "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
-          "alpha": 0.4,
-          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
-        },
-        "semantic_presence": {
-          "status": "PASS",
-          "signature": "1b5aedca3207bc028771fc2c9d3f27f79c665608001b731b807b149c238939a0",
-          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
-          "config": null,
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         },
@@ -422,11 +388,6 @@
           "path": "openearthmap/002_accra_30/semantic_only_overlay.png",
           "bytes": 1454434,
           "sha256": "232c3b2adb9eb317e0112539a3b06d13cf3c1e89a0e9042082d4fade7d28b7cc"
-        },
-        {
-          "path": "openearthmap/002_accra_30/semantic_presence_overlay.png",
-          "bytes": 1451944,
-          "sha256": "c85a4f2a3154f819f0b347088bead5da62c7201d14b78adb891ba370680d4e96"
         }
       ]
     },
@@ -489,14 +450,6 @@
           "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
           "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
           "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
-          "alpha": 0.4,
-          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
-        },
-        "semantic_presence": {
-          "status": "PASS",
-          "signature": "db213a489cf9b0026495462cc073df5313c4db9badfe132f379c9678ed50696d",
-          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
-          "config": null,
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         },
@@ -565,36 +518,28 @@
           "path": "potsdam/004_2_13_3072_3072_3584_3584/semantic_only_overlay.png",
           "bytes": 370287,
           "sha256": "870973c2dbf14bb9bfd50e7a969f190d3c88d1cb7b6b798aa818530f3d2fb704"
-        },
-        {
-          "path": "potsdam/004_2_13_3072_3072_3584_3584/semantic_presence_overlay.png",
-          "bytes": 370327,
-          "sha256": "171470c45a5b4f6a737727fe3b4eaf3a23f8db691de5864675b67e53eb553cee"
         }
       ]
     },
     {
       "dataset": "uavid",
-      "sample": "013_seq16_000800_1080_2160_0_1280",
+      "sample": "000_seq21_000100_0_1080_0_1280",
       "size_wh": [
         1280,
         1080
       ],
       "model_records": {
-        "segearth_ov": {
+        "gt": {
           "status": "PASS",
-          "signature": "61d3c0cbefede44e58d887bd6f84ce12fb8a6dc80dd4f70d73733ca1d57bbf36",
+          "signature": "f160515f7c0ef6ed7d2201eb8ea0a1563d5e143ea03ab1aa31a6386b7ce4044b",
           "checkpoint": null,
-          "config": {
-            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV/configs/cfg_uavid.py",
-            "dataset_type": "UAVidDataset"
-          },
+          "config": null,
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         },
-        "gt": {
+        "piseg": {
           "status": "PASS",
-          "signature": "20be628afb435f944fda4b9ef718c860421db239213b373aff9a337e4f153bda",
+          "signature": "62e06caa4e2a9bd1d775862a35ae389d899657543945ace8bba8ac00e1618794",
           "checkpoint": null,
           "config": null,
           "alpha": 0.4,
@@ -602,26 +547,39 @@
         },
         "rskt": {
           "status": "PASS",
-          "signature": "c85a27b49a684b19e239deab5dfc7335762c3165e58f30b0ffbbd9eb24bbde49",
-          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/rskt/RSKT_ViTL_DLRSD_layer5_model_final.pth",
-          "config": "/root/autodl-tmp/ovrs_baselines/configs/rskt_official_vitl_dlrsd_hf.yaml",
+          "signature": "8e71a59719689bd1d3b5c37ee915d9bac554952c7dee8524e8e1770349ab04c4",
+          "checkpoint": null,
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "segearth_ov": {
+          "status": "PASS",
+          "signature": "a6c00354cefc7402f632a5ad8468caec31c10ac5c862235737b25cc8bc3f3ca3",
+          "checkpoint": null,
+          "config": null,
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         },
         "segearth_ov3": {
           "status": "PASS",
-          "signature": "c2038bcb688f5f24773c21f6b61dc3dbb4ef44594920a13b69b105ef8c37cb48",
+          "signature": "b7a6ff4039d00dda40d9f73f82490bdd4fb021419a8c5f2dee4fc3ab1aa64a5f",
           "checkpoint": null,
-          "config": {
-            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV-3/configs/cfg_uavid.py",
-            "dataset_type": "UAVidDataset"
-          },
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rose_sam3": {
+          "status": "PASS",
+          "signature": "40abf259f05c8dc4125f8fed03ab07c776ff3f9768774e8be9a353dc2b1e86f0",
+          "checkpoint": null,
+          "config": null,
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         },
         "semantic_only": {
           "status": "PASS",
-          "signature": "d6b0ee2a3550a4a8edf27606816c923751c76114a476bb286d0b682abe23e788",
+          "signature": "bdba7866e0f6a3973a0566b73c8db57abdf7338dad281cfa6d765cbb646b1703",
           "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
           "config": null,
           "alpha": 0.4,
@@ -629,92 +587,61 @@
         },
         "full": {
           "status": "PASS",
-          "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
+          "signature": "d8a2a23579b990b0161ac9b7b2a34d4e586f98b874cb2d46e4f25dfe8990dc8f",
           "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
           "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
-          "alpha": 0.4,
-          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
-        },
-        "semantic_presence": {
-          "status": "PASS",
-          "signature": "ad6155452e09efe02ad85a32776f7fcb1138f1463272826ed0597a281dc5e3d9",
-          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
-          "config": null,
-          "alpha": 0.4,
-          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
-        },
-        "rose_sam3": {
-          "status": "PASS",
-          "signature": "0c9525fe672d0f706ded6fb353ed46946416745ac10fa2f9727ba73f855aadff",
-          "checkpoint": null,
-          "config": {
-            "source": "/root/autodl-tmp/ovrs_baselines/repos/ROSE-SAM3/configs/cfg_uavid.py",
-            "dataset_type": "UAVidDataset"
-          },
-          "alpha": 0.4,
-          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
-        },
-        "piseg": {
-          "status": "PASS",
-          "signature": "25cce835e3a322724a8913ee76805e9841f09529367975c3bcd29923dabab6e4",
-          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/piseg/output_vitl_336_DLRSD.pth",
-          "config": "/root/autodl-tmp/ovrs_baselines/configs/piseg_v1_dlrsd_vitl.yaml",
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         }
       },
       "source_files": [
         {
-          "path": "uavid/013_seq16_000800_1080_2160_0_1280/gt_overlay.png",
-          "bytes": 1926222,
-          "sha256": "320f655799abe80e8e4a54a5d9ddbe121a60b6209c8a5195a236807be7ce987c"
+          "path": "uavid/000_seq21_000100_0_1080_0_1280/original.png",
+          "bytes": 1690332,
+          "sha256": "81d5de19e219e38dfd99c608f9ae5f9c8911bcf37723554a320dea54129c1f92"
         },
         {
-          "path": "uavid/013_seq16_000800_1080_2160_0_1280/original.png",
-          "bytes": 1876936,
-          "sha256": "3b22e243207d3a05e76f1db181ca0183597d15a9fe9dfd992bdead569b49e142"
+          "path": "uavid/000_seq21_000100_0_1080_0_1280/gt_overlay.png",
+          "bytes": 1721159,
+          "sha256": "53d38c8b4daa36f12dd4686958dafa02111a6af77bb473a6ab2d6ca526d57298"
         },
         {
-          "path": "uavid/013_seq16_000800_1080_2160_0_1280/full_overlay.png",
-          "bytes": 1921750,
-          "sha256": "bceece6a1957eaf92fcdccc35bc62348371c1196c5568a49069c678f2d18f089"
+          "path": "uavid/000_seq21_000100_0_1080_0_1280/piseg_overlay.png",
+          "bytes": 1715851,
+          "sha256": "8250837d164091b3bcfa73d6588ec104cda02b5a17b535f17127bdeef5aaf32b"
         },
         {
-          "path": "uavid/013_seq16_000800_1080_2160_0_1280/piseg_overlay.png",
-          "bytes": 1925074,
-          "sha256": "af8db38185c851c463665fedaf5a45bc0d8bcbd71f82d03156e84beda9ef5819"
+          "path": "uavid/000_seq21_000100_0_1080_0_1280/rskt_overlay.png",
+          "bytes": 1711608,
+          "sha256": "cac9d0dcd5ae497ada091b61107216d29773eb6ac436a6e7f0b69b1f92c3416a"
         },
         {
-          "path": "uavid/013_seq16_000800_1080_2160_0_1280/rskt_overlay.png",
-          "bytes": 1924558,
-          "sha256": "d53d77fc831095f4f587bfbe921dbcef90acf690ee4bc2c5c8e6aae1853b6bd8"
+          "path": "uavid/000_seq21_000100_0_1080_0_1280/segearth_ov_overlay.png",
+          "bytes": 1732633,
+          "sha256": "708466992260157be1c97ec8aebb7c785dd2b55e1fc53d30ea2908b059ba1fa4"
         },
         {
-          "path": "uavid/013_seq16_000800_1080_2160_0_1280/segearth_ov_overlay.png",
-          "bytes": 1932717,
-          "sha256": "b1373bdc5557cf074d225c75a52ada6436764690508c34d43177255cdfc27566"
+          "path": "uavid/000_seq21_000100_0_1080_0_1280/segearth_ov3_overlay.png",
+          "bytes": 1743598,
+          "sha256": "ce94efaab106ce6aa4ec2732c122ad77fd6653b135193fa8af52b618ad0115ae"
         },
         {
-          "path": "uavid/013_seq16_000800_1080_2160_0_1280/segearth_ov3_overlay.png",
-          "bytes": 1926103,
-          "sha256": "41410e09fab74c53c97b784a42cd03140af37f2262c80e8ebfa04b6bddcdd41d"
+          "path": "uavid/000_seq21_000100_0_1080_0_1280/rose_sam3_overlay.png",
+          "bytes": 1757138,
+          "sha256": "95b9e42ba4cce22208380d3388b0d0b53ed5f6f966c43a60e99ffd855242fde3"
         },
         {
-          "path": "uavid/013_seq16_000800_1080_2160_0_1280/rose_sam3_overlay.png",
-          "bytes": 1949125,
-          "sha256": "94a47948d9f41cc5b16e42d28915908fbc961ef733c17bd285bd1a6852bf7f6e"
+          "path": "uavid/000_seq21_000100_0_1080_0_1280/semantic_only_overlay.png",
+          "bytes": 1724777,
+          "sha256": "6ca8d24c0b469ab66871329f7c88c300dcb2a701546a45adeda43d916168b4ea"
         },
         {
-          "path": "uavid/013_seq16_000800_1080_2160_0_1280/semantic_only_overlay.png",
-          "bytes": 1924978,
-          "sha256": "a77904b272a667737697b8abc452c4538e8e57c956715afe1598de17161a44eb"
-        },
-        {
-          "path": "uavid/013_seq16_000800_1080_2160_0_1280/semantic_presence_overlay.png",
-          "bytes": 1922339,
-          "sha256": "d8fcfdf45824759d57cb158622c7a8e10cb5dd1edffb4c5297335fc38198086d"
+          "path": "uavid/000_seq21_000100_0_1080_0_1280/full_overlay.png",
+          "bytes": 1719061,
+          "sha256": "1c0a303700b22b361d50f437cb7834b94be3507e0e39969c291019a4e4eb4a27"
         }
-      ]
+      ],
+      "source_split": "test"
     },
     {
       "dataset": "udd5",
@@ -775,14 +702,6 @@
           "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
           "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
           "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
-          "alpha": 0.4,
-          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
-        },
-        "semantic_presence": {
-          "status": "PASS",
-          "signature": "157a3558b0b0e50f5bee4a20ddd13692bddc1b41e5ed94e56adb47ad59040bac",
-          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
-          "config": null,
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         },
@@ -851,11 +770,6 @@
           "path": "udd5/002_000261/semantic_only_overlay.png",
           "bytes": 4938650,
           "sha256": "1d3c28546fd528a63cb5e9d4439988d68b4922982a7cfee41ecdac5581a3ff14"
-        },
-        {
-          "path": "udd5/002_000261/semantic_presence_overlay.png",
-          "bytes": 4937108,
-          "sha256": "02a3f3bab630ecc239b7ceaaba569c14c89ab1ebb5d52b2f59a05d6cd6146bdc"
         }
       ]
     },
@@ -918,14 +832,6 @@
           "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
           "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
           "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
-          "alpha": 0.4,
-          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
-        },
-        "semantic_presence": {
-          "status": "PASS",
-          "signature": "db7cdbef054dc5f70c11c4241092fa9092d7857173d4320ac79686ad1b684bf9",
-          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
-          "config": null,
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         },
@@ -994,36 +900,28 @@
           "path": "vaihingen/004_area10_512_1024_1024_1536/semantic_only_overlay.png",
           "bytes": 347051,
           "sha256": "c8d746020b6de0ff26962d7abbc75c1dddef167935a44f0b8925f43474272c76"
-        },
-        {
-          "path": "vaihingen/004_area10_512_1024_1024_1536/semantic_presence_overlay.png",
-          "bytes": 347147,
-          "sha256": "f863932ccf249dfd06cee2c86d6381c0f55691f2c6bbee1295dac7f8f057a01b"
         }
       ]
     },
     {
       "dataset": "vdd",
-      "sample": "007_DJI_0335",
+      "sample": "034_DJI_10529",
       "size_wh": [
         4000,
         3000
       ],
       "model_records": {
-        "segearth_ov": {
+        "gt": {
           "status": "PASS",
-          "signature": "61d3c0cbefede44e58d887bd6f84ce12fb8a6dc80dd4f70d73733ca1d57bbf36",
+          "signature": "f160515f7c0ef6ed7d2201eb8ea0a1563d5e143ea03ab1aa31a6386b7ce4044b",
           "checkpoint": null,
-          "config": {
-            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV/configs/cfg_vdd.py",
-            "dataset_type": "VDDDataset"
-          },
+          "config": null,
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         },
-        "gt": {
+        "piseg": {
           "status": "PASS",
-          "signature": "20be628afb435f944fda4b9ef718c860421db239213b373aff9a337e4f153bda",
+          "signature": "62e06caa4e2a9bd1d775862a35ae389d899657543945ace8bba8ac00e1618794",
           "checkpoint": null,
           "config": null,
           "alpha": 0.4,
@@ -1031,26 +929,39 @@
         },
         "rskt": {
           "status": "PASS",
-          "signature": "c85a27b49a684b19e239deab5dfc7335762c3165e58f30b0ffbbd9eb24bbde49",
-          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/rskt/RSKT_ViTL_DLRSD_layer5_model_final.pth",
-          "config": "/root/autodl-tmp/ovrs_baselines/configs/rskt_official_vitl_dlrsd_hf.yaml",
+          "signature": "8e71a59719689bd1d3b5c37ee915d9bac554952c7dee8524e8e1770349ab04c4",
+          "checkpoint": null,
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "segearth_ov": {
+          "status": "PASS",
+          "signature": "a6c00354cefc7402f632a5ad8468caec31c10ac5c862235737b25cc8bc3f3ca3",
+          "checkpoint": null,
+          "config": null,
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         },
         "segearth_ov3": {
           "status": "PASS",
-          "signature": "c2038bcb688f5f24773c21f6b61dc3dbb4ef44594920a13b69b105ef8c37cb48",
+          "signature": "b7a6ff4039d00dda40d9f73f82490bdd4fb021419a8c5f2dee4fc3ab1aa64a5f",
           "checkpoint": null,
-          "config": {
-            "source": "/root/autodl-tmp/ovrs_baselines/repos/SegEarth-OV-3/configs/cfg_vdd.py",
-            "dataset_type": "VDDDataset"
-          },
+          "config": null,
+          "alpha": 0.4,
+          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
+        },
+        "rose_sam3": {
+          "status": "PASS",
+          "signature": "3cea349fcff44560faa7fed1e8496fb656b89a106470ad009408cd35b0a2e2c9",
+          "checkpoint": null,
+          "config": null,
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         },
         "semantic_only": {
           "status": "PASS",
-          "signature": "80b34370538cf710898c64272b4f0e27a69da87cd8eeba61bc1ae54188cd4dba",
+          "signature": "4768b2706842953406215c1a2c053a64728f63ab2c8b5b0657d550bcb6633791",
           "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
           "config": null,
           "alpha": 0.4,
@@ -1058,93 +969,62 @@
         },
         "full": {
           "status": "PASS",
-          "signature": "f4576315c25815013b5a0a6e2fc8202b419c2cb1309805a21c45e238fd45d15c",
+          "signature": "d8a2a23579b990b0161ac9b7b2a34d4e586f98b874cb2d46e4f25dfe8990dc8f",
           "checkpoint": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/best.pth",
           "config": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/resources/full/config.json",
-          "alpha": 0.4,
-          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
-        },
-        "semantic_presence": {
-          "status": "PASS",
-          "signature": "ca411e34a8dfe1404c50a7290d6e5101763365e4fd6884bb899c0d9acea84328",
-          "checkpoint": "/root/autodl-tmp/ovrs_sam3/weights/sam3.pt",
-          "config": null,
-          "alpha": 0.4,
-          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
-        },
-        "rose_sam3": {
-          "status": "PASS",
-          "signature": "9e8cc85f5a20cae314a8ede973d1d32a3b53dfe9565502a8c44906d501e6df25",
-          "checkpoint": null,
-          "config": {
-            "source": "/root/autodl-tmp/ovrs_baselines/repos/ROSE-SAM3/configs/cfg_vdd.py",
-            "dataset_type": "VDDDataset"
-          },
-          "alpha": 0.4,
-          "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
-        },
-        "piseg": {
-          "status": "PASS",
-          "signature": "25cce835e3a322724a8913ee76805e9841f09529367975c3bcd29923dabab6e4",
-          "checkpoint": "/root/autodl-tmp/ovrs_baselines/weights/piseg/output_vitl_336_DLRSD.pth",
-          "config": "/root/autodl-tmp/ovrs_baselines/configs/piseg_v1_dlrsd_vitl.yaml",
           "alpha": 0.4,
           "spec_sha256": "92d8aba6ea8ad12ca4b3b97499ccc3fc97caaf64d9e5776c4c267e0dacdad744"
         }
       },
       "source_files": [
         {
-          "path": "vdd/007_DJI_0335/gt_overlay.png",
-          "bytes": 20749944,
-          "sha256": "3ff8c2ed6c178debc8f341658b6328d0a0f8ec36ae2acbebd6ea340f6481bcbe"
+          "path": "vdd/034_DJI_10529/original.png",
+          "bytes": 17629923,
+          "sha256": "a7c8960d72c204c7ea7c525b29488b2edab08e97e7172c6adbf19c9540915f8a"
         },
         {
-          "path": "vdd/007_DJI_0335/original.png",
-          "bytes": 23770504,
-          "sha256": "645b594ab9978a4ce11958b93539f1f5dba2cdece5389cccd1d5a1077ee894d7"
+          "path": "vdd/034_DJI_10529/gt_overlay.png",
+          "bytes": 16613914,
+          "sha256": "0f06fcf3ac9d61ea5e6f905e5ae2bde3cdc6f31036f763127c50c0fabfffea1c"
         },
         {
-          "path": "vdd/007_DJI_0335/full_overlay.png",
-          "bytes": 20717582,
-          "sha256": "a6c835f705e54e9359a469cbe0313211b6cb257a47324bbfc1b9223aafbb1173"
+          "path": "vdd/034_DJI_10529/piseg_overlay.png",
+          "bytes": 16590746,
+          "sha256": "28b1cc68de5e273e284c47bb75e13304d5d3dc99277ab17eaf6312957ef372c0"
         },
         {
-          "path": "vdd/007_DJI_0335/piseg_overlay.png",
-          "bytes": 20758225,
-          "sha256": "7a5afbe21690556e44aefe90fe26745bc3e80df19eae10516e0eb54ba329a86f"
+          "path": "vdd/034_DJI_10529/rskt_overlay.png",
+          "bytes": 16576438,
+          "sha256": "67f0022841f3f5034ea0aef9bb1d723bd353963b9cef1e532ab67391b2031644"
         },
         {
-          "path": "vdd/007_DJI_0335/rskt_overlay.png",
-          "bytes": 20728530,
-          "sha256": "0b05a9d6e6f26a0c0817511f5850e0369e49332f16533ef939b5fd6abcce6478"
+          "path": "vdd/034_DJI_10529/segearth_ov_overlay.png",
+          "bytes": 16667653,
+          "sha256": "83747393b19d006c437e6d058ba68ab66306a12cf16235c1a09578af1a38d1ea"
         },
         {
-          "path": "vdd/007_DJI_0335/segearth_ov_overlay.png",
-          "bytes": 20786777,
-          "sha256": "c12628a62b56ce3eeacddbeebe17d59e61e12bdedb2cd18b3253c63ea5a9df70"
+          "path": "vdd/034_DJI_10529/segearth_ov3_overlay.png",
+          "bytes": 16607102,
+          "sha256": "76c6b1ef4e90c1822935c7e3bccbb6b8f0cfdeb38167686fd25edaf4ae3f8127"
         },
         {
-          "path": "vdd/007_DJI_0335/segearth_ov3_overlay.png",
-          "bytes": 20768773,
-          "sha256": "bd1519ee324bd856100d67a25eb44bbeeb34d47b7c84d590966fade0041dfd96"
+          "path": "vdd/034_DJI_10529/rose_sam3_overlay.png",
+          "bytes": 16602850,
+          "sha256": "eb63568277399ca73e8c978d4d8493d1acff1f2aa87db510b004fb4ad433cceb"
         },
         {
-          "path": "vdd/007_DJI_0335/rose_sam3_overlay.png",
-          "bytes": 20773377,
-          "sha256": "6f002c95eeee1e377f631310dd234b119586e37b259f9875c2dd3e61865acbaa"
+          "path": "vdd/034_DJI_10529/semantic_only_overlay.png",
+          "bytes": 16560176,
+          "sha256": "4da5ba26373052959bb35101b96062505774becc52be814bac4824f2384c448d"
         },
         {
-          "path": "vdd/007_DJI_0335/semantic_only_overlay.png",
-          "bytes": 20731169,
-          "sha256": "c2278b5c378f34cd01066cba6be1bd62be4a383f7c887f2bb0a562ebc38596fe"
-        },
-        {
-          "path": "vdd/007_DJI_0335/semantic_presence_overlay.png",
-          "bytes": 20722278,
-          "sha256": "8dd300c825af29c64c55c5276410b743f7c8743b79d8c86f2225cb437515a723"
+          "path": "vdd/034_DJI_10529/full_overlay.png",
+          "bytes": 16578484,
+          "sha256": "d72c0ef8afa9ee8ae6de26f2f0c8e6d5ccfda6d498a56f65d1650b7375fc3237"
         }
-      ]
+      ],
+      "source_split": "test"
     }
   ],
-  "storage": "80 figure images are embedded in qualitative_comparison.drawio; standalone PNGs and duplicate status/config exports removed after checksum verification. source_files record original server paths and hashes."
+  "storage": "72 figure images embedded in qualitative_comparison.drawio; source_files retain original server paths and SHA256. Standalone images are not retained."
 }

@@ -16,8 +16,8 @@
 | 聚合图机制与视觉 | aggregation.drawio/PDF 为无字母子图的连续单块图；对照 models/remoteclip_guidance.py 保留 64 独立模板向量、相似度图、稠密图像融合与早期分数短接；对照 aggregation_attention.py 区分 Q/K 指导与特征值，FPN 仅到类内 Q/K。引导每次前向生成一次并在块间复用，梯度保留；两个残差只更新特征，图注精简为引导生成、Q/K 与 V 的分工及残差更新，归一化等细节留在方法正文 |
 | 聚合图连接器层级 | Figure 3 的真实流程边独立置于顶层 Foreground connectors，底板／节点／文字属于 Artwork；装饰线保留原组。核对源文件父子关系与连接绑定，逐条对照导出 PDF 的箭头端点、跨框路径和交叉处，几何位置与节点文字保持原样 |
 | overview 视觉设计 | 用户确认的白底三板块预览：原生梯形编码器、图标、特征叠片与五类真实图片；灰色训练栏；内部卡片与输出图片留有边距，类间特征沿深度分层，Block 2 顶部、右侧及底部轮廓独立可见。图像／文本输入、Q/K 引导、V 来源与代码核对；占位已替换为真实叠片、概率和预测，保留来源记录；同名跨板块端口复用相同张量 |
-| 定性对比素材与正文 | figures/assets/qualitative/manifest.json 与 figure_bindings.json：8个指定样本、80张真实输入/GT/预测overlay，逐文件SHA256校验；统一为相同正方形图格，仅改变显示比例、不裁剪、不重新推理或修改掩码。正文只描述比较设置，不声称单图证明mIoU优势 |
-| 统一绘图规范 | figures/STYLE_GUIDE.md 集中规定视觉风格与验收；以 7d43658 的 overview 为参考，paper/AGENTS.md 与两级 README 提供入口。动机图、overview 与聚合图已迁移；定性图已替换为八行十列真实样本，来源与哈希见assets/qualitative/manifest.json |
+| 定性对比素材与正文 | figures/assets/qualitative/manifest.json 与 figure_bindings.json：8个指定样本、72张真实输入/GT/预测overlay，逐文件SHA256校验；统一为相同正方形图格，仅改变显示比例、不裁剪、不重新推理或修改掩码。正文只描述比较设置，不声称单图证明mIoU优势 |
+| 统一绘图规范 | figures/STYLE_GUIDE.md 集中规定视觉风格与验收；以 7d43658 的 overview 为参考，paper/AGENTS.md 与两级 README 提供入口。动机图、overview 与聚合图已迁移；定性图已替换为八行九列真实样本，来源与哈希见assets/qualitative/manifest.json |
 | 表格与排版 | 两张跨栏主比较表各 11 列，分别有 13／15 行；核心消融与图文微调表保持单栏。实验章节末尾保留 FloatBarrier，防止表格进入结论及参考文献；本轮编译与目检结果见 source_snapshot.json |
 | Zotero | 两个 bib 数据库不随表格清理改写；正文引用决定参考文献，集合操作见 zotero_sync.md |
 

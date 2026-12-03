@@ -30,7 +30,7 @@
 
 素材来源、图内图片绑定和原始文件 SHA-256 见 [assets/potsdam/manifest.json](assets/potsdam/manifest.json)；主样例为 `029_2_13_1536_3072_2048_3584`。图片已内嵌于 draw.io，外部 PNG 和原始数组副本已清理；assets/ 仅保留来源、哈希与运行元数据。上传包共五组，但没有 GT、原始基线预测或实例文件，不将其当作完整定性对比证据。
 
-定性对比图现已使用用户指定的八个目标数据集验证样本：iSAID、LoveDA、OpenEarthMap、Potsdam、UAVid、UDD5、Vaihingen、VDD。列为 Input、Ground truth、Pi-Seg、RSKT-Seg、SegEarth-OV、SegEarth-OV3、ROSE-SAM3、SAM 3 Semantic-only、SAM 3 Semantic × Presence、ReCA-SAM3，共80张真实图片。GT与预测使用服务器原始overlay，所有图格统一为180×180的正方形，非方形源图直接拉伸显示，不裁剪，不增添裁剪框或人工修饰预测。素材与SHA256见 [assets/qualitative/manifest.json](assets/qualitative/manifest.json)，图内绑定见 [assets/qualitative/figure_bindings.json](assets/qualitative/figure_bindings.json)。直接编辑自包含的 draw.io 源图后运行导出器；图已接入实验正文。所选单图不是数据集总体性能证据。
+定性对比图现已使用用户指定的八个目标数据集样本：iSAID、LoveDA、OpenEarthMap、Potsdam、UAVid、UDD5、Vaihingen、VDD。列为 Input、Ground truth、Pi-Seg、RSKT-Seg、SegEarth-OV、SegEarth-OV3、ROSE-SAM3、SAM 3 Semantic-only、ReCA-SAM3，共72张真实图片（9列）。GT与预测使用服务器原始overlay，所有图格统一为180×180的正方形，非方形源图直接拉伸显示，不裁剪，不增添裁剪框或人工修饰预测。素材与SHA256见 [assets/qualitative/manifest.json](assets/qualitative/manifest.json)，图内绑定见 [assets/qualitative/figure_bindings.json](assets/qualitative/figure_bindings.json)。直接编辑自包含的 draw.io 源图后运行导出器；图已接入实验正文。所选单图不是数据集总体性能证据。
 
 ## 绘图规范与编辑
 
@@ -54,3 +54,5 @@ python3 paper/scripts/export_figures.py --force
 ```
 
 更新图时同步提交 .drawio、PDF 和清单。定性图已经替换全部占位并加入正文；后续更换样本需同步素材清单、图内绑定及PDF。
+
+Figure 4 的 UAVid 与 VDD 行分别使用更新后测试集样例 `000_seq21_000100_0_1080_0_1280` 和 `034_DJI_10529`；其余六行保留原样。仅保留 Semantic-only 基线列，所有图格继续统一为180×180。

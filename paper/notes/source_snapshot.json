@@ -46,8 +46,8 @@
         "replaced_template_grid_lines": 4
       },
       "qualitative_comparison": {
-        "native_cells": 100,
-        "embedded_images": 80,
+        "native_cells": 91,
+        "embedded_images": 72,
         "placeholders": 0
       }
     },
@@ -91,8 +91,8 @@
     "gpu_evaluation": false,
     "qualitative_comparison": {
       "rows": 8,
-      "columns": 10,
-      "images": 80,
+      "columns": 9,
+      "images": 72,
       "user_selected_samples": true,
       "real_asset_manifest": "paper/figures/assets/qualitative/manifest.json",
       "image_bindings": "paper/figures/assets/qualitative/figure_bindings.json",
@@ -102,14 +102,18 @@
       "cropped": false,
       "in_manuscript": true,
       "page": 9,
-      "visual_review": "Exported figure: all 80 panels square and equal size; labels visible. Manuscript page 9 checked.",
+      "visual_review": "Standalone exported figure inspected: 8x9 equal square cells; updated UAVid and VDD rows; Semantic x Presence removed; labels visible.",
       "display_cell_size": [
         180,
         180
       ],
-      "display_transform": "Nonuniform square display scaling; source embedded images unchanged"
+      "display_transform": "New UAVid/VDD source panels downsampled to maximum 512 pixels per side for embedding; all display cells stretched to 180x180 without cropping.",
+      "updated_samples": {
+        "uavid": "000_seq21_000100_0_1080_0_1280",
+        "vdd": "034_DJI_10529"
+      }
     },
-    "asset_storage": "All 114 embedded images decode successfully from the four draw.io sources; assets retains only four provenance/run/binding JSON files.",
+    "asset_storage": "106 embedded images across four draw.io sources; qualitative grid contains 72 panels. Assets retain provenance JSON.",
     "clean_build_after_asset_removal": {
       "passed": true,
       "pages": 11,
@@ -191,7 +195,7 @@
     "configs/test/udd.py": "e65f09155d06ae731588f537936ade4d44606df84e0d9d94931806e5e7d87817",
     "configs/test/vaihingen.py": "d1e47ab46690ea015ebc4cb434a08a3222963d1e5dc535a71805a4afdee719ef",
     "configs/test/vdd.py": "b23de43777b2e6e0c6201b54f6ff5240decf787d21ad197e8b85188c1524fc8b",
-    "paper/sections/experiments.tex": "a471ab039091999219ee300b81f9428efbbc680acdf07d1705feade63a2ea554",
+    "paper/sections/experiments.tex": "b1ff9a99b13daab25da6ce7cd24c0173ae3a1cc51f63f072d18d9d6359b4c26c",
     "paper/data/table_spec.json": "2b16bcf8f186ca96b960306bb738acfccc45cbabb85e594ab00166834f3cc6aa",
     "paper/data/experiment_plan.csv": "fbefd5d7369a3654f79df6980ac904e83a7d45f6099ac2290758210851599abc",
     "paper/export_config.json": "258665060fd06e8d3d8a1e2c9b6c4afe25cdbc5bb15f2cfc3e0d91036255899c",
@@ -257,28 +261,28 @@
     "paper/figures/aggregation.tex": "1454bee60f1778108d2a9136882f4d410acd5d50b3e96bb1b0c921fdc9992917",
     "paper/figures/motivation.tex": "cdb7138799fc944fc12be3d2f49ec8884c0efe0db43ea0417c1975e1bbc201fd",
     "paper/figures/overview.tex": "a7c68d212d3ba21b9deaccc07545bc03dbdd0616c74ea761062708e2f661ad9e",
-    "paper/figures/qualitative_comparison.tex": "fb171b93f7c1417ad7756b72eabb5c03699662d34e7a271bc35417ec18becbe9",
+    "paper/figures/qualitative_comparison.tex": "237d66011c3d8d2824dc5dedd10f4e62ecf9aafb5c9bca74ab3c89a43ce0f790",
     "paper/sections/abstract.tex": "fe94ef53e3a7c8caf265e8cdc6a7a8e86f4c19e1c5d360ef923752eb329ca7e2",
     "paper/sections/conclusion.tex": "d81801bfc4b33a6cf099fafded693b0fb6c15f51902b6a8cc1dea6edeb837f4a",
     "paper/sections/introduction.tex": "8a643eac563756efe3ea29b1510489aa65b673c8c9aa0f8e80b16a7cb985ed3b",
     "paper/sections/method.tex": "5aaf7e59910d9ca062fdf023b50139a27685c163fae667b1d5afc49598db77e9",
-    "paper/figures/README.md": "1056a6ecc8d19fb1e5119d97612a8a5f2f3406d8479671beef4ea47cef77eac6",
+    "paper/figures/README.md": "497a4a7d05795c50e8fa92e02ab3b8924e501ff70dffee3cc66fd2836559c620",
     "paper/figures/figure_manifest.json": "b665408e3ad4648c859e005e173fe919114fad624be98ac2cb5898fd26d89c07",
     "paper/figures/src/motivation.drawio": "34891c6bc053dca90aa1d0ba6309ee3b01182351b3490b594768a12065714c66",
     "paper/figures/src/overview.drawio": "9187b6f424f6084ef508ce2808167346fe0df74c7138640585cb9480eb3d4f03",
-    "paper/figures/src/qualitative_comparison.drawio": "ef4346de68c183a509efc4c6596be789489a91e1650dc38f6298eba81019d35e",
+    "paper/figures/src/qualitative_comparison.drawio": "7abe477e0b842fbcc388ae3cc24117850f84a6c7dfa99f9be16cadb9feb1377d",
     "paper/figures/src/aggregation.drawio": "fb1326e7c428135136444e8b445832e2c77a928aa122f30db8cc0f4a1697895c",
     "paper/figures/aggregation.pdf": "0499a68291cc927d36e4c2aeb8dcf6fcda1fa1909e665ef194c3bbdd457043a5",
     "paper/figures/motivation.pdf": "d7039ef47e6d1fae44af2ea225670d286f8816fc28016f0dd1b186e2bd9f9b1b",
-    "paper/figures/qualitative_comparison.pdf": "292a55825e0f1fc25b52ce3be640a941b6067cd0407178cfa41ea9f4183e06c4",
+    "paper/figures/qualitative_comparison.pdf": "e9ad938c3c514eef8b1c4835524aa23074d76840f37d6ed3600bc97999a05fe0",
     "paper/figures/overview.pdf": "58b3dac54fb38995f65b67d1ed78beb38ff9db2c1dde37b5b43cef24f4e3a1e3",
-    "paper/figures/STYLE_GUIDE.md": "05d4da1a74e803285349907d8a504e0ac35817d6d93ed974a4ac8abe959c1715",
+    "paper/figures/STYLE_GUIDE.md": "13b5e83d48d9077bb705a2fd945faa760741f6803d095febbbe422aeccd9093e",
     "paper/main.tex": "cd96849a57c12664400dfb7a8b0705a9af0eb87536239b5e0c0089451b9d7492",
     "paper/tables/main_segearth8.tex": "4541b05f289bb83343cc7725b0d036f734580710a82f731e9f048f57c6297354",
     "paper/figures/assets/potsdam/source_run.json": "27716d56a7112b079f68ed856ee9143b33aa841fc1b053a9fa26f0423bc8cc4f",
     "paper/figures/assets/potsdam/manifest.json": "1f37a7d50f3308ddf05bf51141e671e45de960023e29dfa69dd4ec6d4ec9456d",
-    "paper/figures/assets/qualitative/manifest.json": "a7eae79f4b07d5450aaac3978b436ef9c0f6a54cd6034a3e63a993ad8a3f644f",
-    "paper/figures/assets/qualitative/figure_bindings.json": "47b4de7b38f56f6fe4e308398df92ba96976aa6caa94c20447bc4e6d1739753c",
+    "paper/figures/assets/qualitative/manifest.json": "880bad52ee7667c1225e8e4a960044a52ef843a58bc6f2a1aa8007a14aef3f1d",
+    "paper/figures/assets/qualitative/figure_bindings.json": "0edb1095201408735c28d9c0c26472c64fbe561913d704311a9f880d69c0421b",
     "paper/data/native_results/import_audit.json": "fad4a2e729ebbf1ac276904053a5eef882b8669c88089c7ee3bd5f1e7dcab571",
     "paper/data/native_results/paper_final/manifest.json": "c9bea5ac48f218705048850ce874bcf78ac7609284bdb430d8c3c40d2efb0d99",
     "paper/data/native_results/paper_final/text_only/seed_42/potsdam/results/evaluation_potsdam_val_step2000_potsdam_val_resize1008_v1_17e8092c.json": "7545f18910104d379f44f8d5790522950bcc82d85cd795bff3083d41df823a69",
