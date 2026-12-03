@@ -10,7 +10,7 @@ val_dataloader = dict(
         'road',
         'tree',
         'low vegetation',
-        'car',
+        'car,vehicle',
         'human'
         ],
         img_suffix=".png",
