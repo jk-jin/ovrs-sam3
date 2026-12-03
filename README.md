@@ -32,20 +32,35 @@ python tools/datasets_converters/dlrsd.py data/datasets/DLRSD --overwrite
 
 `--overwrite` 仅替换脚本生成的目录和元数据，用于更新之前的自定义划分；转换失败时原输出保留。`all` 为 7002 张训练与验证样本的并集，不是独立测试集。压缩包也可使用绝对路径，输出目录默认与压缩包所在目录一致；`-o` 可指定输出目录。
 
-## UAVid 数据准备（七类，合并车辆）
+## UAVid 测试集数据准备（七类，合并车辆）
 
-在项目根目录运行，输入可为官方 zip 所在目录或原始解压目录：
+将官方带标注的 `test_gt.zip` 放在 `data/datasets/UAVid/`，在项目根目录运行：
 
 ```bash
-python tools/datasets_converters/uavid.py data/datasets/UAVid \
+python tools/datasets_converters/uavid.py data/datasets/UAVid --overwrite
+```
+
+与 DLRSD 脚本相同，位置参数为压缩包所在目录或 ZIP 路径，输出默认写回该目录（直接传 ZIP 时为其父目录），也可用 `-o/--out_dir` 指定：
+
+```bash
+python tools/datasets_converters/uavid.py /path/to/test_gt.zip \
   -o data/datasets/UAVid --overwrite
 ```
 
-两种车辆颜色及原始 ID 5、6 均映射为 `car=5`，原始 `human=7` 映射为 6。最终类别顺序为 `background, building, road, tree, low vegetation, car, human`（0..6），忽略像素仍为 255。当前配置在前向中保留 background，共七个类别提示，其中车辆只使用 `car`。
+脚本也会在输入目录的 `raw/` 子目录寻找 `test_gt.zip`。直接从 ZIP 读取 `test_gt/seq*/Images/*.png` 和对应的 `Labels/*.png`；允许额外的外层目录或直接以 `seq*/` 开头。不会解压视频，也不需要旧的训练/验证集压缩包、分卷、7z 或 MMSegmentation；仅依赖 NumPy 和 Pillow。
 
-默认按宽 1280、高 1080、重叠 0 裁块，生成 `img_dir/{train,val,test}`、`ann_dir/{train,val}` 和记录七类映射的 `processing_metadata.json`。`--overwrite` 清理旧的生成目录及元数据，保留原始 zip、分卷及原始解压目录。必须从原始八类 RGB/索引标签重新转换，不要把旧的裁块输出目录作为输入。若之前采用不同裁块大小，请显式传入相同的 `--patch_width`、`--patch_height` 和 `--overlap_area`。
+默认按宽 1280、高 1080、重叠 0 裁块，边缘裁块向图像内部对齐，不缩放。图像与标签使用完全相同的裁剪坐标，生成：
 
-UAVid 独立评测入口仍为 `configs/test/uavid.py`，数据版本与协议标识已更新为七类版本；旧八类成绩不能与新七类成绩混用。
+- `img_dir/test/*.png`：测试图片裁块。
+- `ann_dir/test/*.png`：同名的单通道类别 ID 标注。
+- `splits/test.txt`：裁块名称（不含扩展名）。
+- `processing_metadata.json`：来源 ZIP、帧数、裁块数、类别映射和裁剪参数。
+
+两种车辆颜色及原始 ID 5、6 均映射为 `car=5`，原始 `human=7` 映射为 6。最终类别顺序为 `background, building, road, tree, low vegetation, car, human`（0..6），忽略像素仍为 255，未知颜色映射为 255。RGB、调色板和原始索引标注均可读取。必须使用官方原始八类标签，不要再次输入已经转换的七类标注。
+
+图片与标注必须按序列和帧名一一对应，重复样本、缺失配对、非测试序列、尺寸不一致或损坏的 PNG 会报错。所有转换完成并验证后才替换输出；`--overwrite` 仅重建上述测试集目录、测试清单和元数据，保留 ZIP、已有 train/val 数据和其他文件。可用 `--workers` 控制并发数，默认最多 4 个；`--patch_width`、`--patch_height`、`--overlap_area` 可调整裁块设置。
+
+`configs/test/uavid.py` 和批量验证现在读取 `img_dir/test`、`ann_dir/test`；评测协议为 `uavid_7class_merged_car_test_resize1008_v2`，与旧验证集成绩区分。官方 150 帧在默认设置下生成 1020 对裁块；以转换日志和元数据的实际数量为准。
 
 ## 论文实验与消融
 

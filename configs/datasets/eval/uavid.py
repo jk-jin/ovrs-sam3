@@ -2,8 +2,8 @@ _base_ = ["../../_base_/dataloader/semantic_eval.py"]
 
 val_dataloader = dict(
     dataset=dict(
-        img_dir="data/datasets/UAVid/img_dir/val",
-        ann_dir="data/datasets/UAVid/ann_dir/val",
+        img_dir="data/datasets/UAVid/img_dir/test",
+        ann_dir="data/datasets/UAVid/ann_dir/test",
         classes=[
         'background',
         'building',

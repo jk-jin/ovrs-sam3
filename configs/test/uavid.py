@@ -17,7 +17,7 @@ evaluation = dict(
         prediction_prob_threshold=0.3,
     ),
     dataset="uavid",
-    split="val",
-    data_version="prepared-uavid7-v2",
-    protocol_id="uavid_7class_merged_car_val_resize1008_v2",
+    split="test",
+    data_version="prepared-uavid7-test-gt-v2",
+    protocol_id="uavid_7class_merged_car_test_resize1008_v2",
 )
