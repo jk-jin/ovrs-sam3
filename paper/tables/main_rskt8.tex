@@ -20,15 +20,13 @@ RSKT-Seg~\cite{liExploringEfficientOpenVocabulary2026} & DLRSD & \textbf{93.5} &
 Pi-Seg~\cite{liPerturbationRegularizedOpenVocabularyRemote2026} & DLRSD & -- & -- & 39.0 & 35.3 & 44.2 & 33.6 & 59.1 & 47.7 & --\\
 UGDMoE~\cite{quUGDMoE2026} & DLRSD & 93.4 & -- & 34.2 & 38.2 & 44.9 & 26.9 & 43.8 & 40.1 & --\\
 SkySense-O~\cite{zhuSkySenseOOpenWorldRemote2025a} & Sky-SA & -- & -- & 38.3 & 54.1 & 51.6 & -- & -- & -- & --\\
-ReCA-SAM3 & DLRSD & 74.1 & \textbf{72.3} & \textbf{51.1} & \textbf{61.7} & \textbf{66.9} & 61.0 & \textbf{69.9} & \textbf{65.6} & \textbf{65.3}\\
 \midrule
-\multicolumn{11}{l}{\textbf{Training-free}}\\
-SAM 3 Semantic-only & None & 22.8 & 31.7 & 35.2 & 54.0 & 63.3 & 50.4 & 66.4 & 44.4 & 46.0\\
-SAM 3 Semantic $\times$ Presence & None & 35.5 & 35.1 & 40.5 & 54.5 & 64.9 & \textbf{61.5} & 68.2 & 63.8 & 53.0\\
+ReCA-SAM3 & DLRSD & 74.1 & \textbf{72.3} & \textbf{51.1} & \textbf{61.7} & \textbf{66.9} & \textbf{63.9} & \textbf{69.9} & \textbf{68.5} & \textbf{66.1}\\
+SAM 3 Semantic-only (Baseline) & None & 22.8 & 31.7 & 35.2 & 54.0 & 63.3 & 53.1 & 66.4 & 55.0 & 47.7\\
 \bottomrule
 \end{tabularx}
 \par\vspace{3pt}
 \begin{minipage}{\linewidth}
-\footnotesize Literature values follow the cited sources. SCAN, SAN, SED, CAT-Seg, OVRS and GSNet use the DLRSD results reported by RSKT-Seg~\cite{liExploringEfficientOpenVocabulary2026}. Avg.: arithmetic mean over all eight dataset scores, including the DLRSD source domain; -- if any score is missing. IgnBG: ground-truth background pixels ignored. The two original SAM 3 baselines use no adaptation data.\par iSAID references (protocol unspecified; mIoU, \%): Pi-Seg: 53.5; UGDMoE: 54.4; SkySense-O: 43.9. Bold: column best; displayed ties are retained.
+\footnotesize Literature values follow the cited sources. SCAN, SAN, SED, CAT-Seg, OVRS and GSNet use the DLRSD results reported by RSKT-Seg~\cite{liExploringEfficientOpenVocabulary2026}. Avg.: arithmetic mean over all eight dataset scores, including the DLRSD source domain; -- if any score is missing. IgnBG: ground-truth background pixels ignored. The final two rows show ReCA-SAM3 and its Semantic-only baseline; the baseline uses no adaptation data.\par iSAID references (protocol unspecified; mIoU, \%): Pi-Seg: 53.5; UGDMoE: 54.4; SkySense-O: 43.9. Bold: column best; displayed ties are retained.
 \end{minipage}
 \end{table*}

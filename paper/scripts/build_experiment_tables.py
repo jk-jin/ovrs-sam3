@@ -271,7 +271,7 @@ def table(caption,label,columns,rows,align,wide=False,note=''):
     note += (' Bold: column minimum.' if label=='tab:efficiency' else ' Bold: column best; displayed ties are retained.')
     env='table*' if wide else 'table'
     align=align.replace('p{','L{')
-    content=[f'\\begin{{{env}}}'+('[!tbp]' if wide else '[!htbp]'),r'\centering',f'\\caption{{{caption}}}',f'\\label{{{label}}}',r'\footnotesize',r'\setlength{\tabcolsep}{2pt}',f'\\begin{{tabularx}}{{\\linewidth}}{{{align}}}',r'\toprule',' & '.join(columns)+r'\\',r'\midrule']
+    content=[f'\\begin{{{env}}}'+('[!tbp]' if wide else '[!htbp]'),r'\centering',f'\\caption{{{caption}}}',f'\\label{{{label}}}',r'\footnotesize',(r'\setlength{\tabcolsep}{0.75pt}' if label in {'tab:ablation_core','tab:ablation_freeze'} else r'\setlength{\tabcolsep}{2pt}'),f'\\begin{{tabularx}}{{\\linewidth}}{{{align}}}',r'\toprule',' & '.join(columns)+r'\\',r'\midrule']
     for row in rows:
         if isinstance(row,str):content.append(row)
         else:content.append(' & '.join(row)+r'\\')
@@ -303,9 +303,6 @@ def validate_shared_selections(spec):
         isaid = [selections[k] for k in ('iSAID-15-IgnBG', 'iSAID-16-BG') if k in selections]
         if len(isaid) == 2 and isaid[0]['eval_protocol_id'] == isaid[1]['eval_protocol_id']:
             raise DataError('The two iSAID columns require distinct evaluation protocols')
-    if all(v in weights for v in ('semantic_only', 'semantic_presence')):
-        if weights['semantic_only'] != weights['semantic_presence']:
-            raise DataError('Both original SAM3 baselines must share the pretrained checkpoint')
 
 
 def comparison_cells(row, lit, native, spec, missing, layout):
@@ -383,8 +380,8 @@ def build(args):
         ids=layout['row_ids']
         if len(ids)!=len(set(ids)) or set(ids)-registry.keys():
             raise DataError('Unknown or duplicate comparison row selection')
-        if not {'full','semantic_only','semantic_presence'}.issubset(ids):
-            raise DataError('Both comparisons must contain Full and both original SAM3 baselines')
+        if ids[-2:] != ['full','semantic_only']:
+            raise DataError('Both comparisons must end with Full followed by the Semantic-only baseline')
     validate_shared_selections(spec)
     missing = []
     outputs = {}
@@ -398,7 +395,10 @@ def build(args):
         group = None
         selected_rows=[registry[rid] for rid in layout['row_ids']]
         for row in selected_rows:
-            if row['comparison_group'] != group:
+            if row['panel'] == 'native' and group != 'local':
+                body.append(r'\midrule')
+                group = 'local'
+            if row['panel'] != 'native' and row['comparison_group'] != group:
                 group = row['comparison_group']
                 if body:
                     body.append(r'\midrule')
@@ -450,14 +450,14 @@ def build(args):
             else:
                 body.append([latex(p['text_encoder']),latex(p['image_encoder'])] + values + [average])
         if key == 'ablation_rows':
-            columns = ['Variant'] + spec['ablation_datasets'] + ['Avg.']
-            align = r'@{}L{0.43\linewidth}*{4}{C}@{}'
+            columns = ['Variant'] + [r'\shortstack{OpenEarth\\Map}' if d=='OpenEarthMap' else d for d in spec['ablation_datasets']] + ['Avg.']
+            align = r'@{}L{0.27\linewidth}*{5}{C}@{}'
             note = ('Each row changes one factor relative to Full. Strict self-interaction allows each prompt to attend only to itself. '
-                    'Avg.: arithmetic mean over all three dataset scores. --: not reported.')
+                    'Avg.: arithmetic mean over all four dataset scores. --: not reported.')
         else:
-            columns = [r'\shortstack{Text\\encoder}',r'\shortstack{Image\\encoder}'] + spec['ablation_datasets'] + ['Avg.']
-            align = r'@{}L{0.17\linewidth}L{0.17\linewidth}*{4}{C}@{}'
-            note = 'Attention: attention-parameter tuning; Frozen: no encoder updates. Avg.: arithmetic mean over all three dataset scores. --: not reported.'
+            columns = [r'\shortstack{Text\\encoder}',r'\shortstack{Image\\encoder}'] + [r'\shortstack{OpenEarth\\Map}' if d=='OpenEarthMap' else d for d in spec['ablation_datasets']] + ['Avg.']
+            align = r'@{}L{0.13\linewidth}L{0.13\linewidth}*{5}{C}@{}'
+            note = 'Attention: attention-parameter tuning; Frozen: no encoder updates. Avg.: arithmetic mean over all four dataset scores. --: not reported.'
         outputs[filename] = table(caption,label,columns,body,align,False,note)
 
     body = []
@@ -477,7 +477,7 @@ def build(args):
                   missing_cells=missing,protocol_locked=spec['protocol_locked'],
                   generated_tables=list(outputs),
                   selected_literature_ids=sorted({rid for row in spec['main_rows'] for rid in row.get('literature_record_ids',{}).values()}),
-                  note='Ten planned training variants and two original SAM3 baselines; no synthetic scores.')
+                  note='Ten planned training variants and one original SAM3 baseline; no synthetic scores.')
     required = {r['row_id'] for r in spec['main_rows'] if r['panel']=='native'}
     required |= {p['variant_id'] for p in spec['ablation_rows'] + spec['freeze_rows']}
     required |= {'cost_' + p['row_id'] for p in spec['efficiency_rows']}

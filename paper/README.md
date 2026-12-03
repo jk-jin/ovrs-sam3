@@ -17,12 +17,12 @@
 
 | 表格 | 内容 |
 | --- | --- |
-| tables/main_rskt8.tex | RSKT 八域协议：DLRSD＋其余七域，iSAID 十五类；训练方法、Full 和两个原始基线，含 Avg. |
-| tables/main_segearth8.tex | SegEarth 八域协议：OpenEarthMap＋其余七域，iSAID 十六类；免训练方法、两个原始基线及 Full，含 Avg. |
-| tables/loveda_per_class.tex | 本地三方法的 LoveDA 七类 IoU 与 mIoU |
+| tables/main_rskt8.tex | RSKT 八域协议：DLRSD＋其余七域，iSAID 十五类；训练方法、Full 和唯一的Semantic-only基线，含 Avg. |
+| tables/main_segearth8.tex | SegEarth 八域协议：OpenEarthMap＋其余七域，iSAID 十六类；免训练方法、唯一的Semantic-only基线及 Full，含 Avg. |
+| tables/loveda_per_class.tex | 本地两方法的 LoveDA 七类 IoU 与 mIoU |
 | tables/ablation_core.tex | 单栏；Full 与六个单因素变体 |
 | tables/ablation_freeze.tex | 单栏；RemoteCLIP 图像／文本微调四组合；共同微调复用 Full |
-| tables/efficiency.tex | 两个原始基线、Full、单尺度及独立权重的参数与推理开销 |
+| tables/efficiency.tex | 唯一的Semantic-only基线、Full、单尺度及独立权重的参数与推理开销 |
 
 ```bash
 python paper/scripts/test_build_experiment_tables.py
@@ -31,7 +31,7 @@ cd paper
 latexmk -xelatex -halt-on-error -file-line-error -outdir=build main.tex
 ```
 
-正式成绩填写实际标准结果 generated/data/results_long.csv 与选择器，再生成表格。主模型和两个原始基线均在两张表出现；跨表、跨域复用同一种子的一份权重。iSAID 两种协议分别登记真实 eval_id 和 eval_protocol_id。OpenEarthMap 使用 384 张非 xBD 验证图像的九类主指标。Avg. 严格对该表八域等权平均；缺项为 --，多种子先在种子内平均再汇总。协议未知的文献 iSAID 原值只在所属表注保留一次，协议列留 --，不能硬归类。禁止只手改生成 TeX 而不更新数据与生成器。核心消融与图文微调表使用单栏；两张宽主表提前声明，实验章节末尾保留一次浮动边界，防止表格越过结论进入参考文献。栏底对齐与末页平衡由 LaTeX 自动处理。
+正式成绩填写实际标准结果 generated/data/results_long.csv 与选择器，再生成表格。主模型和唯一的Semantic-only基线均在两张表出现；跨表、跨域复用同一种子的一份权重。iSAID 两种协议分别登记真实 eval_id 和 eval_protocol_id。OpenEarthMap 使用 384 张非 xBD 验证图像的九类主指标。Avg. 严格对该表八域等权平均；缺项为 --，多种子先在种子内平均再汇总。协议未知的文献 iSAID 原值只在所属表注保留一次，协议列留 --，不能硬归类。禁止只手改生成 TeX 而不更新数据与生成器。核心消融与图文微调表使用单栏；两张宽主表提前声明，实验章节末尾保留一次浮动边界，防止表格越过结论进入参考文献。栏底对齐与末页平衡由 LaTeX 自动处理。
 
 ## 数据与核验索引
 
@@ -43,4 +43,4 @@ latexmk -xelatex -halt-on-error -file-line-error -outdir=build main.tex
 - notes/experiment_config_snapshot.json：有效配置快照；notes/source_snapshot.json：源码、论文哈希及最新验证结果。
 - references.bib 保持 Zotero 自动导出；references_extra.bib 保存人工补充。未引用条目不会进入参考文献。
 
-消融与iSAID双协议入口已实现，运行方式见 ../docs/experiment_suites.md。正文、公式和图注已对齐当前两个完整聚合块、固定语义 Q/K 引导、共享三尺度普通窗口及单方向 SDF。方法的非公式说明暂用中文；公式与符号说明保持英文。overview 是已确认的白底三板块、浅色内部功能组与灰色蒸馏栏视觉基准；五处图像／响应已替换为同一 Potsdam 主样例的真实输出，RGB 使用三图叠片、RemoteCLIP 使用四模板叠片。动机图也使用本项目的实际响应作信息流示意，实例位置按用户确认保留矢量示意；Figure 3 展示相同模板图，张量示意保持不变。素材来源与绑定见 figures/assets/potsdam/manifest.json。动机图已按同一风格更新为代价聚合、响应融合、提示／响应适配及本文特征聚合四子图，纳入 ProC-SAM3 与 ROSE-SAM3；聚合图采用连续单图，重点展示 64 模板相似度与卷积生成 score embedding，以及其在单块内指导类间／类内 Q/K、条件特征提供 V 的关系；三尺度细节保留在 overview；独立 SDF 图已删除。后续新增或重绘统一遵循 [绘图规范](figures/STYLE_GUIDE.md)，文件索引与当前图示定义见 [figures/README.md](figures/README.md)。定性对比图已下载八个目标数据集的指定样本，包含五种外部方法、两个原始SAM 3基线及Full的真实overlay，并已接入正文；剩余工作见 notes/manuscript_status.md，哈希及检查见 notes/source_snapshot.json。
+消融与iSAID双协议入口已实现，运行方式见 ../docs/experiment_suites.md。正文、公式和图注已对齐当前两个完整聚合块、固定语义 Q/K 引导、共享三尺度普通窗口及单方向 SDF。方法的非公式说明暂用中文；公式与符号说明保持英文。overview 是已确认的白底三板块、浅色内部功能组与灰色蒸馏栏视觉基准；五处图像／响应已替换为同一 Potsdam 主样例的真实输出，RGB 使用三图叠片、RemoteCLIP 使用四模板叠片。动机图也使用本项目的实际响应作信息流示意，实例位置按用户确认保留矢量示意；Figure 3 展示相同模板图，张量示意保持不变。素材来源与绑定见 figures/assets/potsdam/manifest.json。动机图已按同一风格更新为代价聚合、响应融合、提示／响应适配及本文特征聚合四子图，纳入 ProC-SAM3 与 ROSE-SAM3；聚合图采用连续单图，重点展示 64 模板相似度与卷积生成 score embedding，以及其在单块内指导类间／类内 Q/K、条件特征提供 V 的关系；三尺度细节保留在 overview；独立 SDF 图已删除。后续新增或重绘统一遵循 [绘图规范](figures/STYLE_GUIDE.md)，文件索引与当前图示定义见 [figures/README.md](figures/README.md)。定性对比图已下载八个目标数据集的指定样本，包含五种外部方法、唯一的Semantic-only基线及Full的真实overlay，并已接入正文；剩余工作见 notes/manuscript_status.md，哈希及检查见 notes/source_snapshot.json。

@@ -5,9 +5,9 @@
 | 内容 | 核验依据与边界 |
 | --- | --- |
 | 主表文献值 | data/literature_results.csv 与 data/comparison_audit_20261124.json；引用来源，不代表本地复现 |
-| 两套八域比较与平均分 | comparison_policy.md：RSKT 表含 DLRSD、iSAID 15-IgnBG；SegEarth 表含 OpenEarthMap、iSAID 16-BG；两表均有 Full 与两个原始 SAM3 基线，八项齐全才计算等权 Avg.，多种子在 seed 内先平均 |
+| 两套八域比较与平均分 | comparison_policy.md：RSKT 表含 DLRSD、iSAID 15-IgnBG；SegEarth 表含 OpenEarthMap、iSAID 16-BG；两表均有 Full 与唯一的 Semantic-only 基线，八项齐全才计算等权 Avg.，多种子在 seed 内先平均 |
 | OpenEarthMap 文献补录 | 11 个数值逐格匹配已选论文版本及表格，PDF 指纹与既有来源相同；RSGPNet 原文未报告该数据集，保留 --，不拼接第三方复现值；来源及页码见 literature_fill_audit.md |
-| 本地权重与结果复用 | data/native_results/paper_final的57份正式记录及import_audit.json；seed42、完整样本数、每变体同一checkpoint、同协议同样本清单，以及逐类IoU与mIoU一致性均已核验。两张主表、逐类及消融复用同一选择器；仅效率无测量保持 -- |
+| 本地权重与结果复用 | data/native_results/paper_final的83份正式记录及import_audit.json；seed42、完整样本数、每变体同一checkpoint、同协议同样本清单，以及逐类IoU与mIoU一致性均已核验。两张主表、逐类及消融复用同一选择器；仅效率无测量保持 -- |
 | 当前模型与配置 | notes/experiment_config_snapshot.json、notes/source_snapshot.json；当前默认值不称实测最优值 |
 | 聚合正文与公式 | models/aggregation_attention.py 与 models/feature_aggregation.py：两个完整块、语义仅引导 Q/K、条件特征提供 V、块内共享三尺度普通窗口与三个标量 Softmax 融合 |
 | SDF 与推理正文 | models/semantic_detail_fusion.py、models/adapters/semantic_adapter.py 与 engine/evaluator.py：单方向双支路、全配置类别前向、直接类别索引和数据集独立阈值 |
@@ -36,7 +36,7 @@
 - 数学：解释新增块索引、尺度集合、插值算子、窗口增量与融合标量；保留普通窗口相对位置偏置，删除移位屏蔽及背景索引恢复。
 - 表达：方法的机制、流程与段落标题采用中文，公式及符号说明保留英文；22 个编号公式保持原样，不保留双状态更新及独立类内／类间块的旧表述。
 - 本轮文字：比较正文说明两套数据集合、各自 iSAID 口径、平均分及共同基线；方法、公式和原有文献成绩保持不变。新增 OpenEarthMap 来源记录，生成器与维护规则同步更新；本轮再替换 Figure 1–3 的真实素材，更新图注与来源记录。
-- 完整性：独立 SDF 图及其导出项已删除，模型融合模块与正文公式保留；动机、总体框架和单块引导详图均已重绘并接入正文，原生 draw.io 与矢量 PDF 同步。定性图已下载并校验八个指定样本的80张图，来源清单记录原始baseline状态均为PASS，源图与PDF同步并加入正文；只作为所选样例展示，不据此推断总体性能。两套评测集合与新补入的文献数值均记录在数据规范中；不将整篇论文视作投稿定稿。
+- 完整性：独立 SDF 图及其导出项已删除，模型融合模块与正文公式保留；动机、总体框架和单块引导详图均已重绘并接入正文，原生 draw.io 与矢量 PDF 同步。定性图已下载并校验八个指定样本的72张图，来源清单记录原始baseline状态均为PASS，源图与PDF同步并加入正文；只作为所选样例展示，不据此推断总体性能。两套评测集合与新补入的文献数值均记录在数据规范中；不将整篇论文视作投稿定稿。
 
 架构图和实际实验的剩余工作只在 manuscript_status.md 维护。
 
@@ -46,6 +46,8 @@
 
 ## 真实成绩与表格样式
 
-57份完整单种子正式评测记录原样导入，来源SHA256保留。主表、LoveDA逐类及两张消融表已填数；消融末列改为三域Avg.。所有成绩与费用显示一位小数，成绩列最大值/费用列最小值加粗，并列显示最优同时标注。19项生成器检查通过；整篇XeLaTeX编译11页，目检第7页两张主表和第10页消融/效率表无越界，iSAID协议列保持独立。没有效率测量，没有填入估算的开销，没有多种子方差或本地重跑外部模型成绩。
+83份完整单种子正式评测记录原样导入，来源SHA256保留。主表、LoveDA逐类及两张消融表已填数；消融末列改为四域Avg.。所有成绩与费用显示一位小数，成绩列最大值/费用列最小值加粗，并列显示最优同时标注。生成器边界检查通过；整篇XeLaTeX编译11页，目检第7页两张主表和第10页消融/效率表无越界，iSAID协议列保持独立。没有效率测量，没有填入估算的开销，没有多种子方差或本地重跑外部模型成绩。
 
 五维自审：贡献主张不扩展；正文统计口径已改为实际seed42；结果原件与选择器可追溯；效率和多种子仍属缺失证据；模型结构与训练设置未改动。
+
+本次表格更新：服务器83份完整正式结果已重新导入并校验。Semantic-only为唯一本地基线，主表末两行固定Full、Baseline。消融改为LoveDA/Potsdam/OpenEarthMap/UDD5，Full四域Avg.为56.8；两套八域主表Avg.分别为66.1与58.4。20项边界检查通过，正文11页，目检第7页主表及第10页消融表无越界。外部文献成绩保持原报告，效率仍未测。

@@ -2,9 +2,9 @@
 
 ## 数据与权重选择
 
-实现标识 `reca-sam3-paper-ablation-v1`。RemoteCLIP中间层配置、提取与缓存已删除；默认Full设计不变，十个训练变体和两个评测基线已提供代码与配置。
+实现标识 `reca-sam3-paper-ablation-v1`。RemoteCLIP中间层配置、提取与缓存已删除；默认Full设计不变，十个训练变体和一个评测基线已提供代码与配置。
 
-DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域评测。LoveDA 七类验证用于 checkpoint 选择，是开发域。其余 iSAID、Potsdam、Vaihingen、UAVid、UDD5、VDD 及 OpenEarthMap 为目标域。消融重点展示 LoveDA、Potsdam、UAVid；LoveDA 不作为独立目标域证据。
+DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域评测。LoveDA 七类验证用于 checkpoint 选择，是开发域。其余 iSAID、Potsdam、Vaihingen、UAVid、UDD5、VDD 及 OpenEarthMap 为目标域。消融展示 LoveDA、Potsdam、OpenEarthMap、UDD5；LoveDA 不作为独立目标域证据。
 
 每个变体在相同预算内按 LoveDA 七类 mIoU 选一份权重，用于该种子的全部域及不同表格。主模型只训练一次，在主表、核心消融、图文微调与逐类表中复用同一选择。禁止逐目标数据集挑最佳 checkpoint。
 
@@ -25,11 +25,11 @@ DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域
 
 图文微调表的 attention/attention 行即 Full；四组合不额外增加一个 Full。没有移位窗口或中间层引导消融。训练预算统一 batch 4、10000步、基础LR 1e-4、RemoteCLIP倍率0.01、500步预热与9500步相对余弦、梯度裁剪0.01。各消融外的增强、损失及融合保持相同。
 
-首轮按当前默认 seed 42 开展；正式多种子集合仍需预先锁定，各变体使用相同集合。单种子不写标准差，多种子使用样本标准差。现已登记服务器paper_final的57份seed42完整正式评测记录，原件与校验清单位于data/native_results/。
+首轮按当前默认 seed 42 开展；正式多种子集合仍需预先锁定，各变体使用相同集合。单种子不写标准差，多种子使用样本标准差。现已登记服务器paper_final的83份seed42完整正式评测记录，原件与校验清单位于data/native_results/。
 
-## 两个原始 SAM3 基线
+## 唯一的 Semantic-only 基线
 
-仅自跑 `semantic_only` 和 `semantic_presence`，两者复用相同原始权重、training-free、step 0。Presence 只在每提示语义概率上乘一次；执行原始实例查询以生成 presence，不融合实例掩码。已有文献行继续作为原设置参考，不自动安排其本地训练。
+仅保留 `semantic_only`，使用原始 SAM 3 权重，training-free、step 0，直接输出原始语义概率。已有文献行继续作为原设置参考，不自动安排其本地训练。
 
 ## 标签与推理
 
@@ -37,7 +37,7 @@ DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域
 
 ## 表格与溯源
 
-六张表均在实验章节引用。两张主表分别采用 RSKT 八域协议（DLRSD，iSAID 十五类）与 SegEarth 八域协议（384 张非 xBD OpenEarthMap，iSAID 十六类），均包含 Full 与两个原始基线。每表 Avg. 为八项 mIoU 的等权平均，缺项为 --；前表包含 DLRSD 源域，不视为纯目标域平均。多种子先计算各 seed 的八域平均，再汇总均值和样本标准差。核心结构表7行，图文组合表4行，共10个不同训练变体；效率表包括两个基线、Full、单尺度、独立权重。LoveDA逐类表只使用本地三方法的相同评测选择。
+六张表均在实验章节引用。两张主表分别采用 RSKT 八域协议（DLRSD，iSAID 十五类）与 SegEarth 八域协议（384 张非 xBD OpenEarthMap，iSAID 十六类），均包含 Full 与唯一的Semantic-only基线。每表 Avg. 为八项 mIoU 的等权平均，缺项为 --；前表包含 DLRSD 源域，不视为纯目标域平均。多种子先计算各 seed 的八域平均，再汇总均值和样本标准差。核心结构表7行，图文组合表4行，共10个不同训练变体；效率表包括Semantic-only基线、Full、单尺度、独立权重。LoveDA逐类表只使用本地两方法的相同评测选择。
 
 正式填数要求实际 eval_id、seed、checkpoint SHA-256、数据划分与协议，且评测完整。文献与本地分区，不混算综合平均；原报告来源不改写。效率统一设备、精度、输入、提示数量、批量、预热、同步和缓存条件，在相同推理条件下实际测量。缺失值为 --，不是0。
 
@@ -52,3 +52,5 @@ OpenEarthMap 本地入口为 configs/test/openearthmap.py，protocol ID 为 open
 ## 图示样例来源
 
 Figure 1–3 使用用户上传的五组 Potsdam 无 GT 可视化中的一个主样例及两张输入叠片背景；文件与参数指纹见 figures/assets/potsdam/manifest.json。建筑类 ID 1 对应提示 ID 2；学生／教师的逐类与逐提示 PNG 相同，概率共享 0–1 色标，模板 0–3 共享原始余弦范围。它们仅用于结构图，不作为新的评测分数或其他方法的复现证据。原始实例数据缺失，按用户确认使用矢量示意。
+
+当前导入的 UAVid 为1020张测试图像，VDD为40张测试图像；协议ID分别为uavid_7class_merged_car_test_resize1008_v2与vdd_test_resize1008_v2。消融Avg.固定对LoveDA、Potsdam、OpenEarthMap、UDD5四项未舍入mIoU等权平均。

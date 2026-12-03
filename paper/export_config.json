@@ -15,13 +15,6 @@
           }
         },
         {
-          "label": "SAM 3 Semantic × Presence",
-          "match": {
-            "experiment.method_id": "sam3_semantic",
-            "experiment.variant_id": "semantic_presence"
-          }
-        },
-        {
           "label": "ReCA-SAM3",
           "match": {
             "experiment.method_id": "reca_sam3",
@@ -42,13 +35,13 @@
       ],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
       "caption": "Semantic segmentation results on DLRSD (percent).",
       "label": "tab:native_dlrsd",
-      "bold_best": false
+      "bold_best": true
     },
     {
       "name": "native_isaid",
@@ -64,13 +57,6 @@
           }
         },
         {
-          "label": "SAM 3 Semantic × Presence",
-          "match": {
-            "experiment.method_id": "sam3_semantic",
-            "experiment.variant_id": "semantic_presence"
-          }
-        },
-        {
           "label": "ReCA-SAM3",
           "match": {
             "experiment.method_id": "reca_sam3",
@@ -91,13 +77,13 @@
       ],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
       "caption": "Semantic segmentation results on iSAID (percent).",
       "label": "tab:native_isaid",
-      "bold_best": false
+      "bold_best": true
     },
     {
       "name": "native_loveda",
@@ -113,13 +99,6 @@
           }
         },
         {
-          "label": "SAM 3 Semantic × Presence",
-          "match": {
-            "experiment.method_id": "sam3_semantic",
-            "experiment.variant_id": "semantic_presence"
-          }
-        },
-        {
           "label": "ReCA-SAM3",
           "match": {
             "experiment.method_id": "reca_sam3",
@@ -140,13 +119,13 @@
       ],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
       "caption": "Semantic segmentation results on LoveDA (percent).",
       "label": "tab:native_loveda",
-      "bold_best": false
+      "bold_best": true
     },
     {
       "name": "native_potsdam",
@@ -162,13 +141,6 @@
           }
         },
         {
-          "label": "SAM 3 Semantic × Presence",
-          "match": {
-            "experiment.method_id": "sam3_semantic",
-            "experiment.variant_id": "semantic_presence"
-          }
-        },
-        {
           "label": "ReCA-SAM3",
           "match": {
             "experiment.method_id": "reca_sam3",
@@ -189,13 +161,13 @@
       ],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
       "caption": "Semantic segmentation results on Potsdam (percent).",
       "label": "tab:native_potsdam",
-      "bold_best": false
+      "bold_best": true
     },
     {
       "name": "native_vaihingen",
@@ -211,13 +183,6 @@
           }
         },
         {
-          "label": "SAM 3 Semantic × Presence",
-          "match": {
-            "experiment.method_id": "sam3_semantic",
-            "experiment.variant_id": "semantic_presence"
-          }
-        },
-        {
           "label": "ReCA-SAM3",
           "match": {
             "experiment.method_id": "reca_sam3",
@@ -238,13 +203,13 @@
       ],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
       "caption": "Semantic segmentation results on Vaihingen (percent).",
       "label": "tab:native_vaihingen",
-      "bold_best": false
+      "bold_best": true
     },
     {
       "name": "native_uavid",
@@ -260,13 +225,6 @@
           }
         },
         {
-          "label": "SAM 3 Semantic × Presence",
-          "match": {
-            "experiment.method_id": "sam3_semantic",
-            "experiment.variant_id": "semantic_presence"
-          }
-        },
-        {
           "label": "ReCA-SAM3",
           "match": {
             "experiment.method_id": "reca_sam3",
@@ -287,13 +245,13 @@
       ],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
       "caption": "Semantic segmentation results on UAVid (percent).",
       "label": "tab:native_uavid",
-      "bold_best": false
+      "bold_best": true
     },
     {
       "name": "native_udd",
@@ -309,13 +267,6 @@
           }
         },
         {
-          "label": "SAM 3 Semantic × Presence",
-          "match": {
-            "experiment.method_id": "sam3_semantic",
-            "experiment.variant_id": "semantic_presence"
-          }
-        },
-        {
           "label": "ReCA-SAM3",
           "match": {
             "experiment.method_id": "reca_sam3",
@@ -336,13 +287,13 @@
       ],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
       "caption": "Semantic segmentation results on UDD5 (percent).",
       "label": "tab:native_udd",
-      "bold_best": false
+      "bold_best": true
     },
     {
       "name": "native_vdd",
@@ -358,13 +309,6 @@
           }
         },
         {
-          "label": "SAM 3 Semantic × Presence",
-          "match": {
-            "experiment.method_id": "sam3_semantic",
-            "experiment.variant_id": "semantic_presence"
-          }
-        },
-        {
           "label": "ReCA-SAM3",
           "match": {
             "experiment.method_id": "reca_sam3",
@@ -385,13 +329,13 @@
       ],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
       "caption": "Semantic segmentation results on VDD (percent).",
       "label": "tab:native_vdd",
-      "bold_best": false
+      "bold_best": true
     },
     {
       "name": "native_loveda_per_class",
@@ -404,13 +348,6 @@
           "match": {
             "experiment.method_id": "sam3_semantic",
             "experiment.variant_id": "semantic_only"
-          }
-        },
-        {
-          "label": "SAM 3 Semantic × Presence",
-          "match": {
-            "experiment.method_id": "sam3_semantic",
-            "experiment.variant_id": "semantic_presence"
           }
         },
         {
@@ -440,13 +377,13 @@
       ],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "wide",
       "caption": "Per-class IoU and mIoU on LoveDA (percent).",
       "label": "tab:native_loveda_per_class",
-      "bold_best": false
+      "bold_best": true
     },
     {
       "name": "ablation_core_loveda",
@@ -511,13 +448,13 @@
       "allowed_varying_fields": [],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
       "caption": "Core ablation on loveda (percent).",
       "label": "tab:ablation_core_loveda",
-      "bold_best": false
+      "bold_best": true
     },
     {
       "name": "ablation_freeze_loveda",
@@ -561,13 +498,13 @@
       "allowed_varying_fields": [],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
       "caption": "Freeze ablation on loveda (percent).",
       "label": "tab:ablation_freeze_loveda",
-      "bold_best": false
+      "bold_best": true
     },
     {
       "name": "ablation_core_potsdam",
@@ -632,13 +569,13 @@
       "allowed_varying_fields": [],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
       "caption": "Core ablation on potsdam (percent).",
       "label": "tab:ablation_core_potsdam",
-      "bold_best": false
+      "bold_best": true
     },
     {
       "name": "ablation_freeze_potsdam",
@@ -682,18 +619,18 @@
       "allowed_varying_fields": [],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
       "caption": "Freeze ablation on potsdam (percent).",
       "label": "tab:ablation_freeze_potsdam",
-      "bold_best": false
+      "bold_best": true
     },
     {
-      "name": "ablation_core_uavid",
+      "name": "ablation_core_openearthmap",
       "filter": {
-        "evaluation.dataset": "uavid"
+        "evaluation.dataset": "openearthmap"
       },
       "rows": [
         {
@@ -753,18 +690,89 @@
       "allowed_varying_fields": [],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
-      "caption": "Core ablation on uavid (percent).",
-      "label": "tab:ablation_core_uavid",
-      "bold_best": false
+      "caption": "Core ablation on openearthmap (percent).",
+      "label": "tab:ablation_core_openearthmap",
+      "bold_best": true
     },
     {
-      "name": "ablation_freeze_uavid",
+      "name": "ablation_core_udd",
       "filter": {
-        "evaluation.dataset": "uavid"
+        "evaluation.dataset": "udd"
+      },
+      "rows": [
+        {
+          "label": "Full (shared multiscale)",
+          "match": {
+            "experiment.method_id": "reca_sam3",
+            "experiment.variant_id": "full"
+          }
+        },
+        {
+          "label": "Strict prompt self-interaction",
+          "match": {
+            "experiment.method_id": "reca_sam3",
+            "experiment.variant_id": "self_only"
+          }
+        },
+        {
+          "label": "Without RemoteCLIP guidance",
+          "match": {
+            "experiment.method_id": "reca_sam3",
+            "experiment.variant_id": "no_remoteclip_guidance"
+          }
+        },
+        {
+          "label": "Without intra-class attention",
+          "match": {
+            "experiment.method_id": "reca_sam3",
+            "experiment.variant_id": "no_intra"
+          }
+        },
+        {
+          "label": "Single-scale window (36 x 36)",
+          "match": {
+            "experiment.method_id": "reca_sam3",
+            "experiment.variant_id": "single_scale"
+          }
+        },
+        {
+          "label": "Unshared multiscale windows",
+          "match": {
+            "experiment.method_id": "reca_sam3",
+            "experiment.variant_id": "unshared_windows"
+          }
+        },
+        {
+          "label": "Without distillation",
+          "match": {
+            "experiment.method_id": "reca_sam3",
+            "experiment.variant_id": "no_distillation"
+          }
+        }
+      ],
+      "metrics": [
+        "miou",
+        "macc"
+      ],
+      "allowed_varying_fields": [],
+      "factor_columns": [],
+      "display_unit": "percent",
+      "decimals": 1,
+      "aggregate_seeds": true,
+      "std_ddof": 1,
+      "layout": "column",
+      "caption": "Core ablation on udd (percent).",
+      "label": "tab:ablation_core_udd",
+      "bold_best": true
+    },
+    {
+      "name": "ablation_freeze_openearthmap",
+      "filter": {
+        "evaluation.dataset": "openearthmap"
       },
       "rows": [
         {
@@ -803,13 +811,63 @@
       "allowed_varying_fields": [],
       "factor_columns": [],
       "display_unit": "percent",
-      "decimals": 2,
+      "decimals": 1,
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
-      "caption": "Freeze ablation on uavid (percent).",
-      "label": "tab:ablation_freeze_uavid",
-      "bold_best": false
+      "caption": "Freeze ablation on openearthmap (percent).",
+      "label": "tab:ablation_freeze_openearthmap",
+      "bold_best": true
+    },
+    {
+      "name": "ablation_freeze_udd",
+      "filter": {
+        "evaluation.dataset": "udd"
+      },
+      "rows": [
+        {
+          "label": "Text: Attention; Image: Attention",
+          "match": {
+            "experiment.method_id": "reca_sam3",
+            "experiment.variant_id": "full"
+          }
+        },
+        {
+          "label": "Text: Frozen; Image: Frozen",
+          "match": {
+            "experiment.method_id": "reca_sam3",
+            "experiment.variant_id": "frozen_remoteclip"
+          }
+        },
+        {
+          "label": "Text: Frozen; Image: Attention",
+          "match": {
+            "experiment.method_id": "reca_sam3",
+            "experiment.variant_id": "image_only"
+          }
+        },
+        {
+          "label": "Text: Attention; Image: Frozen",
+          "match": {
+            "experiment.method_id": "reca_sam3",
+            "experiment.variant_id": "text_only"
+          }
+        }
+      ],
+      "metrics": [
+        "miou",
+        "macc"
+      ],
+      "allowed_varying_fields": [],
+      "factor_columns": [],
+      "display_unit": "percent",
+      "decimals": 1,
+      "aggregate_seeds": true,
+      "std_ddof": 1,
+      "layout": "column",
+      "caption": "Freeze ablation on udd (percent).",
+      "label": "tab:ablation_freeze_udd",
+      "bold_best": true
     }
   ],
   "curves": []

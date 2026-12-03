@@ -5116,6 +5116,8 @@
   "comparison_tables": [
     {
       "file": "main_rskt8.tex",
+      "caption": "Comparison under the RSKT-Seg evaluation protocol (mIoU, \\%).",
+      "label": "tab:main_rskt8",
       "row_ids": [
         "scan_dlrsd_large",
         "san_dlrsd_large",
@@ -5128,8 +5130,7 @@
         "ugdm_dlrsd",
         "sky_cvpr2025",
         "full",
-        "semantic_only",
-        "semantic_presence"
+        "semantic_only"
       ],
       "datasets": [
         "DLRSD",
@@ -5141,10 +5142,14 @@
         "UDD5",
         "VDD"
       ],
-      "isaid_protocol": "15-IgnBG"
+      "isaid_protocol": "15-IgnBG",
+      "data_header": "\\shortstack{Adaptation\\\\data}",
+      "note": "Literature values follow the cited sources. SCAN, SAN, SED, CAT-Seg, OVRS and GSNet use the DLRSD results reported by RSKT-Seg~\\cite{liExploringEfficientOpenVocabulary2026}. Avg.: arithmetic mean over all eight dataset scores, including the DLRSD source domain; -- if any score is missing. IgnBG: ground-truth background pixels ignored. The final two rows show ReCA-SAM3 and its Semantic-only baseline; the baseline uses no adaptation data."
     },
     {
       "file": "main_segearth8.tex",
+      "caption": "Comparison under the SegEarth-OV evaluation protocol (mIoU, \\%).",
+      "label": "tab:main_segearth8",
       "row_ids": [
         "sclip_ov3_report",
         "clear_ov3_report",
@@ -5158,9 +5163,8 @@
         "glop_rose_report",
         "proc_original",
         "rose_arxiv_v1",
-        "semantic_only",
-        "semantic_presence",
-        "full"
+        "full",
+        "semantic_only"
       ],
       "datasets": [
         "OpenEarthMap",
@@ -5172,7 +5176,9 @@
         "UDD5",
         "VDD"
       ],
-      "isaid_protocol": "16-BG"
+      "isaid_protocol": "16-BG",
+      "data_header": "\\shortstack{Adaptation\\\\data}",
+      "note": "Literature values follow the cited sources. SCLIP, ClearCLIP, ProxyCLIP and CorrCLIP use SegEarth-OV3~\\cite{liSegEarthOV3ExploringSAM2026}; ActiveSAM uses the reproduction in ProC-SAM3~\\cite{songPromptCalibratedSAM32026}; GLoP-SAM3 is quoted from ROSE-SAM3~\\cite{songROSESAM3ResponseOrientedPrompt2026}. Avg.: arithmetic mean over all eight dataset scores; -- if any score is missing. BG: background included. ReCA-SAM3 is adapted on DLRSD; its placement in this protocol does not imply training-free operation. The final two rows show ReCA-SAM3 and its Semantic-only baseline."
     }
   ],
   "oem_fill_audit": {
@@ -5192,5 +5198,11 @@
     "pdf_hashes_verified": true,
     "rsgp": "The selected original RSGPNet Table II reports only LoveDA/Potsdam/Vaihingen/UDD5. ROSE-SAM3 Table I reports a different reproduced RSGPNet row; its 41.9 OEM score is not combined with the original row.",
     "averages": "Recomputed from the eight displayed source scores; published averages are not copied because some published entries use different subsets or are inconsistent with their cells."
-  }
+  },
+  "current_ablation_datasets": [
+    "LoveDA",
+    "Potsdam",
+    "OpenEarthMap",
+    "UDD5"
+  ]
 }

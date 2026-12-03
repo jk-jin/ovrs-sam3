@@ -24,7 +24,7 @@ RSGPNet 原文 Table II 只列四个数据集，未报告 OpenEarthMap。ROSE-SA
 
 - SegEarth-OV3 原报告 LoveDA 47.4 与 ProC-SAM3 第三方复现 41.6 是不同记录，不能替换、拼接或把差异无依据归因为六／七类切换。
 - SegEarth-OV 自身 CVPR Table 1 的整组结果与后续转报行分开保存；不按列挑选更高分。
-- 文献基线的数字不能挪用为本仓库 Semantic-only 或 Semantic × Presence 的本地测量值。
+- 文献基线的数字不能挪用为本仓库 Semantic-only 的本地测量值。
 - 既有官方代码核验记录保存在 data/protocol_evidence_20261124.json，仅作补充证据，不作为当前引用的阻塞条件。
 
 长期约定见[comparison_policy.md](comparison_policy.md)，真正未完成工作见[manuscript_status.md](manuscript_status.md)。

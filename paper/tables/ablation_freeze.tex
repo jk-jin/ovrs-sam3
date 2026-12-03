@@ -4,19 +4,19 @@
 \caption{Effect of RemoteCLIP encoder adaptation (mIoU, \%).}
 \label{tab:ablation_freeze}
 \footnotesize
-\setlength{\tabcolsep}{2pt}
-\begin{tabularx}{\linewidth}{@{}L{0.17\linewidth}L{0.17\linewidth}*{4}{C}@{}}
+\setlength{\tabcolsep}{0.75pt}
+\begin{tabularx}{\linewidth}{@{}L{0.13\linewidth}L{0.13\linewidth}*{5}{C}@{}}
 \toprule
-\shortstack{Text\\encoder} & \shortstack{Image\\encoder} & LoveDA & Potsdam & UAVid & Avg.\\
+\shortstack{Text\\encoder} & \shortstack{Image\\encoder} & LoveDA & Potsdam & \shortstack{OpenEarth\\Map} & UDD5 & Avg.\\
 \midrule
-Attention & Attention & \textbf{51.1} & \textbf{61.7} & 61.0 & \textbf{57.9}\\
-Frozen & Frozen & 42.7 & 57.2 & 60.5 & 53.5\\
-Frozen & Attention & 49.3 & 58.5 & 59.9 & 55.9\\
-Attention & Frozen & 45.8 & 59.7 & \textbf{61.1} & 55.5\\
+Attention & Attention & \textbf{51.1} & \textbf{61.7} & \textbf{44.5} & 69.9 & \textbf{56.8}\\
+Frozen & Frozen & 42.7 & 57.2 & 40.7 & 68.8 & 52.4\\
+Frozen & Attention & 49.3 & 58.5 & 40.5 & 69.8 & 54.5\\
+Attention & Frozen & 45.8 & 59.7 & 42.7 & \textbf{70.3} & 54.6\\
 \bottomrule
 \end{tabularx}
 \par\vspace{3pt}
 \begin{minipage}{\linewidth}
-\footnotesize Attention: attention-parameter tuning; Frozen: no encoder updates. Avg.: arithmetic mean over all three dataset scores. --: not reported. Bold: column best; displayed ties are retained.
+\footnotesize Attention: attention-parameter tuning; Frozen: no encoder updates. Avg.: arithmetic mean over all four dataset scores. --: not reported. Bold: column best; displayed ties are retained.
 \end{minipage}
 \end{table}

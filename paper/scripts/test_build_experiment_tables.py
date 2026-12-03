@@ -140,7 +140,7 @@ class RendererBoundaries(unittest.TestCase):
             self.assertIn('Adaptation',main)
             self.assertIn('GSNet',main)
             self.assertIn('Training on remote sensing segmentation data',main)
-            self.assertIn('Training-free',main)
+            self.assertIn('Semantic-only (Baseline)',main)
             self.assertIn('GLoP-SAM3 is quoted from ROSE-SAM3',(args.output/'main_segearth8.tex').read_text())
             self.assertNotIn('GFMR',main)
             self.assertNotIn('VLex',main)
@@ -197,14 +197,16 @@ class RendererBoundaries(unittest.TestCase):
         cells=m.comparison_cells(row,records,{},config,[],second)
         self.assertEqual(cells[0],'--');self.assertEqual(cells[-1],'--')
 
-    def test_both_tables_include_three_local_methods_and_fixed_width(self):
+    def test_both_tables_end_with_model_and_baseline_and_fixed_width(self):
         paper=Path(__file__).resolve().parents[1]
         config=json.loads((paper/'data/table_spec.json').read_text())
         records=m.read_literature(paper/'data/literature_results.csv')
         registry={r['row_id']:r for r in config['main_rows']}
-        for layout,count in zip(config['comparison_tables'],[13,15]):
+        for layout,count in zip(config['comparison_tables'],[12,14]):
             self.assertEqual(len(layout['row_ids']),count)
-            self.assertTrue({'full','semantic_only','semantic_presence'} <= set(layout['row_ids']))
+            self.assertEqual(layout['row_ids'][-2:],['full','semantic_only'])
+            self.assertNotIn('semantic_presence',layout['row_ids'])
+            self.assertTrue({'full','semantic_only'} <= set(layout['row_ids']))
             for rid in layout['row_ids']:
                 cells=m.comparison_cells(registry[rid],records,current_native(paper),config,[],layout)
                 self.assertEqual(len(cells),9)
@@ -217,8 +219,23 @@ class RendererBoundaries(unittest.TestCase):
         second=(paper/'tables/main_segearth8.tex').read_text()
         self.assertIn('OpenEarth',second)
         self.assertNotIn(' & DLRSD & '+r'\shortstack{iSAID',second)
-        for name in ['SAM 3 Semantic-only',r'SAM 3 Semantic $\times$ Presence','ReCA-SAM3']:
+        for name in ['SAM 3 Semantic-only','ReCA-SAM3']:
             self.assertIn(name,second)
+
+    def test_ablation_average_uses_all_four_target_datasets(self):
+        paper=Path(__file__).resolve().parents[1]
+        config=json.loads((paper/'data/table_spec.json').read_text())
+        self.assertEqual(config['ablation_datasets'],['LoveDA','Potsdam','OpenEarthMap','UDD5'])
+        records=current_native(paper)
+        for variant,selectors in config['ablation_native_selection'].items():
+            row=dict(row_id=variant,method_id='reca_sam3',variant_id=variant,native_selection=selectors)
+            scores=[m.native_scores(selectors[d],records,row,d,config)[42] for d in config['ablation_datasets']]
+            self.assertEqual(m.ablation_average(row,records,config),m.format_native([sum(scores)/4],config)[0])
+        for filename,width in [('ablation_core.tex',6),('ablation_freeze.tex',7)]:
+            lines=(paper/'tables'/filename).read_text().splitlines()
+            rows=[line for line in lines if ' & ' in line]
+            self.assertTrue(all(line.count(' & ')==width-1 for line in rows))
+            self.assertIn('four dataset scores','\n'.join(lines))
 
     def test_native_average_is_computed_per_seed_before_standard_deviation(self):
         paper=Path(__file__).resolve().parents[1]
@@ -272,7 +289,7 @@ class RendererBoundaries(unittest.TestCase):
         self.assertEqual(training,displayed)
         self.assertEqual(len(training),10)
         self.assertEqual({r['variant_id'] for r in plan if r['kind']=='inference'},
-                         {'semantic_only','semantic_presence'})
+                         {'semantic_only'})
         self.assertEqual(len(config['freeze_rows']),4)
         self.assertEqual(len(config['ablation_rows']),7)
         chapter=(paper/'sections/experiments.tex').read_text()
@@ -289,7 +306,7 @@ class RendererBoundaries(unittest.TestCase):
         records=m.read_literature(paper/'data/literature_results.csv')
         bib=(paper/'references.bib').read_text()+(paper/'references_extra.bib').read_text()
         keys=set(re.findall(r'@\w+\{([^,]+)',bib))
-        self.assertEqual(len(config['main_rows']),25)
+        self.assertEqual(len(config['main_rows']),24)
         self.assertNotIn('additional_rows',config)
         self.assertFalse({'gfmr','cb','prs'} & {r['method_id'] for r in config['main_rows']})
         for row in config['main_rows']:

@@ -1,7 +1,7 @@
 {
   "draft": true,
   "literature_records": 228,
-  "native_records": 57,
+  "native_records": 83,
   "missing_cells": [
     {
       "row": "pi_seg_dlrsd_vitl",
@@ -126,26 +126,6 @@
     },
     {
       "row": "cost_semantic_only",
-      "metric": "peak_memory_gb",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_semantic_presence",
-      "metric": "total_parameters_m",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_semantic_presence",
-      "metric": "trainable_parameters_m",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_semantic_presence",
-      "metric": "time_ms",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_semantic_presence",
       "metric": "peak_memory_gb",
       "reason": "planned_measurement"
     },
@@ -388,5 +368,5 @@
     "ugdm_dlrsd_vaihingen",
     "ugdm_dlrsd_vdd"
   ],
-  "note": "Ten planned training variants and two original SAM3 baselines; no synthetic scores."
+  "note": "Ten planned training variants and one original SAM3 baseline; no synthetic scores."
 }
