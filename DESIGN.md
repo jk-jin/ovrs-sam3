@@ -14,7 +14,8 @@ ReCA-SAM3 接收遥感图像与当前数据集的类别名称，输出每个类�
 * RemoteCLIP 提供面向遥感场景的局部图文对齐与固定文本模板。
 * RemoteCLIP-guided feature aggregation 在 36×36 上聚合提示特征，再由 Semantic–Detail Fusion 生成 72×72 解码输入。
 
-当前只实现 semantic 模式，不支持实例分割、hybrid 模式或非空几何提示训练。
+当前训练主线只实现 semantic 模式，不支持实例分割训练、hybrid 模式或非空几何提示训练。
+性能测试另提供原始 SAM3 语义＋实例解码与融合的推理基线，最终仍输出语义标签。
 
 整体流程：
 
@@ -445,6 +446,7 @@ UAVid 使用官方带标注测试集 `test_gt.zip`，采用合并车辆的七类
 
 - `cross_class_mode="all"/"self"`：`all` 允许提示关注自身与其他原始类别的全部提示，屏蔽同类的其他同义提示；`self` 仅允许展开提示轴的对角关注。两种模式均保持值投影、输出投影与残差。
 - `intra_class_enabled=False`：不构建／运行类内模块，保留类间与SDF。
+- `inter_class_enabled=False`：不构建／运行类间模块及其归一化，保留RemoteCLIP、类内与SDF；不同于`cross_class_mode="self"`。
 - `window_scales=[36]`：仅一次36×36上的12×12普通窗口，无尺度融合参数；默认[36,24,12]。
 - `share_window_weights_across_scales=False`：三套窗口参数分别学习，其他三尺度路径不变。
 - `use_remoteclip_guidance=False`与`remoteclip.enabled=False`一致：无score embedding／RemoteCLIP模块，Q/K不拼接语义指导，类内SAM3 FPN指导保留。
@@ -453,3 +455,13 @@ UAVid 使用官方带标注测试集 `test_gt.zip`，采用合并车辆的七类
 configs/experiments/ablation/提供九个单因素配置，继承Full。训练suite含十个变体，两个sam3原始基线只验证。输出使用work_dirs/reca_sam3_paper，实验因素从最终生效配置生成，旧的semantic_init、update_streams、方向融合与移位窗口字段仍不支持。
 
 验证从指定权重旁config.json恢复结构，支持--only、--checkpoint、--datasets、--seed及--validation-name。iSAID的15类忽略背景与16类含背景使用显式目标与协议ID，真实数据集名仍为isaid；不变换标量成绩。完整命令见docs/experiment_suites.md。正式训练和数据集成绩须在数据／权重齐备的GPU机器运行，CPU合成测试不代表论文成绩。
+
+## 15. 五变体推理性能测试
+
+入口为`tools/benchmark_performance.py`，协议与命令见[docs/performance_benchmark.md](docs/performance_benchmark.md)。
+固定比较`semantic_only`、`semantic_instance`、`no_intra`、`no_inter`和`full`；后三者均运行RemoteCLIP与score embedding。
+`sam3_semantic_instance`构建原始实例decoder／scorer／mask head，生成完整实例掩码后，按matching×presence置信度筛选、调制并取MAX，与不乘presence的语义概率融合。
+新增`configs/experiments/ablation/no_inter.py`可独立训练，不改变已有十变体训练套件。
+性能入口默认从Full移除对应注意力权重，保留参数严格加载；输出明确标注`full_ablation`，不记录精度指标。
+各变体使用独立进程、相同图像顺序／精度／提示分块，预热后测量完整提示集合及最终1008×1008标签输出，包含预处理和数据传输，不含磁盘读取和GT。
+现有Full默认结构与参数名保持不变；CPU合成验证不能代替正式权重和数据的CUDA实测。

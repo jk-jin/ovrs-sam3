@@ -57,6 +57,7 @@ class AggregationConfig:
     window_size: int = 12
     share_window_weights_across_scales: bool = True
     cross_class_mode: str = "all"
+    inter_class_enabled: bool = True
     intra_class_enabled: bool = True
     window_scales: list[int] = field(default_factory=lambda: list(WINDOW_SCALES))
     use_remoteclip_guidance: bool = True
@@ -64,6 +65,8 @@ class AggregationConfig:
     use_checkpoint: bool = True
 
     def validate_windows(self) -> None:
+        if not isinstance(self.inter_class_enabled, bool):
+            raise TypeError("model.aggregation.inter_class_enabled must be bool.")
         if not isinstance(self.share_window_weights_across_scales, bool):
             raise TypeError("model.aggregation.share_window_weights_across_scales must be bool.")
         if self.cross_class_mode not in {"all", "self"}:
@@ -111,6 +114,7 @@ class SemanticCriterionConfig:
 class SegmentorBuildConfig:
     task_mode: str = "semantic"
     pipeline: str = "reca"
+    instance_confidence_threshold: float = 0.5
     fusion: FusionConfig = field(default_factory=FusionConfig)
 
     bpe_path: Optional[str] = None

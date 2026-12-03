@@ -7,7 +7,7 @@ import torch
 from .data_misc import BatchedDatapoint, FindStage
 from .feature_aggregation import RemoteCLIPGuidedAggregation
 from .geometry_encoders import Prompt
-from .experiment_variants import semantic_presence_logits
+from .experiment_variants import semantic_presence_logits, semantic_instance_logits
 from .task_modes import OUTPUT_KEYS, TASK_MODE_SEMANTIC, normalize_task_mode
 from .vl_combiner import SAM3VLBackbone
 
@@ -46,17 +46,20 @@ class Sam3Image(torch.nn.Module):
         aggregation_window_size: int = 12,
         share_window_weights_across_scales: bool = True,
         cross_class_mode: str = "all",
+        inter_class_enabled: bool = True,
         intra_class_enabled: bool = True,
         window_scales=(36, 24, 12),
         use_remoteclip_guidance: bool = True,
         aggregation_use_checkpoint: bool = True,
         pipeline: str = "reca",
+        instance_confidence_threshold: float = 0.5,
         task_mode: str = TASK_MODE_SEMANTIC,
         **kwargs,
     ):
         super().__init__()
 
         self.pipeline = pipeline
+        self.instance_confidence_threshold = float(instance_confidence_threshold)
         self.backbone = backbone
         self.geometry_encoder = input_geometry_encoder
         self.transformer = transformer
@@ -134,6 +137,7 @@ class Sam3Image(torch.nn.Module):
                 window_size=int(aggregation_window_size),
                 share_window_weights_across_scales=share_window_weights_across_scales,
                 cross_class_mode=cross_class_mode,
+                inter_class_enabled=inter_class_enabled,
                 intra_class_enabled=intra_class_enabled,
                 window_scales=window_scales,
                 use_remoteclip_guidance=use_remoteclip_guidance,
@@ -916,7 +920,7 @@ class Sam3Image(torch.nn.Module):
             result = {OUTPUT_KEYS.prompt_conditioned_features_72: prompt_conditioned_features_72}
             if self.pipeline.startswith("sam3_"):
                 queries = presence = None
-                if self.pipeline == "sam3_semantic_presence":
+                if self.pipeline in {"sam3_semantic_presence", "sam3_semantic_instance"}:
                     decoder = self.transformer.decoder
                     tgt = decoder.query_embed.weight[:, None].expand(-1, encoder_out["memory"].shape[1], -1)
                     hs, _, presence, _ = decoder(
@@ -930,13 +934,18 @@ class Sam3Image(torch.nn.Module):
                         raise RuntimeError("Original SAM3 decoder did not produce presence logits.")
                     queries = hs.transpose(1, 2)
                     # Execute matching scores as in the original instance pipeline.
-                    self.dot_prod_scoring(queries, prompt, prompt_mask)
+                    matching_logits = self.dot_prod_scoring(queries, prompt, prompt_mask)
                 outputs = self.segmentation_head(
                     backbone_feats=backbone_out["backbone_fpn"], image_ids=find_input.img_ids,
                     encoder_hidden_states=prompt_conditioned_hidden_states, obj_queries=queries,
                 )
                 logits = outputs["semantic_seg"]
-                if presence is not None:
+                if self.pipeline == "sam3_semantic_instance":
+                    logits = semantic_instance_logits(
+                        logits, outputs["pred_masks"], matching_logits[-1], presence[-1],
+                        self.instance_confidence_threshold,
+                    )
+                elif presence is not None:
                     logits = semantic_presence_logits(logits, presence[-1].reshape(-1, 1, 1, 1))
                 result["baseline_logits"] = logits.reshape(batch_size, num_chunk_prompts, 288, 288)
         return result

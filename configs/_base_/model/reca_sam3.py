@@ -31,6 +31,7 @@ model = dict(
         encoder_hw=72,
         window_size=12,
         cross_class_mode="all",
+        inter_class_enabled=True,
         intra_class_enabled=True,
         window_scales=[36, 24, 12],
         use_remoteclip_guidance=True,

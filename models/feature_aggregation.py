@@ -43,6 +43,7 @@ class RemoteCLIPGuidedAggregation(nn.Module):
         text_prompt_use_checkpoint: bool = True,
         share_window_weights_across_scales: bool = True,
         cross_class_mode: str = "all",
+        inter_class_enabled: bool = True,
         intra_class_enabled: bool = True,
         window_scales=WINDOW_SCALES,
         use_remoteclip_guidance: bool = True,
@@ -52,6 +53,7 @@ class RemoteCLIPGuidedAggregation(nn.Module):
         self.semantic_dim = int(semantic_dim) if use_remoteclip_guidance else 0
         self.window_scales = tuple(window_scales)
         self.intra_class_enabled = intra_class_enabled
+        self.inter_class_enabled = inter_class_enabled
         self.use_checkpoint = bool(use_checkpoint)
         self.num_blocks = int(num_blocks)
         if use_remoteclip_guidance and prompt_templates is None:
@@ -82,6 +84,7 @@ class RemoteCLIPGuidedAggregation(nn.Module):
                 dropout=float(dropout),
                 share_window_weights_across_scales=share_window_weights_across_scales,
                 cross_class_mode=cross_class_mode,
+                inter_class_enabled=inter_class_enabled,
                 intra_class_enabled=intra_class_enabled,
                 window_scales=self.window_scales,
             )
@@ -147,7 +150,7 @@ class RemoteCLIPGuidedAggregation(nn.Module):
         # Build once for all blocks, heads, images and spatial positions.
         # Keep the diagonal even if every prompt belongs to the same class.
         prompt_attention_mask = None
-        if prompt_to_class_id is not None:
+        if self.inter_class_enabled and prompt_to_class_id is not None:
             class_ids = torch.as_tensor(
                 prompt_to_class_id, dtype=torch.long,
                 device=prompt_conditioned_features_72.device,

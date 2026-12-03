@@ -278,6 +278,7 @@ def _validate_model_section(model: dict) -> dict:
     allowed = {
         "task_mode",
         "pipeline",
+        "instance_confidence_threshold",
         "fusion",
         "bpe_path",
         "checkpoint_path",
@@ -350,8 +351,11 @@ def _validate_model_section(model: dict) -> dict:
         model["aggregation"], AggregationConfig, "model.aggregation"
     )
     pipeline = model["pipeline"]
-    if pipeline not in {"reca", "sam3_semantic", "sam3_semantic_presence"}:
+    if pipeline not in {"reca", "sam3_semantic", "sam3_semantic_presence", "sam3_semantic_instance"}:
         raise ValueError(f"Unknown model.pipeline: {pipeline}")
+    _validate_threshold(model["instance_confidence_threshold"], "model.instance_confidence_threshold")
+    if model["instance_confidence_threshold"] is None:
+        raise ValueError("model.instance_confidence_threshold cannot be None.")
     if aggregation.enabled != (pipeline == "reca"):
         raise ValueError("aggregation.enabled must match pipeline='reca'.")
     if remoteclip.enabled != (pipeline == "reca" and aggregation.use_remoteclip_guidance):
@@ -819,6 +823,7 @@ def _default_sections() -> dict:
         "model": {
             "task_mode": "semantic",
             "pipeline": "reca",
+            "instance_confidence_threshold": 0.5,
             "fusion": _dataclass_defaults(FusionConfig),
             "bpe_path": None,
             "checkpoint_path": None,
@@ -888,6 +893,7 @@ def finalize_config(raw_cfg: dict) -> dict:
             num_blocks=aggregation["num_blocks"],
             share_window_weights_across_scales=aggregation["share_window_weights_across_scales"],
             cross_class_mode=aggregation["cross_class_mode"],
+            inter_class_enabled=aggregation["inter_class_enabled"],
             intra_class_enabled=aggregation["intra_class_enabled"],
             window_scales=",".join(str(size) for size in aggregation["window_scales"]),
             use_remoteclip_guidance=aggregation["use_remoteclip_guidance"],

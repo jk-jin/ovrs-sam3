@@ -388,6 +388,7 @@ class AggregationAttentionBlock(nn.Module):
         guidance_dim: int = 256,
         share_window_weights_across_scales: bool = True,
         cross_class_mode: str = "all",
+        inter_class_enabled: bool = True,
         intra_class_enabled: bool = True,
         window_scales=WINDOW_SCALES,
     ):
@@ -398,9 +399,9 @@ class AggregationAttentionBlock(nn.Module):
             num_heads=num_heads,
             dropout=dropout,
             cross_class_mode=cross_class_mode,
-        )
-        self.cross_norm_feature = nn.LayerNorm(feature_dim)
-        self.cross_norm_semantic = nn.LayerNorm(semantic_dim) if semantic_dim else None
+        ) if inter_class_enabled else None
+        self.cross_norm_feature = nn.LayerNorm(feature_dim) if inter_class_enabled else None
+        self.cross_norm_semantic = nn.LayerNorm(semantic_dim) if semantic_dim and inter_class_enabled else None
         self.window_update = MultiscaleWindowUpdate(
             feature_dim=feature_dim,
             semantic_dim=semantic_dim,
@@ -419,12 +420,13 @@ class AggregationAttentionBlock(nn.Module):
         spatial_scales: tuple[torch.Tensor, ...],
         prompt_attention_mask: torch.Tensor | None = None,
     ) -> torch.Tensor:
-        cross_update = self.cross_attention(
-            feature_state=apply_layer_norm_bcdhw(feature_state_36, self.cross_norm_feature),
-            semantic_state=apply_layer_norm_bcdhw(semantic_scales[0], self.cross_norm_semantic) if self.cross_norm_semantic is not None else None,
-            prompt_attention_mask=prompt_attention_mask,
-        )
-        feature_state_36 = feature_state_36 + cross_update
+        if self.cross_attention is not None:
+            cross_update = self.cross_attention(
+                feature_state=apply_layer_norm_bcdhw(feature_state_36, self.cross_norm_feature),
+                semantic_state=apply_layer_norm_bcdhw(semantic_scales[0], self.cross_norm_semantic) if self.cross_norm_semantic is not None else None,
+                prompt_attention_mask=prompt_attention_mask,
+            )
+            feature_state_36 = feature_state_36 + cross_update
         if self.window_update is None:
             return feature_state_36
         return feature_state_36 + self.window_update(

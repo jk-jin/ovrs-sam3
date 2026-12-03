@@ -20,6 +20,25 @@ ReCA-SAM3：RemoteCLIP-guided cross-class feature aggregation for open-vocabular
 
 机器本地路径可复制 `configs/paths.local.example.py` 为 `configs/paths.local.py` 后覆盖，不要把真实凭据或机器绝对路径提交。
 
+## 五变体性能测试
+
+`tools/benchmark_performance.py` 顺序使用独立进程测试 Semantic-only、Semantic＋Instance、
+无类内注意力、无类间注意力及 Full；后三者均保留 RemoteCLIP 和 score embedding。
+输出参数量、推理延迟、FPS、峰值显存及逐图测量记录，不读取 GT 或生成 mIoU。
+
+```bash
+python tools/benchmark_performance.py \
+  --checkpoint work_dirs/reca_sam3_paper/full/seed_42/train/best.pth \
+  --dataset loveda --device cuda:0 --precision fp16 \
+  --num-images 200 --warmup 30 --repeats 3 \
+  --output-dir work_dirs/performance/loveda_seed42
+```
+
+默认复用 Full 权重测量两种注意力移除路径，可用 `--no-intra-checkpoint` 和
+`--no-inter-checkpoint` 指定独立训练权重；其余参数严格加载。
+`--dry-run` 可免 GPU 查看计划，`--only` 可筛选变体。详细边界、路径覆盖和
+新 `no_inter` 训练入口见[性能测试指南](docs/performance_benchmark.md)。
+
 ## DLRSD 数据准备
 
 将官方 OVRSISBench 的 `DLRSD.zip` 放在 `data/datasets/DLRSD/`，在项目根目录运行：

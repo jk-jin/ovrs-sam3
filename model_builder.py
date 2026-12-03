@@ -857,7 +857,7 @@ class ReCASAM3ModelBuilder(FrozenModuleMixin):
                 cls._create_remoteclip_encoders(cfg.remoteclip)
             )
 
-        with_instance = cfg.pipeline == "sam3_semantic_presence"
+        with_instance = cfg.pipeline in {"sam3_semantic_presence", "sam3_semantic_instance"}
         transformer = cls._create_encoder_only_transformer(with_presence=with_instance)
         segmentation_head = cls._create_segmentation_head(
             compile_mode=compile_mode, with_instance=with_instance
@@ -890,6 +890,7 @@ class ReCASAM3ModelBuilder(FrozenModuleMixin):
                 cfg.remoteclip.text_prompt_use_checkpoint
             ),
             pipeline=cfg.pipeline,
+            instance_confidence_threshold=cfg.instance_confidence_threshold,
             aggregation_num_blocks=int(aggregation_cfg.num_blocks),
             aggregation_num_heads=int(aggregation_cfg.num_heads),
             aggregation_dropout=float(aggregation_cfg.dropout),
@@ -898,6 +899,7 @@ class ReCASAM3ModelBuilder(FrozenModuleMixin):
             aggregation_window_size=int(aggregation_cfg.window_size),
             share_window_weights_across_scales=aggregation_cfg.share_window_weights_across_scales,
             cross_class_mode=aggregation_cfg.cross_class_mode,
+            inter_class_enabled=aggregation_cfg.inter_class_enabled,
             intra_class_enabled=aggregation_cfg.intra_class_enabled,
             window_scales=aggregation_cfg.window_scales,
             use_remoteclip_guidance=aggregation_cfg.use_remoteclip_guidance,
