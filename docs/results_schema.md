@@ -150,10 +150,11 @@ python tools/export_paper_results.py --root work_dirs/reca_sam3 \
 
 ## 6. 测试
 
-合成 fixtures 位于 `tests/fixtures/`，明确标注为测试用途，不是真实成绩：
+当前保留验证任务规划和论文表格入口的必要检查；测试输入在内存或临时目录中创建，不作为真实成绩。旧通用导入导出 fixtures 及其附加测试已移除。
 
 ```bash
 python -m unittest discover -s tests -v
+python -m unittest discover -s paper/scripts -p test_build_experiment_tables.py -v
 ```
 
-覆盖：单位和 0/null、多种子均值/样本标准差、导入字段映射、重复/冲突 eval_id、同 seed 多 checkpoint、协议不一致、六类/七类混用、报告型与原始 seed 混用、缺失期望种子、LaTeX 转义、无 torch 导入、曲线 attempt 链。
+验证调度检查目标协议、指定权重恢复、续跑与配置身份。论文表格检查单位、缺失值、原始记录完整性、期望种子、跨表权重一致性、协议不匹配及 OpenEarthMap 类别口径；完整标准结果仍由导入、写入和导出入口执行 schema 校验。

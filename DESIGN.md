@@ -425,19 +425,9 @@ UAVid 使用官方带标注测试集 `test_gt.zip`，采用合并车辆的七类
 * 导出器正式模式要求完整评测与完整协议元数据；不完整数据只能生成 draft。
 * 本次包含 CPU 合成张量的注意力、融合及梯度验证；未执行正式权重整模型前向、跨 GPU 数值等价或正式训练。不同 GPU 内核之间不承诺逐位一致。
 
-## 13. 本次命名重构的非兼容变更
+## 13. 检查与验证
 
-* `SAM3Segmentor` → `ReCASAM3`；`core.encoder_refiner` → `core.feature_aggregation`。
-* `ClipScoreEmbedding` → `RemoteCLIPGuidanceEmbedding`。
-* `ClassConditionedEncoderRefiner` → `RemoteCLIPGuidedAggregation`。
-* 聚合块统一为 `AggregationAttentionBlock`，类间注意力更新后接三路并行的普通窗口注意力。
-* `ClassScoreAttention` → `CrossClassAttention`；`WindowScoreAttention` → `WindowSpatialAttention`。
-* `DecoderInputFusion` → `SemanticDetailFusion`；方向聚合函数已删除。
-* 配置：`encoder_refiner_cfg` → `aggregation`；`openclip_cfg` → `remoteclip`；`freeze_cfg` → `freeze`；`criterion_cfg` → 根 `loss`。
-* 参数路径整体变化，旧 checkpoint 不能严格恢复。checkpoint 容器 schema 仍为 4。
-* 不提供旧参数映射、自动转换或兼容别名；迁移对照见 `docs/migration_reca_sam3.md`。
-
-可用 `python -m unittest discover -s tests -v` 运行 CPU 回归测试，覆盖合成特征的前向与反向传播、有效配置、标签空间、schema、导入导出、多种子统计和结果记录。
+可用 `python -m unittest discover -s tests -v` 运行当前必要的 CPU 回归测试，覆盖合成特征的前向与反向传播、有效配置、数据增强、优化器调度、标签空间、消融、验证调度、可视化和性能入口。论文表格及实际结果选择器的检查位于 `paper/scripts/test_build_experiment_tables.py`。
 
 
 ## 14. 论文实验配置

@@ -227,8 +227,8 @@ python tools/train.py configs/experiments/main/dlrsd_loveda_full.py \
 python -m unittest discover -s tests -v
 ```
 
-测试使用 `tests/fixtures/` 中的合成数据，明确不是真实成绩。覆盖有效配置、LoveDA 七类标签空间、schema、导入导出、多种子统计、结果写入与曲线 attempt 链。包含 CPU 合成张量的注意力、融合和梯度检查；不运行正式权重 GPU 训练。
+保留当前训练与推理所需的配置、数据增强、优化器调度、提示注意力、特征聚合、语义损失与后处理、消融、93 项验证调度、图片可视化和性能测试。测试在内存或临时目录中使用合成输入，不产生真实实验成绩，也不运行正式权重 GPU 训练。当前论文表格生成器的检查位于 `paper/scripts/test_build_experiment_tables.py`；转换器、旧通用导入导出及日志曲线附加测试已移除。
 
-## 命名迁移
+## 权重与实验目录
 
-工程整理后的模块、配置、张量、日志和入口命名见 [docs/migration_reca_sam3.md](docs/migration_reca_sam3.md)。旧训练权重不能直接恢复或加载，新实验使用新目录；不提供旧参数映射或兼容别名。
+模型与配置以当前实现和 [DESIGN.md](DESIGN.md) 为准。加载训练权重时保留对应的 `config.json`，新实验使用新目录；不提供旧参数映射或兼容别名。

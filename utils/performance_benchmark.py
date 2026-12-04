@@ -16,6 +16,7 @@ from pathlib import Path
 
 from ..engine.config import Config, apply_cfg_options, build_effective_config, finalize_config
 from ..data.class_prompts import expand_class_prompts
+from .experiment_results import sha256_file
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIANTS = ("semantic_only", "semantic_instance", "no_intra", "no_inter", "full")
@@ -266,8 +267,7 @@ def main(argv=None):
     image_digest = hashlib.sha256("\n".join(images).encode()).hexdigest()
     hashes = {}
     for path in {resolve(args.sam3_checkpoint), *(resolve(j["checkpoint"]) for j in jobs if j["checkpoint"])}:
-        with path.open("rb") as stream:
-            hashes[str(path)] = hashlib.file_digest(stream, "sha256").hexdigest()
+        hashes[str(path)] = sha256_file(path)
     for job in jobs:
         if job["config"]["val_dataloader"]["dataset"] != jobs[0]["config"]["val_dataloader"]["dataset"]:
             raise ValueError("Benchmark variants must use the same dataset and preprocessing")
