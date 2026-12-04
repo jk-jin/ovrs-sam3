@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "record_type": "single_run",
+  "eval_id": "evaluation_dlrsd_val_step3000_dlrsd_ovrsisbench_official_val_resize1008_v1_206c6ccc",
+  "status": "completed",
+  "role": "evaluation",
+  "experiment": {
+    "run_id": "dlrsd_loveda_full_eval-1e97bea4",
+    "name": "dlrsd_loveda_full",
+    "method_id": "reca_sam3",
+    "method_name": "ReCA-SAM3",
+    "variant_id": "full",
+    "implementation_id": "reca-sam3-paper-ablation-v1",
+    "kind": "main",
+    "seed": 42,
+    "factors": {
+      "directional_fusion": false,
+      "present_class_weight": 0.8,
+      "reference_distill_weight": 0.5,
+      "num_blocks": 2,
+      "share_window_weights_across_scales": true,
+      "cross_class_mode": "all",
+      "intra_class_enabled": true,
+      "window_scales": "36,24,12",
+      "use_remoteclip_guidance": true,
+      "image_encoder": "attention",
+      "text_encoder": "attention"
+    }
+  },
+  "training": {
+    "regime": "supervised_adaptation",
+    "dataset": "dlrsd",
+    "split": "train",
+    "protocol_id": "dlrsd_ovrsisbench_official_train_v1"
+  },
+  "checkpoint": {
+    "path": "../../../../../../full/seed_42/train/best.pth",
+    "step": 3000,
+    "sha256": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38",
+    "selection": {
+      "dataset": "loveda",
+      "split": "val",
+      "metric": "semantic.miou",
+      "mode": "max",
+      "value": 0.5105582112998127,
+      "is_best": true
+    }
+  },
+  "evaluation": {
+    "dataset": "dlrsd",
+    "split": "val",
+    "data_version": "ovrsisbench-dlrsd-official-v1",
+    "sample_list_sha256": "207234e799f05fb244f0aa6ec1c8d7958f671ab9c684089b7fb149714913dd0f",
+    "expected_samples": 1401,
+    "evaluated_samples": 1401,
+    "is_full": true,
+    "protocol_id": "dlrsd_ovrsisbench_official_val_resize1008_v1",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "class_names": [
+      "airplane",
+      "bare soil",
+      "buildings",
+      "cars",
+      "chaparral",
+      "court",
+      "dock",
+      "field",
+      "grass",
+      "mobile home",
+      "pavement",
+      "sand",
+      "sea",
+      "ship",
+      "tanks",
+      "trees",
+      "water"
+    ],
+    "metric_class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "ignore_index": 255,
+    "include_background": false,
+    "absent_class_policy": "iou_union_positive_acc_target_positive",
+    "geometry": {
+      "input_hw": [
+        1008,
+        1008
+      ],
+      "keep_ratio": false
+    },
+    "background_prob_threshold": 0.0,
+    "postprocess": {
+      "prediction_prob_threshold": 0.5
+    },
+    "tta": {
+      "enabled": false,
+      "views": [
+        "none"
+      ]
+    }
+  },
+  "metrics": {
+    "unit": "fraction",
+    "miou": 0.7414387315385492,
+    "macc": 0.8467584267586179,
+    "pixel_acc": 0.840040910964721,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "airplane",
+        "iou": 0.7616302261517596,
+        "accuracy": 0.9241331989499878,
+        "intersection": 324587.0,
+        "union": 426174.0,
+        "target_pixels": 351234.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "bare soil",
+        "iou": 0.5469744405168245,
+        "accuracy": 0.72425645368745,
+        "intersection": 10570880.0,
+        "union": 19326095.0,
+        "target_pixels": 14595493.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "buildings",
+        "iou": 0.7569054752223145,
+        "accuracy": 0.90643992532358,
+        "intersection": 11876049.0,
+        "union": 15690267.0,
+        "target_pixels": 13101860.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "cars",
+        "iou": 0.7299760903959974,
+        "accuracy": 0.8337483647380138,
+        "intersection": 2615562.0,
+        "union": 3583079.0,
+        "target_pixels": 3137112.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "chaparral",
+        "iou": 0.5737190389313214,
+        "accuracy": 0.7149874575646601,
+        "intersection": 1187424.0,
+        "union": 2069696.0,
+        "target_pixels": 1660762.0
+      },
+      {
+        "class_id": 5,
+        "class_name": "court",
+        "iou": 0.875823209671992,
+        "accuracy": 0.927354304032484,
+        "intersection": 1949487.0,
+        "union": 2225891.0,
+        "target_pixels": 2102203.0
+      },
+      {
+        "class_id": 6,
+        "class_name": "dock",
+        "iou": 0.661040488641356,
+        "accuracy": 0.7990809814285508,
+        "intersection": 606385.0,
+        "union": 917319.0,
+        "target_pixels": 758853.0
+      },
+      {
+        "class_id": 7,
+        "class_name": "field",
+        "iou": 0.7703998739356528,
+        "accuracy": 0.7783426202959018,
+        "intersection": 141779.0,
+        "union": 184033.0,
+        "target_pixels": 182155.0
+      },
+      {
+        "class_id": 8,
+        "class_name": "grass",
+        "iou": 0.6879447203587783,
+        "accuracy": 0.7926589038015104,
+        "intersection": 15768771.0,
+        "union": 22921567.0,
+        "target_pixels": 19893514.0
+      },
+      {
+        "class_id": 9,
+        "class_name": "mobile home",
+        "iou": 0.6986681499502497,
+        "accuracy": 0.8448553566478411,
+        "intersection": 2587514.0,
+        "union": 3703495.0,
+        "target_pixels": 3062671.0
+      },
+      {
+        "class_id": 10,
+        "class_name": "pavement",
+        "iou": 0.8225799196323658,
+        "accuracy": 0.8903759758098546,
+        "intersection": 27027515.0,
+        "union": 32857008.0,
+        "target_pixels": 30355171.0
+      },
+      {
+        "class_id": 11,
+        "class_name": "sand",
+        "iou": 0.599614593017546,
+        "accuracy": 0.7391894659592126,
+        "intersection": 2277374.0,
+        "union": 3798063.0,
+        "target_pixels": 3080907.0
+      },
+      {
+        "class_id": 12,
+        "class_name": "sea",
+        "iou": 0.9696322941871249,
+        "accuracy": 0.9867525001409048,
+        "intersection": 2416026.0,
+        "union": 2491693.0,
+        "target_pixels": 2448462.0
+      },
+      {
+        "class_id": 13,
+        "class_name": "ship",
+        "iou": 0.8044052525008643,
+        "accuracy": 0.9252602192589077,
+        "intersection": 1465924.0,
+        "union": 1822370.0,
+        "target_pixels": 1584337.0
+      },
+      {
+        "class_id": 14,
+        "class_name": "tanks",
+        "iou": 0.7739429657226533,
+        "accuracy": 0.8634312735375301,
+        "intersection": 1243101.0,
+        "union": 1606192.0,
+        "target_pixels": 1439722.0
+      },
+      {
+        "class_id": 15,
+        "class_name": "trees",
+        "iou": 0.6921323828254277,
+        "accuracy": 0.8148402938337269,
+        "intersection": 11297526.0,
+        "union": 16322782.0,
+        "target_pixels": 13864712.0
+      },
+      {
+        "class_id": 16,
+        "class_name": "water",
+        "iou": 0.8790693144931091,
+        "accuracy": 0.9291859598863866,
+        "intersection": 4260667.0,
+        "union": 4846793.0,
+        "target_pixels": 4585376.0
+      }
+    ],
+    "extra": {
+      "valid_iou_classes": 17,
+      "valid_acc_classes": 17
+    }
+  },
+  "efficiency": null,
+  "provenance": {
+    "source": "native",
+    "git_commit": null,
+    "git_dirty": null,
+    "git_untracked_code": null,
+    "config_path": "../../../../../../full/seed_42/train/config.json",
+    "config_fingerprint": "4410f345e54acdb5cfb69a4995f4b5346a0f07d9f9025f2fbecdc8fbfafda628",
+    "attempt_id": "426a466f6268",
+    "resume_from_step": null
+  }
+}

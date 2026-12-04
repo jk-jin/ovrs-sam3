@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "record_type": "single_run",
+  "eval_id": "evaluation_udd_val_step3000_udd_val_resize1008_v1_3de768d0",
+  "status": "completed",
+  "role": "evaluation",
+  "experiment": {
+    "run_id": "dlrsd_loveda_full_eval-cd0a56ed",
+    "name": "dlrsd_loveda_full",
+    "method_id": "reca_sam3",
+    "method_name": "ReCA-SAM3",
+    "variant_id": "full",
+    "implementation_id": "reca-sam3-paper-ablation-v1",
+    "kind": "main",
+    "seed": 42,
+    "factors": {
+      "directional_fusion": false,
+      "present_class_weight": 0.8,
+      "reference_distill_weight": 0.5,
+      "num_blocks": 2,
+      "share_window_weights_across_scales": true,
+      "cross_class_mode": "all",
+      "intra_class_enabled": true,
+      "window_scales": "36,24,12",
+      "use_remoteclip_guidance": true,
+      "image_encoder": "attention",
+      "text_encoder": "attention"
+    }
+  },
+  "training": {
+    "regime": "supervised_adaptation",
+    "dataset": "dlrsd",
+    "split": "train",
+    "protocol_id": "dlrsd_ovrsisbench_official_train_v1"
+  },
+  "checkpoint": {
+    "path": "../../../../../../full/seed_42/train/best.pth",
+    "step": 3000,
+    "sha256": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38",
+    "selection": {
+      "dataset": "loveda",
+      "split": "val",
+      "metric": "semantic.miou",
+      "mode": "max",
+      "value": 0.5105582112998127,
+      "is_best": true
+    }
+  },
+  "evaluation": {
+    "dataset": "udd",
+    "split": "val",
+    "data_version": "prepared-v1",
+    "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876",
+    "expected_samples": 40,
+    "evaluated_samples": 40,
+    "is_full": true,
+    "protocol_id": "udd_val_resize1008_v1",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "class_names": [
+      "vegetation",
+      "building",
+      "road",
+      "vehicle",
+      "background"
+    ],
+    "metric_class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "ignore_index": 255,
+    "include_background": true,
+    "absent_class_policy": "iou_union_positive_acc_target_positive",
+    "geometry": {
+      "input_hw": [
+        1008,
+        1008
+      ],
+      "keep_ratio": false
+    },
+    "background_prob_threshold": 0.0,
+    "postprocess": {
+      "prediction_prob_threshold": 0.4
+    },
+    "tta": {
+      "enabled": false,
+      "views": [
+        "none"
+      ]
+    }
+  },
+  "metrics": {
+    "unit": "fraction",
+    "miou": 0.6992699979555845,
+    "macc": 0.825732151116741,
+    "pixel_acc": 0.8605869622878086,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "vegetation",
+        "iou": 0.8507722440861324,
+        "accuracy": 0.901015649500845,
+        "intersection": 841800.0,
+        "union": 989454.0,
+        "target_pixels": 934279.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "building",
+        "iou": 0.8917057814606464,
+        "accuracy": 0.9578130472954224,
+        "intersection": 1263342.0,
+        "union": 1416770.0,
+        "target_pixels": 1318986.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "road",
+        "iou": 0.6368004678997456,
+        "accuracy": 0.7497952037160398,
+        "intersection": 333167.0,
+        "union": 523189.0,
+        "target_pixels": 444344.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "vehicle",
+        "iou": 0.6342941976988742,
+        "accuracy": 0.8571285274842851,
+        "intersection": 25635.0,
+        "union": 40415.0,
+        "target_pixels": 29908.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "background",
+        "iou": 0.48277729863252355,
+        "accuracy": 0.6629083275871124,
+        "intersection": 391277.0,
+        "union": 810471.0,
+        "target_pixels": 590243.0
+      }
+    ],
+    "extra": {
+      "valid_iou_classes": 5,
+      "valid_acc_classes": 5
+    }
+  },
+  "efficiency": null,
+  "provenance": {
+    "source": "native",
+    "git_commit": null,
+    "git_dirty": null,
+    "git_untracked_code": null,
+    "config_path": "../../../../../../full/seed_42/train/config.json",
+    "config_fingerprint": "4410f345e54acdb5cfb69a4995f4b5346a0f07d9f9025f2fbecdc8fbfafda628",
+    "attempt_id": "a8adbdf55690",
+    "resume_from_step": null
+  }
+}

@@ -17,7 +17,7 @@ evaluation = dict(
         prediction_prob_threshold=0.5,
     ),
     dataset="vdd",
-    split="val",
-    data_version="prepared-v1",
-    protocol_id="vdd_val_resize1008_v1",
+    split="test",
+    data_version="prepared-test-v2",
+    protocol_id="vdd_test_resize1008_v2",
 )

@@ -1,6 +1,6 @@
 # 图片直接生成 overlay：ReCA-SAM3 与 baseline 统一接口
 
-入口：`tools/visualize.py`。支持且只支持 DLRSD、iSAID、LoveDA、Potsdam、Vaihingen、UAVid、UDD5、VDD。数据集参数不区分大小写。
+入口：`tools/visualize.py`。共享显示规范支持 DLRSD、iSAID、LoveDA、Potsdam、Vaihingen、UAVid、UDD5、VDD、OpenEarthMap，数据集参数不区分大小写。服务器统一批量入口 `ovrs_baselines/scripts/run_visualize_eight.sh` 默认排除 DLRSD，在其余八个数据集上生成 Full、Semantic-only 及五种外部模型的对比图。
 
 这是一条无标签推理路径，不经过训练器、评测器或带 GT 的数据集，不需要标注目录，也不生成虚假 GT。模型结构从真实训练配置恢复，训练权重严格加载；旧参数名称或不匹配的消融权重会报错。
 
@@ -27,6 +27,7 @@
 | UAVid | background, building, road, tree, low vegetation, car, human |
 | UDD5 | vegetation, building, road, vehicle, background |
 | VDD | background, facade, road, vegetation, vehicle, roof/rooftop/building top, water |
+| OpenEarthMap | background, bareland, grass, paved surface, road, tree, water, cropland, building |
 
 表中的 `/` 表示同一个类别的同义提示，规范中使用逗号原样记录。别名中包括 UAVid 的 static car/moving car 到现有七类协议 car 的显示合并；该映射只作用于可视化图，不修改baseline原始预测或评测协议。
 
@@ -36,7 +37,7 @@
 - `--isaid-protocol 15_ignbg`：前向仍使用现有15类忽略背景配置，原生ID0..14映射到显示ID1..15；没有额外推理背景，也不伪造背景预测。
 - baseline 的映射以它自己的 `classes.json` 为准，不依据图像像素值猜测是否需要偏移。
 
-这些是**显示规范**，不是修改训练标签、模型阈值或论文协议。未涉及的其他数据集不在此入口中支持，原验证可视化仍可使用其原有配色。
+这些是**显示规范**，不是修改训练标签、模型阈值或论文协议。配置中的同义提示通过显式别名映射到同一显示类别，不要求提示字符串与规范名称逐字相同。OpenEarthMap 保留原生 ID 0..8；VDD 使用测试集和 `vdd_test_resize1008_v2` 协议。
 
 ## 2. ReCA-SAM3：图片 → overlay
 
@@ -109,7 +110,7 @@ save_overlay(image, labels, "loveda", source_classes, output_dir)
 python tools/visualize.py --export-spec outputs/overlay_spec.json
 ```
 
-未来服务器baseline脚本需要同步 `utils/overlay.py`、规范JSON及此轻量CLI，或在共享渲染环境执行CLI；不必往每个模型环境安装ReCA-SAM3。**本次没有修改服务器baseline源码或现有固定词表smoke入口。** 目前服务器OpenEarthMap固定词表的产物不能通过改 `--dataset loveda` 假装成LoveDA预测；模型的目标类别/PromptBank要在后续服务器脚本中正确设置，然后才进入共同渲染层。
+服务器 baseline 脚本使用本项目的 `utils/overlay.py` 和规范 JSON；这两个文件必须随代码部署。不必往每个模型环境安装 ReCA-SAM3。外部模型必须使用目标数据集对应的类别或 PromptBank，再进入共同渲染层；不能仅修改 `--dataset` 将其他数据集的预测作为目标结果。
 
 ## 4. 输出
 
@@ -128,10 +129,10 @@ python tools/visualize.py --export-spec outputs/overlay_spec.json
 
 默认拒绝非空输出目录；确认覆盖时显式 `--overwrite`。不要使用装有原始图片的目录作为输出目录。
 
-原验证接口也已使用八数据集的共同配色，默认alpha改为0.4，overlay优先用 `raw_images_original` 恢复源图显示尺寸。其抽样、GT依赖和原生ID协议仍保留；无GT任意图片请使用本新入口。
+启用训练验证可视化时，原验证接口也使用共同配色，默认 alpha 为 0.4，overlay 优先用 `raw_images_original` 恢复源图显示尺寸。独立验证 suite 关闭图片可视化；无 GT 的任意图片请使用本入口。
 
 ## 5. 验证范围
 
-CPU测试覆盖八数据集顺序与现有配置一致、iSAID15/16偏移、源ID置换与别名的逐像素一致性、ignore透明、RGB拒绝、原图/指定显示尺寸、无Torch baseline CLI、无GT batch、严格加载失败以及小型mock模型的完整图片接口。
+CPU 测试覆盖九个注册数据集的类别映射与现有配置一致、iSAID15/16偏移、源ID置换与别名的逐像素一致性、ignore透明、RGB拒绝、原图/指定显示尺寸、无Torch baseline CLI、无GT batch、严格加载失败以及小型mock模型的完整图片接口。
 
 这些测试不等于真实ReCA-SAM3训练权重的GPU验收；本次未使用真实训练权重执行整模型，也未在服务器生成新批次图片。真实权重、显存及实际图像质量需在下一步服务器运行时核验。

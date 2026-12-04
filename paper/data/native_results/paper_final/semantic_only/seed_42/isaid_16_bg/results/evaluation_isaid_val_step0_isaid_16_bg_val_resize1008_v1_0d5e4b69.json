@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "record_type": "single_run",
+  "eval_id": "evaluation_isaid_val_step0_isaid_16_bg_val_resize1008_v1_0d5e4b69",
+  "status": "completed",
+  "role": "evaluation",
+  "experiment": {
+    "run_id": "semantic_only_eval-258cf051",
+    "name": "semantic_only",
+    "method_id": "sam3_semantic",
+    "method_name": "SAM 3",
+    "variant_id": "semantic_only",
+    "implementation_id": "sam3-original-semantic-v1",
+    "kind": "baseline",
+    "seed": 42,
+    "factors": {
+      "reference_distill_weight": 0.0,
+      "present_class_weight": 0.8
+    }
+  },
+  "training": {
+    "regime": "training_free",
+    "dataset": "none",
+    "split": null,
+    "protocol_id": "sam3_original_pretrained"
+  },
+  "checkpoint": {
+    "path": "../../../../../../../../weights/sam3.pt",
+    "step": 0,
+    "sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+    "selection": {
+      "dataset": null,
+      "split": null,
+      "metric": null,
+      "mode": null,
+      "value": null,
+      "is_best": null
+    }
+  },
+  "evaluation": {
+    "dataset": "isaid",
+    "split": "val",
+    "data_version": "prepared-v1",
+    "sample_list_sha256": "46fa81a2e87d696eaed51602e0f60be23bc0d225b80ed0592e25c85e05b2382a",
+    "expected_samples": 11644,
+    "evaluated_samples": 11644,
+    "is_full": true,
+    "protocol_id": "isaid_16_bg_val_resize1008_v1",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "class_names": [
+      "background",
+      "ship",
+      "store tank",
+      "baseball diamond",
+      "tennis court",
+      "basketball court",
+      "ground track field",
+      "bridge",
+      "large vehicle",
+      "small vehicle",
+      "helicopter",
+      "swimming pool",
+      "roundabout",
+      "soccer ball field",
+      "plane",
+      "harbor"
+    ],
+    "metric_class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "ignore_index": 255,
+    "include_background": true,
+    "absent_class_policy": "iou_union_positive_acc_target_positive",
+    "geometry": {
+      "input_hw": [
+        1008,
+        1008
+      ],
+      "keep_ratio": false
+    },
+    "background_prob_threshold": 0.0,
+    "postprocess": {
+      "prediction_prob_threshold": 0.8
+    },
+    "tta": {
+      "enabled": false,
+      "views": [
+        "none"
+      ]
+    }
+  },
+  "metrics": {
+    "unit": "fraction",
+    "miou": 0.16765724673702556,
+    "macc": 0.5297453984319811,
+    "pixel_acc": 0.7376153361804256,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "background",
+        "iou": 0.7417152911560171,
+        "accuracy": 0.7446546156807375,
+        "intersection": 695142744.0,
+        "union": 937209671.0,
+        "target_pixels": 933510287.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "ship",
+        "iou": 0.2513166117402916,
+        "accuracy": 0.4290289611777707,
+        "intersection": 1705143.0,
+        "union": 6784840.0,
+        "target_pixels": 3974424.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "store tank",
+        "iou": 0.08167487793156832,
+        "accuracy": 0.6153071376807144,
+        "intersection": 601128.0,
+        "union": 7360011.0,
+        "target_pixels": 976956.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "baseball diamond",
+        "iou": 0.0006434734488472292,
+        "accuracy": 0.10283138828449519,
+        "intersection": 72782.0,
+        "union": 113108008.0,
+        "target_pixels": 707780.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "tennis court",
+        "iou": 0.08697815304769548,
+        "accuracy": 0.604369054893401,
+        "intersection": 1158205.0,
+        "union": 13316045.0,
+        "target_pixels": 1916387.0
+      },
+      {
+        "class_id": 5,
+        "class_name": "basketball court",
+        "iou": 0.014364150319108775,
+        "accuracy": 0.5210580515830808,
+        "intersection": 246412.0,
+        "union": 17154652.0,
+        "target_pixels": 472907.0
+      },
+      {
+        "class_id": 6,
+        "class_name": "ground track field",
+        "iou": 0.004345877189081908,
+        "accuracy": 0.06906900238704959,
+        "intersection": 143083.0,
+        "union": 32923848.0,
+        "target_pixels": 2071595.0
+      },
+      {
+        "class_id": 7,
+        "class_name": "bridge",
+        "iou": 0.011145028830612677,
+        "accuracy": 0.7284831466278293,
+        "intersection": 292113.0,
+        "union": 26210161.0,
+        "target_pixels": 400988.0
+      },
+      {
+        "class_id": 8,
+        "class_name": "large vehicle",
+        "iou": 0.37819693306395524,
+        "accuracy": 0.7156801222163465,
+        "intersection": 1827024.0,
+        "union": 4830880.0,
+        "target_pixels": 2552850.0
+      },
+      {
+        "class_id": 9,
+        "class_name": "small vehicle",
+        "iou": 0.3331173151790482,
+        "accuracy": 0.4998116547052717,
+        "intersection": 1673157.0,
+        "union": 5022726.0,
+        "target_pixels": 3347575.0
+      },
+      {
+        "class_id": 10,
+        "class_name": "helicopter",
+        "iou": 0.020266979468922135,
+        "accuracy": 0.3099884587136712,
+        "intersection": 17727.0,
+        "union": 874674.0,
+        "target_pixels": 57186.0
+      },
+      {
+        "class_id": 11,
+        "class_name": "swimming pool",
+        "iou": 0.020996942682581107,
+        "accuracy": 0.7012714579289332,
+        "intersection": 147760.0,
+        "union": 7037215.0,
+        "target_pixels": 210703.0
+      },
+      {
+        "class_id": 12,
+        "class_name": "roundabout",
+        "iou": 0.02274247543137447,
+        "accuracy": 0.7579078807264517,
+        "intersection": 177236.0,
+        "union": 7793171.0,
+        "target_pixels": 233849.0
+      },
+      {
+        "class_id": 13,
+        "class_name": "soccer ball field",
+        "iou": 0.11294640109213867,
+        "accuracy": 0.4420529253951075,
+        "intersection": 1818413.0,
+        "union": 16099787.0,
+        "target_pixels": 4113564.0
+      },
+      {
+        "class_id": 14,
+        "class_name": "plane",
+        "iou": 0.4772121295639381,
+        "accuracy": 0.8355214613479915,
+        "intersection": 3151287.0,
+        "union": 6603535.0,
+        "target_pixels": 3771641.0
+      },
+      {
+        "class_id": 15,
+        "class_name": "harbor",
+        "iou": 0.12485330764722789,
+        "accuracy": 0.39889105556284515,
+        "intersection": 1535214.0,
+        "union": 12296142.0,
+        "target_pixels": 3848705.0
+      }
+    ],
+    "extra": {
+      "valid_iou_classes": 16,
+      "valid_acc_classes": 16
+    }
+  },
+  "efficiency": null,
+  "provenance": {
+    "source": "native",
+    "git_commit": null,
+    "git_dirty": null,
+    "git_untracked_code": null,
+    "config_path": "../config.json",
+    "config_fingerprint": "68bb5b1bbc191977ded7ac25f6148572a9c3717c451e493b8a1ab207d876565f",
+    "attempt_id": "6f264db1a541",
+    "resume_from_step": null
+  }
+}

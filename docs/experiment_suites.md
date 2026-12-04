@@ -69,7 +69,7 @@ python tools/validate_experiments.py configs/suites/paper_validate.py \
   --datasets isaid_15_ignbg isaid_16_bg --devices cuda:0
 ```
 
-主比较目标：dlrsd、isaid_15_ignbg、isaid_16_bg、loveda、potsdam、vaihingen、uavid、udd、vdd。八个数据集对应九个任务；UAVid本地始终七类。其余目标也可使用 configs/test/ 中实际文件名。每个目标配置的 postprocess 阈值覆盖训练期间验证阈值，不能逐消融优化。
+主比较目标：dlrsd、isaid_15_ignbg、isaid_16_bg、loveda、potsdam、vaihingen、uavid、udd、vdd、openearthmap。九个数据集对应十个任务；iSAID 使用两种显式协议，UAVid 本地始终七类。VDD 读取 test/src 与 test/gt，协议为 vdd_test_resize1008_v2；OpenEarthMap 使用排除 xBD 的 384 张验证图片。每个目标配置的 postprocess 阈值覆盖训练期间验证阈值，不能逐消融优化。
 
 ## 批量执行与结果汇总
 
@@ -85,6 +85,21 @@ python tools/collect_experiments.py work_dirs/reca_sam3_paper/validation \
   --output paper/generated/data/results_long.csv
 ```
 
-Full 和两个基线默认评测九个主比较目标，其他九个消融默认评测 LoveDA、Potsdam、UAVid；单种子全部选定后共54个验证任务。所有变体用 LoveDA 选择一份权重，再用于其全部目标，不能按目标数据集选最优 checkpoint。
+Full 和两个基线默认评测十个主比较目标，其他九个消融默认评测 LoveDA、Potsdam、Vaihingen、UAVid、UDD5、VDD、OpenEarthMap；单种子全部选定后共 93 个验证任务。独立验证关闭图片可视化，即使训练配置快照曾开启可视化也不会生成图片；训练期间的验证设置不受影响。所有变体用 LoveDA 选择一份权重，再用于其全部目标，不能按目标数据集选最优 checkpoint。
 
 --dry-run 同样适用于验证命令；训练模型的指定权重及 config.json 仍须存在，才能检查结构。它只生成任务预览，不能代替真实模型运行。标准结果保留真实 dataset、protocol ID、种子、checkpoint哈希、完整性和指标；metrics_summary.csv 额外保留评测目标名，避免两个 iSAID 协议混淆。CPU合成检查不产生论文成绩。
+
+## 部署与统一入口
+
+项目统一验证入口为仓库根目录的 `validate_paper_tables_1_4.sh`。它读取当前 suite，指定 seed 42 和各变体训练目录中的 `best.pth`，使用 `paper_final` 输出命名空间。原始基线加载 `weights/sam3.pt`。服务器默认使用已有 `/root/miniconda3/envs/ovrs_sam3/bin/python`，无需手动激活环境，也可通过 `PYTHON_BIN` 指定解释器。
+
+```bash
+bash /root/autodl-tmp/ovrs_sam3/validate_paper_tables_1_4.sh --check-only
+bash /root/autodl-tmp/ovrs_sam3/validate_paper_tables_1_4.sh
+bash /root/autodl-tmp/ovrs_baselines/scripts/run_visualize_eight.sh --prepare-only
+bash /root/autodl-tmp/ovrs_baselines/scripts/run_visualize_eight.sh --run
+```
+
+验证入口先检查数据配对、权重、配置身份与已有结果签名，匹配的已完成任务可续跑跳过。旧结果与新配置不一致时，应先按实际需要清理旧验证记录，或用 `--validation-name` 指定另一命名空间；不要删除 `work_dirs/reca_sam3_paper/<variant>/seed_42/train/` 中的权重与配套 `config.json`。
+
+可视化入口及其调度、环境脚本位于独立的 `ovrs_baselines/scripts/`，部署本项目时保留该目录。批量可视化默认排除 DLRSD，覆盖其余八个数据集，默认包含 Full、Semantic-only 和五种外部模型。共享配色文件 `configs/visualization/datasets.json` 必须随项目代码同步；数据、词表和预训练权重继续使用服务器已有文件。验证和可视化顺序执行，分别输出到项目 `work_dirs/reca_sam3_paper/validation/paper_final/` 和基线目录的 `results/visualization_eight_seed42/`。

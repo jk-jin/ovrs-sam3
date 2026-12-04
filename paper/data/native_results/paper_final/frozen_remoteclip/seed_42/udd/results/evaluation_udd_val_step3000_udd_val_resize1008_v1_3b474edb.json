@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "record_type": "single_run",
+  "eval_id": "evaluation_udd_val_step3000_udd_val_resize1008_v1_3b474edb",
+  "status": "completed",
+  "role": "evaluation",
+  "experiment": {
+    "run_id": "frozen_remoteclip_eval-6b75b9c1",
+    "name": "frozen_remoteclip",
+    "method_id": "reca_sam3",
+    "method_name": "ReCA-SAM3",
+    "variant_id": "frozen_remoteclip",
+    "implementation_id": "reca-sam3-paper-ablation-v1",
+    "kind": "ablation",
+    "seed": 42,
+    "factors": {
+      "directional_fusion": false,
+      "present_class_weight": 0.8,
+      "reference_distill_weight": 0.5,
+      "num_blocks": 2,
+      "share_window_weights_across_scales": true,
+      "cross_class_mode": "all",
+      "intra_class_enabled": true,
+      "window_scales": "36,24,12",
+      "use_remoteclip_guidance": true,
+      "image_encoder": "frozen",
+      "text_encoder": "frozen"
+    }
+  },
+  "training": {
+    "regime": "supervised_adaptation",
+    "dataset": "dlrsd",
+    "split": "train",
+    "protocol_id": "dlrsd_ovrsisbench_official_train_v1"
+  },
+  "checkpoint": {
+    "path": "../../../../../../frozen_remoteclip/seed_42/train/best.pth",
+    "step": 3000,
+    "sha256": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea",
+    "selection": {
+      "dataset": "loveda",
+      "split": "val",
+      "metric": "semantic.miou",
+      "mode": "max",
+      "value": 0.42746400495239634,
+      "is_best": true
+    }
+  },
+  "evaluation": {
+    "dataset": "udd",
+    "split": "val",
+    "data_version": "prepared-v1",
+    "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876",
+    "expected_samples": 40,
+    "evaluated_samples": 40,
+    "is_full": true,
+    "protocol_id": "udd_val_resize1008_v1",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "class_names": [
+      "vegetation",
+      "building",
+      "road",
+      "vehicle",
+      "background"
+    ],
+    "metric_class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "ignore_index": 255,
+    "include_background": true,
+    "absent_class_policy": "iou_union_positive_acc_target_positive",
+    "geometry": {
+      "input_hw": [
+        1008,
+        1008
+      ],
+      "keep_ratio": false
+    },
+    "background_prob_threshold": 0.0,
+    "postprocess": {
+      "prediction_prob_threshold": 0.4
+    },
+    "tta": {
+      "enabled": false,
+      "views": [
+        "none"
+      ]
+    }
+  },
+  "metrics": {
+    "unit": "fraction",
+    "miou": 0.6883678760509176,
+    "macc": 0.8070024959883217,
+    "pixel_acc": 0.8511221426504629,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "vegetation",
+        "iou": 0.8486182448114024,
+        "accuracy": 0.8981867300881214,
+        "intersection": 839157.0,
+        "union": 988851.0,
+        "target_pixels": 934279.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "building",
+        "iou": 0.8839319295567429,
+        "accuracy": 0.9693089994890014,
+        "intersection": 1278505.0,
+        "union": 1446384.0,
+        "target_pixels": 1318986.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "road",
+        "iou": 0.5990396344115537,
+        "accuracy": 0.6973988621428443,
+        "intersection": 309885.0,
+        "union": 517303.0,
+        "target_pixels": 444344.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "vehicle",
+        "iou": 0.6581920903954802,
+        "accuracy": 0.8413802327136553,
+        "intersection": 25164.0,
+        "union": 38232.0,
+        "target_pixels": 29908.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "background",
+        "iou": 0.45205748107940863,
+        "accuracy": 0.6287376555079857,
+        "intersection": 371108.0,
+        "union": 820931.0,
+        "target_pixels": 590243.0
+      }
+    ],
+    "extra": {
+      "valid_iou_classes": 5,
+      "valid_acc_classes": 5
+    }
+  },
+  "efficiency": null,
+  "provenance": {
+    "source": "native",
+    "git_commit": null,
+    "git_dirty": null,
+    "git_untracked_code": null,
+    "config_path": "../../../../../../frozen_remoteclip/seed_42/train/config.json",
+    "config_fingerprint": "30594ea3b0c1a9546415ce5f623c67cbde11d5f72a52eafb2b5688bc4808d8c3",
+    "attempt_id": "0f58ac42b352",
+    "resume_from_step": null
+  }
+}

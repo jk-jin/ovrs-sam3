@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "record_type": "single_run",
+  "eval_id": "evaluation_dlrsd_val_step0_dlrsd_ovrsisbench_official_val_resize1008_v1_01ba3a86",
+  "status": "completed",
+  "role": "evaluation",
+  "experiment": {
+    "run_id": "semantic_only_eval-a9db3c9b",
+    "name": "semantic_only",
+    "method_id": "sam3_semantic",
+    "method_name": "SAM 3",
+    "variant_id": "semantic_only",
+    "implementation_id": "sam3-original-semantic-v1",
+    "kind": "baseline",
+    "seed": 42,
+    "factors": {
+      "reference_distill_weight": 0.0,
+      "present_class_weight": 0.8
+    }
+  },
+  "training": {
+    "regime": "training_free",
+    "dataset": "none",
+    "split": null,
+    "protocol_id": "sam3_original_pretrained"
+  },
+  "checkpoint": {
+    "path": "../../../../../../../../weights/sam3.pt",
+    "step": 0,
+    "sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+    "selection": {
+      "dataset": null,
+      "split": null,
+      "metric": null,
+      "mode": null,
+      "value": null,
+      "is_best": null
+    }
+  },
+  "evaluation": {
+    "dataset": "dlrsd",
+    "split": "val",
+    "data_version": "ovrsisbench-dlrsd-official-v1",
+    "sample_list_sha256": "207234e799f05fb244f0aa6ec1c8d7958f671ab9c684089b7fb149714913dd0f",
+    "expected_samples": 1401,
+    "evaluated_samples": 1401,
+    "is_full": true,
+    "protocol_id": "dlrsd_ovrsisbench_official_val_resize1008_v1",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "class_names": [
+      "airplane",
+      "bare soil",
+      "buildings",
+      "cars",
+      "chaparral",
+      "court",
+      "dock",
+      "field",
+      "grass",
+      "mobile home",
+      "pavement",
+      "sand",
+      "sea",
+      "ship",
+      "tanks",
+      "trees",
+      "water"
+    ],
+    "metric_class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "ignore_index": 255,
+    "include_background": false,
+    "absent_class_policy": "iou_union_positive_acc_target_positive",
+    "geometry": {
+      "input_hw": [
+        1008,
+        1008
+      ],
+      "keep_ratio": false
+    },
+    "background_prob_threshold": 0.0,
+    "postprocess": {
+      "prediction_prob_threshold": 0.5
+    },
+    "tta": {
+      "enabled": false,
+      "views": [
+        "none"
+      ]
+    }
+  },
+  "metrics": {
+    "unit": "fraction",
+    "miou": 0.22842266354201696,
+    "macc": 0.43845317518489485,
+    "pixel_acc": 0.4124299562674589,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "airplane",
+        "iou": 0.2928687690833156,
+        "accuracy": 0.9369651001896172,
+        "intersection": 329094.0,
+        "union": 1123691.0,
+        "target_pixels": 351234.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "bare soil",
+        "iou": 0.16777749584160417,
+        "accuracy": 0.19620488324717775,
+        "intersection": 2863707.0,
+        "union": 17068481.0,
+        "target_pixels": 14595493.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "buildings",
+        "iou": 0.4536850654896858,
+        "accuracy": 0.7206331009490256,
+        "intersection": 9441634.0,
+        "union": 20810987.0,
+        "target_pixels": 13101860.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "cars",
+        "iou": 0.5801190679196043,
+        "accuracy": 0.69186372689276,
+        "intersection": 2170454.0,
+        "union": 3741394.0,
+        "target_pixels": 3137112.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "chaparral",
+        "iou": 0.0007267943131159254,
+        "accuracy": 0.0021381751268393667,
+        "intersection": 3551.0,
+        "union": 4885839.0,
+        "target_pixels": 1660762.0
+      },
+      {
+        "class_id": 5,
+        "class_name": "court",
+        "iou": 0.11139599925443092,
+        "accuracy": 0.34939679945276453,
+        "intersection": 734503.0,
+        "union": 6593621.0,
+        "target_pixels": 2102203.0
+      },
+      {
+        "class_id": 6,
+        "class_name": "dock",
+        "iou": 0.08622217256997906,
+        "accuracy": 0.5878516656058551,
+        "intersection": 446093.0,
+        "union": 5173762.0,
+        "target_pixels": 758853.0
+      },
+      {
+        "class_id": 7,
+        "class_name": "field",
+        "iou": 0.003004290945345368,
+        "accuracy": 0.3695973209629162,
+        "intersection": 67324.0,
+        "union": 22409281.0,
+        "target_pixels": 182155.0
+      },
+      {
+        "class_id": 8,
+        "class_name": "grass",
+        "iou": 0.18236776331444055,
+        "accuracy": 0.19632740600780738,
+        "intersection": 3905642.0,
+        "union": 21416296.0,
+        "target_pixels": 19893514.0
+      },
+      {
+        "class_id": 9,
+        "class_name": "mobile home",
+        "iou": 0.004503663004660521,
+        "accuracy": 0.008099792631986916,
+        "intersection": 24807.0,
+        "union": 5508183.0,
+        "target_pixels": 3062671.0
+      },
+      {
+        "class_id": 10,
+        "class_name": "pavement",
+        "iou": 0.46414717199013855,
+        "accuracy": 0.49675559396453406,
+        "intersection": 15079101.0,
+        "union": 32487758.0,
+        "target_pixels": 30355171.0
+      },
+      {
+        "class_id": 11,
+        "class_name": "sand",
+        "iou": 0.19853351105119385,
+        "accuracy": 0.4477830716733741,
+        "intersection": 1379578.0,
+        "union": 6948842.0,
+        "target_pixels": 3080907.0
+      },
+      {
+        "class_id": 12,
+        "class_name": "sea",
+        "iou": 0.23880946904095926,
+        "accuracy": 0.7984134530166284,
+        "intersection": 1954885.0,
+        "union": 8185961.0,
+        "target_pixels": 2448462.0
+      },
+      {
+        "class_id": 13,
+        "class_name": "ship",
+        "iou": 0.18036513769783816,
+        "accuracy": 0.46720868098138213,
+        "intersection": 740216.0,
+        "union": 4103986.0,
+        "target_pixels": 1584337.0
+      },
+      {
+        "class_id": 14,
+        "class_name": "tanks",
+        "iou": 0.30030943641685637,
+        "accuracy": 0.448945004660622,
+        "intersection": 646356.0,
+        "union": 2152300.0,
+        "target_pixels": 1439722.0
+      },
+      {
+        "class_id": 15,
+        "class_name": "trees",
+        "iou": 0.4450654575938714,
+        "accuracy": 0.5136847415222184,
+        "intersection": 7122091.0,
+        "union": 16002345.0,
+        "target_pixels": 13864712.0
+      },
+      {
+        "class_id": 16,
+        "class_name": "water",
+        "iou": 0.17328401468724863,
+        "accuracy": 0.22183546125770276,
+        "intersection": 1017199.0,
+        "union": 5870126.0,
+        "target_pixels": 4585376.0
+      }
+    ],
+    "extra": {
+      "valid_iou_classes": 17,
+      "valid_acc_classes": 17
+    }
+  },
+  "efficiency": null,
+  "provenance": {
+    "source": "native",
+    "git_commit": null,
+    "git_dirty": null,
+    "git_untracked_code": null,
+    "config_path": "../config.json",
+    "config_fingerprint": "f441812ed15508b8e7afe0ff31b044d21381a93cd9a32f15710cfe57c85244e7",
+    "attempt_id": "53b16b850c64",
+    "resume_from_step": null
+  }
+}

@@ -46,7 +46,7 @@ class TestPaperSuite(unittest.TestCase):
             suite['selections'] = [dict(variant='full', seed=42, checkpoint=str(checkpoint))]
             jobs, pending = suite_mod.validation_jobs(suite)
             self.assertEqual(pending, [])
-            self.assertEqual(len(jobs), 9)
+            self.assertEqual(len(jobs), 10)
             self.assertEqual({j['checkpoint_sha256'] for j in jobs}, {suite_mod.sha256_file(checkpoint)})
             for job in jobs:
                 self.assertEqual(job['cfg']['model']['pipeline'], 'reca')
@@ -61,9 +61,51 @@ class TestPaperSuite(unittest.TestCase):
     def test_no_automatic_checkpoint_selection(self):
         suite = suite_mod.load_suite('configs/suites/paper_validate.py')
         jobs, pending = suite_mod.validation_jobs(suite, dry_run=True)
-        self.assertEqual(len(jobs), 18)
+        self.assertEqual(len(jobs), 20)
         self.assertEqual(len(pending), 10)
         self.assertTrue(all(j['pretrained'] for j in jobs))
+
+    def test_complete_validation_matrix_and_test_protocol(self):
+        main = {'dlrsd', 'isaid_15_ignbg', 'isaid_16_bg', 'loveda', 'potsdam',
+                'vaihingen', 'uavid', 'udd', 'vdd', 'openearthmap'}
+        ablation = main - {'dlrsd', 'isaid_15_ignbg', 'isaid_16_bg'}
+        with tempfile.TemporaryDirectory() as tmp:
+            suite = suite_mod.load_suite('configs/suites/paper_validate.py')
+            suite['root'] = tmp
+            suite['selections'] = []
+            for training in suite_mod.train_jobs(self.suite):
+                source = copy.deepcopy(training['cfg'])
+                source['visualization']['enabled'] = True
+                source['meta'] = dict(config_fingerprint=config_mod.config_fingerprint(source))
+                checkpoint = Path(tmp) / training['variant'] / 'train' / 'best.pth'
+                checkpoint.parent.mkdir(parents=True)
+                checkpoint.write_bytes(b'synthetic checkpoint; no model execution')
+                (checkpoint.parent / 'config.json').write_text(json.dumps(source))
+                suite['selections'].append(dict(variant=training['variant'], seed=42,
+                                                checkpoint=str(checkpoint)))
+            original = Path(tmp) / 'sam3.pt'
+            original.write_bytes(b'synthetic pretrained checkpoint; no model execution')
+            for baseline in suite['baselines']:
+                baseline['checkpoint'] = str(original)
+            jobs, pending = suite_mod.validation_jobs(suite)
+            self.assertEqual(pending, [])
+            self.assertEqual(len(jobs), 93)
+            for variant in [e['variant'] for e in suite['experiments'] + suite['baselines']]:
+                actual = {j['dataset'] for j in jobs if j['variant'] == variant}
+                expected = main if variant in {'full', 'semantic_only', 'semantic_presence'} else ablation
+                self.assertEqual(actual, expected, variant)
+            for job in jobs:
+                self.assertFalse(job['cfg']['visualization']['enabled'])
+                if job['dataset'] == 'vdd':
+                    evaluation = job['cfg']['evaluation']
+                    self.assertEqual(evaluation['split'], 'test')
+                    self.assertEqual(evaluation['data_version'], 'prepared-test-v2')
+                    self.assertEqual(evaluation['protocol_id'], 'vdd_test_resize1008_v2')
+                    data = job['cfg']['val_dataloader']['dataset']
+                    self.assertTrue(data['img_dir'].endswith('/test/src'))
+                    self.assertTrue(data['ann_dir'].endswith('/test/gt'))
+            saved = json.loads((Path(tmp) / 'full/train/config.json').read_text())
+            self.assertTrue(saved['visualization']['enabled'])
 
     def test_validation_uses_target_dataset_threshold(self):
         source = suite_mod.train_jobs(self.suite)[0]['cfg']

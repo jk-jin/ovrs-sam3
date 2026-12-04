@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "record_type": "single_run",
+  "eval_id": "evaluation_potsdam_val_step0_potsdam_val_resize1008_v1_944dd7ee",
+  "status": "completed",
+  "role": "evaluation",
+  "experiment": {
+    "run_id": "semantic_only_eval-7ca238ba",
+    "name": "semantic_only",
+    "method_id": "sam3_semantic",
+    "method_name": "SAM 3",
+    "variant_id": "semantic_only",
+    "implementation_id": "sam3-original-semantic-v1",
+    "kind": "baseline",
+    "seed": 42,
+    "factors": {
+      "reference_distill_weight": 0.0,
+      "present_class_weight": 0.8
+    }
+  },
+  "training": {
+    "regime": "training_free",
+    "dataset": "none",
+    "split": null,
+    "protocol_id": "sam3_original_pretrained"
+  },
+  "checkpoint": {
+    "path": "../../../../../../../../weights/sam3.pt",
+    "step": 0,
+    "sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+    "selection": {
+      "dataset": null,
+      "split": null,
+      "metric": null,
+      "mode": null,
+      "value": null,
+      "is_best": null
+    }
+  },
+  "evaluation": {
+    "dataset": "potsdam",
+    "split": "val",
+    "data_version": "prepared-v1",
+    "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639",
+    "expected_samples": 2016,
+    "evaluated_samples": 2016,
+    "is_full": true,
+    "protocol_id": "potsdam_val_resize1008_v1",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "class_names": [
+      "road,pavement",
+      "building",
+      "grass",
+      "tree",
+      "car",
+      "clutter"
+    ],
+    "metric_class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ignore_index": 255,
+    "include_background": true,
+    "absent_class_policy": "iou_union_positive_acc_target_positive",
+    "geometry": {
+      "input_hw": [
+        1008,
+        1008
+      ],
+      "keep_ratio": false
+    },
+    "background_prob_threshold": 0.0,
+    "postprocess": {
+      "prediction_prob_threshold": 0.0
+    },
+    "tta": {
+      "enabled": false,
+      "views": [
+        "none"
+      ]
+    }
+  },
+  "metrics": {
+    "unit": "fraction",
+    "miou": 0.5397838489902798,
+    "macc": 0.6795459720608257,
+    "pixel_acc": 0.7730824051250288,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "road,pavement",
+        "iou": 0.7189744731863494,
+        "accuracy": 0.9290124464089287,
+        "intersection": 45260065.0,
+        "union": 62950865.0,
+        "target_pixels": 48718470.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "building",
+        "iou": 0.7810202229198622,
+        "accuracy": 0.9154636973460807,
+        "intersection": 35405618.0,
+        "union": 45332524.0,
+        "target_pixels": 38675065.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "grass",
+        "iou": 0.5484313302224478,
+        "accuracy": 0.734260023960528,
+        "intersection": 23518480.0,
+        "union": 42883181.0,
+        "target_pixels": 32030179.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "tree",
+        "iou": 0.45466795597127935,
+        "accuracy": 0.486187617529017,
+        "intersection": 12983951.0,
+        "union": 28556996.0,
+        "target_pixels": 26705639.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "car",
+        "iou": 0.6578022462266474,
+        "accuracy": 0.9272361738864956,
+        "intersection": 2283919.0,
+        "union": 3472045.0,
+        "target_pixels": 2463147.0
+      },
+      {
+        "class_id": 5,
+        "class_name": "clutter",
+        "iou": 0.07780686541509231,
+        "accuracy": 0.08511587323390364,
+        "intersection": 566368.0,
+        "union": 7279152.0,
+        "target_pixels": 6654082.0
+      }
+    ],
+    "extra": {
+      "valid_iou_classes": 6,
+      "valid_acc_classes": 6
+    }
+  },
+  "efficiency": null,
+  "provenance": {
+    "source": "native",
+    "git_commit": null,
+    "git_dirty": null,
+    "git_untracked_code": null,
+    "config_path": "../config.json",
+    "config_fingerprint": "a50016234c88b9ddc476af50c67f200c9c4b2a5110d3e93c243eb97f9f91d329",
+    "attempt_id": "d32ea3635e21",
+    "resume_from_step": null
+  }
+}

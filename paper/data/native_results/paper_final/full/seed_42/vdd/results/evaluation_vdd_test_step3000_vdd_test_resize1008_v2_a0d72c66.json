@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "record_type": "single_run",
+  "eval_id": "evaluation_vdd_test_step3000_vdd_test_resize1008_v2_a0d72c66",
+  "status": "completed",
+  "role": "evaluation",
+  "experiment": {
+    "run_id": "dlrsd_loveda_full_eval-af3a8d43",
+    "name": "dlrsd_loveda_full",
+    "method_id": "reca_sam3",
+    "method_name": "ReCA-SAM3",
+    "variant_id": "full",
+    "implementation_id": "reca-sam3-paper-ablation-v1",
+    "kind": "main",
+    "seed": 42,
+    "factors": {
+      "directional_fusion": false,
+      "present_class_weight": 0.8,
+      "reference_distill_weight": 0.5,
+      "num_blocks": 2,
+      "share_window_weights_across_scales": true,
+      "cross_class_mode": "all",
+      "intra_class_enabled": true,
+      "window_scales": "36,24,12",
+      "use_remoteclip_guidance": true,
+      "image_encoder": "attention",
+      "text_encoder": "attention"
+    }
+  },
+  "training": {
+    "regime": "supervised_adaptation",
+    "dataset": "dlrsd",
+    "split": "train",
+    "protocol_id": "dlrsd_ovrsisbench_official_train_v1"
+  },
+  "checkpoint": {
+    "path": "../../../../../../full/seed_42/train/best.pth",
+    "step": 3000,
+    "sha256": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38",
+    "selection": {
+      "dataset": "loveda",
+      "split": "val",
+      "metric": "semantic.miou",
+      "mode": "max",
+      "value": 0.5105582112998127,
+      "is_best": true
+    }
+  },
+  "evaluation": {
+    "dataset": "vdd",
+    "split": "test",
+    "data_version": "prepared-test-v2",
+    "sample_list_sha256": "57158d49acb2f2f57576a9e4cf102a8fea30b9f90ee8a5612c038fc7dcb94a7e",
+    "expected_samples": 40,
+    "evaluated_samples": 40,
+    "is_full": true,
+    "protocol_id": "vdd_test_resize1008_v2",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "class_names": [
+      "background",
+      "facade",
+      "road",
+      "vegetation",
+      "vehicle",
+      "roof,rooftop,building top",
+      "water"
+    ],
+    "metric_class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "ignore_index": 255,
+    "include_background": true,
+    "absent_class_policy": "iou_union_positive_acc_target_positive",
+    "geometry": {
+      "input_hw": [
+        1008,
+        1008
+      ],
+      "keep_ratio": false
+    },
+    "background_prob_threshold": 0.0,
+    "postprocess": {
+      "prediction_prob_threshold": 0.5
+    },
+    "tta": {
+      "enabled": false,
+      "views": [
+        "none"
+      ]
+    }
+  },
+  "metrics": {
+    "unit": "fraction",
+    "miou": 0.6845179090938011,
+    "macc": 0.8270247703889458,
+    "pixel_acc": 0.8092131438078703,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "background",
+        "iou": 0.45084874756301974,
+        "accuracy": 0.716111479309501,
+        "intersection": 441926.0,
+        "union": 980209.0,
+        "target_pixels": 617119.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "facade",
+        "iou": 0.5894582357533177,
+        "accuracy": 0.717556323385751,
+        "intersection": 188774.0,
+        "union": 320250.0,
+        "target_pixels": 263079.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "road",
+        "iou": 0.6042215739333071,
+        "accuracy": 0.8519793744464952,
+        "intersection": 205874.0,
+        "union": 340726.0,
+        "target_pixels": 241642.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "vegetation",
+        "iou": 0.769435013418345,
+        "accuracy": 0.7879074842346883,
+        "intersection": 891095.0,
+        "union": 1158116.0,
+        "target_pixels": 1130964.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "vehicle",
+        "iou": 0.6237227244618511,
+        "accuracy": 0.8688571662974813,
+        "intersection": 21181.0,
+        "union": 33959.0,
+        "target_pixels": 24378.0
+      },
+      {
+        "class_id": 5,
+        "class_name": "roof,rooftop,building top",
+        "iou": 0.8154512896795104,
+        "accuracy": 0.8849913423653628,
+        "intersection": 747746.0,
+        "union": 916972.0,
+        "target_pixels": 844919.0
+      },
+      {
+        "class_id": 6,
+        "class_name": "water",
+        "iou": 0.9384877788472568,
+        "accuracy": 0.9617702226833419,
+        "intersection": 188179.0,
+        "union": 200513.0,
+        "target_pixels": 195659.0
+      }
+    ],
+    "extra": {
+      "valid_iou_classes": 7,
+      "valid_acc_classes": 7
+    }
+  },
+  "efficiency": null,
+  "provenance": {
+    "source": "native",
+    "git_commit": null,
+    "git_dirty": null,
+    "git_untracked_code": null,
+    "config_path": "../../../../../../full/seed_42/train/config.json",
+    "config_fingerprint": "4410f345e54acdb5cfb69a4995f4b5346a0f07d9f9025f2fbecdc8fbfafda628",
+    "attempt_id": "7f850d85a4a3",
+    "resume_from_step": null
+  }
+}

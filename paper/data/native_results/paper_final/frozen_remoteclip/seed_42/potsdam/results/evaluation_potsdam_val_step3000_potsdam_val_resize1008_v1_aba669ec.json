@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "record_type": "single_run",
+  "eval_id": "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_aba669ec",
+  "status": "completed",
+  "role": "evaluation",
+  "experiment": {
+    "run_id": "frozen_remoteclip_eval-2e2faaec",
+    "name": "frozen_remoteclip",
+    "method_id": "reca_sam3",
+    "method_name": "ReCA-SAM3",
+    "variant_id": "frozen_remoteclip",
+    "implementation_id": "reca-sam3-paper-ablation-v1",
+    "kind": "ablation",
+    "seed": 42,
+    "factors": {
+      "directional_fusion": false,
+      "present_class_weight": 0.8,
+      "reference_distill_weight": 0.5,
+      "num_blocks": 2,
+      "share_window_weights_across_scales": true,
+      "cross_class_mode": "all",
+      "intra_class_enabled": true,
+      "window_scales": "36,24,12",
+      "use_remoteclip_guidance": true,
+      "image_encoder": "frozen",
+      "text_encoder": "frozen"
+    }
+  },
+  "training": {
+    "regime": "supervised_adaptation",
+    "dataset": "dlrsd",
+    "split": "train",
+    "protocol_id": "dlrsd_ovrsisbench_official_train_v1"
+  },
+  "checkpoint": {
+    "path": "../../../../../../frozen_remoteclip/seed_42/train/best.pth",
+    "step": 3000,
+    "sha256": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea",
+    "selection": {
+      "dataset": "loveda",
+      "split": "val",
+      "metric": "semantic.miou",
+      "mode": "max",
+      "value": 0.42746400495239634,
+      "is_best": true
+    }
+  },
+  "evaluation": {
+    "dataset": "potsdam",
+    "split": "val",
+    "data_version": "prepared-v1",
+    "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639",
+    "expected_samples": 2016,
+    "evaluated_samples": 2016,
+    "is_full": true,
+    "protocol_id": "potsdam_val_resize1008_v1",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "class_names": [
+      "road,pavement",
+      "building",
+      "grass",
+      "tree",
+      "car",
+      "clutter"
+    ],
+    "metric_class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ignore_index": 255,
+    "include_background": true,
+    "absent_class_policy": "iou_union_positive_acc_target_positive",
+    "geometry": {
+      "input_hw": [
+        1008,
+        1008
+      ],
+      "keep_ratio": false
+    },
+    "background_prob_threshold": 0.0,
+    "postprocess": {
+      "prediction_prob_threshold": 0.0
+    },
+    "tta": {
+      "enabled": false,
+      "views": [
+        "none"
+      ]
+    }
+  },
+  "metrics": {
+    "unit": "fraction",
+    "miou": 0.5720945021931402,
+    "macc": 0.6891023594685938,
+    "pixel_acc": 0.7882040778198904,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "road,pavement",
+        "iou": 0.7314136973634578,
+        "accuracy": 0.9566920923419804,
+        "intersection": 46608575.0,
+        "union": 63723957.0,
+        "target_pixels": 48718470.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "building",
+        "iou": 0.8389985170813603,
+        "accuracy": 0.9139136805587786,
+        "intersection": 35345671.0,
+        "union": 42128407.0,
+        "target_pixels": 38675065.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "grass",
+        "iou": 0.5934225271388122,
+        "accuracy": 0.8273300939092473,
+        "intersection": 26499531.0,
+        "union": 44655418.0,
+        "target_pixels": 32030179.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "tree",
+        "iou": 0.4002991696941493,
+        "accuracy": 0.41921217462723886,
+        "intersection": 11195329.0,
+        "union": 27967405.0,
+        "target_pixels": 26705639.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "car",
+        "iou": 0.8188138579947022,
+        "accuracy": 0.9671875044404576,
+        "intersection": 2382325.0,
+        "union": 2909483.0,
+        "target_pixels": 2463147.0
+      },
+      {
+        "class_id": 5,
+        "class_name": "clutter",
+        "iou": 0.04961924388635974,
+        "accuracy": 0.050278610933859845,
+        "intersection": 334558.0,
+        "union": 6742505.0,
+        "target_pixels": 6654082.0
+      }
+    ],
+    "extra": {
+      "valid_iou_classes": 6,
+      "valid_acc_classes": 6
+    }
+  },
+  "efficiency": null,
+  "provenance": {
+    "source": "native",
+    "git_commit": null,
+    "git_dirty": null,
+    "git_untracked_code": null,
+    "config_path": "../../../../../../frozen_remoteclip/seed_42/train/config.json",
+    "config_fingerprint": "30594ea3b0c1a9546415ce5f623c67cbde11d5f72a52eafb2b5688bc4808d8c3",
+    "attempt_id": "28b2f6862680",
+    "resume_from_step": null
+  }
+}

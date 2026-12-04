@@ -1,0 +1,756 @@
+{
+  "record_count": 83,
+  "server_root": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation",
+  "all_complete": true,
+  "records": [
+    {
+      "path": "data/native_results/paper_final/full/seed_42/dlrsd/results/evaluation_dlrsd_val_step3000_dlrsd_ovrsisbench_official_val_resize1008_v1_206c6ccc.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/full/seed_42/dlrsd/results/evaluation_dlrsd_val_step3000_dlrsd_ovrsisbench_official_val_resize1008_v1_206c6ccc.json",
+      "sha256": "89e602aff71c760842539c3e0673dcce06b69c3042bafe6d45cff792fe0c03bf",
+      "eval_id": "evaluation_dlrsd_val_step3000_dlrsd_ovrsisbench_official_val_resize1008_v1_206c6ccc",
+      "variant": "full",
+      "dataset": "dlrsd",
+      "samples": 1401
+    },
+    {
+      "path": "data/native_results/paper_final/semantic_only/seed_42/dlrsd/results/evaluation_dlrsd_val_step0_dlrsd_ovrsisbench_official_val_resize1008_v1_01ba3a86.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/semantic_only/seed_42/dlrsd/results/evaluation_dlrsd_val_step0_dlrsd_ovrsisbench_official_val_resize1008_v1_01ba3a86.json",
+      "sha256": "43dffd4d5c081f486a7cb4d9888dabebee4fc1f0eb60b5e98615e148537e6e41",
+      "eval_id": "evaluation_dlrsd_val_step0_dlrsd_ovrsisbench_official_val_resize1008_v1_01ba3a86",
+      "variant": "semantic_only",
+      "dataset": "dlrsd",
+      "samples": 1401
+    },
+    {
+      "path": "data/native_results/paper_final/full/seed_42/isaid_15_ignbg/results/evaluation_isaid_val_step3000_isaid_15_ignbg_val_resize1008_v1_bc2d1390.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/full/seed_42/isaid_15_ignbg/results/evaluation_isaid_val_step3000_isaid_15_ignbg_val_resize1008_v1_bc2d1390.json",
+      "sha256": "5360793a8c46a14bf99c7f328e199c51a84e77cbb4f4074eb4d8bd66414c2547",
+      "eval_id": "evaluation_isaid_val_step3000_isaid_15_ignbg_val_resize1008_v1_bc2d1390",
+      "variant": "full",
+      "dataset": "isaid",
+      "samples": 11644
+    },
+    {
+      "path": "data/native_results/paper_final/full/seed_42/isaid_16_bg/results/evaluation_isaid_val_step3000_isaid_16_bg_val_resize1008_v1_b35ee48a.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/full/seed_42/isaid_16_bg/results/evaluation_isaid_val_step3000_isaid_16_bg_val_resize1008_v1_b35ee48a.json",
+      "sha256": "0f526b58820738f687063b36570f35fc4ade7536baacde1d28d2c809c0c334bb",
+      "eval_id": "evaluation_isaid_val_step3000_isaid_16_bg_val_resize1008_v1_b35ee48a",
+      "variant": "full",
+      "dataset": "isaid",
+      "samples": 11644
+    },
+    {
+      "path": "data/native_results/paper_final/semantic_only/seed_42/isaid_15_ignbg/results/evaluation_isaid_val_step0_isaid_15_ignbg_val_resize1008_v1_c9407282.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/semantic_only/seed_42/isaid_15_ignbg/results/evaluation_isaid_val_step0_isaid_15_ignbg_val_resize1008_v1_c9407282.json",
+      "sha256": "8e20d54ea8edc5eb8be3e48bcee7112111a3ab6e0caf5eb6cacfc893442238c5",
+      "eval_id": "evaluation_isaid_val_step0_isaid_15_ignbg_val_resize1008_v1_c9407282",
+      "variant": "semantic_only",
+      "dataset": "isaid",
+      "samples": 11644
+    },
+    {
+      "path": "data/native_results/paper_final/semantic_only/seed_42/isaid_16_bg/results/evaluation_isaid_val_step0_isaid_16_bg_val_resize1008_v1_0d5e4b69.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/semantic_only/seed_42/isaid_16_bg/results/evaluation_isaid_val_step0_isaid_16_bg_val_resize1008_v1_0d5e4b69.json",
+      "sha256": "c578b0452fcf8c4a66808cb651535eb1bec94089674c56c9f1bd7d602e84d422",
+      "eval_id": "evaluation_isaid_val_step0_isaid_16_bg_val_resize1008_v1_0d5e4b69",
+      "variant": "semantic_only",
+      "dataset": "isaid",
+      "samples": 11644
+    },
+    {
+      "path": "data/native_results/paper_final/frozen_remoteclip/seed_42/loveda/results/evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_d114beb5.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/frozen_remoteclip/seed_42/loveda/results/evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_d114beb5.json",
+      "sha256": "522e77f16e24ed9b0a64da0c1b27c4e3d5da3207955b007be8c5cdec02b3c9f4",
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_d114beb5",
+      "variant": "frozen_remoteclip",
+      "dataset": "loveda",
+      "samples": 1669
+    },
+    {
+      "path": "data/native_results/paper_final/full/seed_42/loveda/results/evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_02100fe6.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/full/seed_42/loveda/results/evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_02100fe6.json",
+      "sha256": "27ecfbcbf9a65e15c812e4db090daa0a41577382b2368d544d09e36ec6394dce",
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_02100fe6",
+      "variant": "full",
+      "dataset": "loveda",
+      "samples": 1669
+    },
+    {
+      "path": "data/native_results/paper_final/image_only/seed_42/loveda/results/evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_6a1aa917.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/image_only/seed_42/loveda/results/evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_6a1aa917.json",
+      "sha256": "012397b3402781e06cc5f7c69924fbd836a9baa193ef35dacf06466783f4eee1",
+      "eval_id": "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_6a1aa917",
+      "variant": "image_only",
+      "dataset": "loveda",
+      "samples": 1669
+    },
+    {
+      "path": "data/native_results/paper_final/no_distillation/seed_42/loveda/results/evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_88c85b16.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_distillation/seed_42/loveda/results/evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_88c85b16.json",
+      "sha256": "d8423e4b95a15cff041123e13f8d993f9d151a44fc783ad0b17785293f36444c",
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_88c85b16",
+      "variant": "no_distillation",
+      "dataset": "loveda",
+      "samples": 1669
+    },
+    {
+      "path": "data/native_results/paper_final/no_intra/seed_42/loveda/results/evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_8f412d51.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_intra/seed_42/loveda/results/evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_8f412d51.json",
+      "sha256": "eb9115f8ff893af764306a6e0f27a2253f21ef0f2c31c0e8a20fe41c2b120999",
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_8f412d51",
+      "variant": "no_intra",
+      "dataset": "loveda",
+      "samples": 1669
+    },
+    {
+      "path": "data/native_results/paper_final/no_remoteclip_guidance/seed_42/loveda/results/evaluation_loveda_val_step1000_loveda_7class_resize1008_v1_71be64e7.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_remoteclip_guidance/seed_42/loveda/results/evaluation_loveda_val_step1000_loveda_7class_resize1008_v1_71be64e7.json",
+      "sha256": "27508cfa188e5ac09adc23451bb5dde789a9b840911dcb060ca6f63f5433ff28",
+      "eval_id": "evaluation_loveda_val_step1000_loveda_7class_resize1008_v1_71be64e7",
+      "variant": "no_remoteclip_guidance",
+      "dataset": "loveda",
+      "samples": 1669
+    },
+    {
+      "path": "data/native_results/paper_final/self_only/seed_42/loveda/results/evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_186e7f4d.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/self_only/seed_42/loveda/results/evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_186e7f4d.json",
+      "sha256": "b338faa0321e7bef86d57cf2405fa28a158e6cf41ca40c901050749341b820c6",
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_186e7f4d",
+      "variant": "self_only",
+      "dataset": "loveda",
+      "samples": 1669
+    },
+    {
+      "path": "data/native_results/paper_final/single_scale/seed_42/loveda/results/evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_a5114374.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/single_scale/seed_42/loveda/results/evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_a5114374.json",
+      "sha256": "b0541cbd9801f74030378fd5fa8220444f139c1632832ca4de08ed57c1fb7744",
+      "eval_id": "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_a5114374",
+      "variant": "single_scale",
+      "dataset": "loveda",
+      "samples": 1669
+    },
+    {
+      "path": "data/native_results/paper_final/text_only/seed_42/loveda/results/evaluation_loveda_val_step2000_loveda_7class_resize1008_v1_b0201ca9.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/text_only/seed_42/loveda/results/evaluation_loveda_val_step2000_loveda_7class_resize1008_v1_b0201ca9.json",
+      "sha256": "dd4f66458282b05333c8e832132582bc81d9464928cf447724e5039d2dc46b72",
+      "eval_id": "evaluation_loveda_val_step2000_loveda_7class_resize1008_v1_b0201ca9",
+      "variant": "text_only",
+      "dataset": "loveda",
+      "samples": 1669
+    },
+    {
+      "path": "data/native_results/paper_final/unshared_windows/seed_42/loveda/results/evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_5195b625.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/unshared_windows/seed_42/loveda/results/evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_5195b625.json",
+      "sha256": "0efa8214091b60d9da1bcaf5e294c05bccaded4cd9103da814afd7dd0eca0926",
+      "eval_id": "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_5195b625",
+      "variant": "unshared_windows",
+      "dataset": "loveda",
+      "samples": 1669
+    },
+    {
+      "path": "data/native_results/paper_final/semantic_only/seed_42/loveda/results/evaluation_loveda_val_step0_loveda_7class_resize1008_v1_73b8ae32.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/semantic_only/seed_42/loveda/results/evaluation_loveda_val_step0_loveda_7class_resize1008_v1_73b8ae32.json",
+      "sha256": "2c8ae38afa2e0c311a3aaf116bccab72442edaa417ad56bb2effdfacff795486",
+      "eval_id": "evaluation_loveda_val_step0_loveda_7class_resize1008_v1_73b8ae32",
+      "variant": "semantic_only",
+      "dataset": "loveda",
+      "samples": 1669
+    },
+    {
+      "path": "data/native_results/paper_final/frozen_remoteclip/seed_42/openearthmap/results/evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_72184af1.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/frozen_remoteclip/seed_42/openearthmap/results/evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_72184af1.json",
+      "sha256": "d9a0da3069d8a5ed17e5b2e95e98e99875b1e1d0f4117d50f3c463368b955c6d",
+      "eval_id": "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_72184af1",
+      "variant": "frozen_remoteclip",
+      "dataset": "openearthmap",
+      "samples": 384
+    },
+    {
+      "path": "data/native_results/paper_final/full/seed_42/openearthmap/results/evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_8899e3a2.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/full/seed_42/openearthmap/results/evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_8899e3a2.json",
+      "sha256": "9bbd0e7687ad104a8803915b57d83340dcd13f179b70f69356238a7edad85671",
+      "eval_id": "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_8899e3a2",
+      "variant": "full",
+      "dataset": "openearthmap",
+      "samples": 384
+    },
+    {
+      "path": "data/native_results/paper_final/image_only/seed_42/openearthmap/results/evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_717facbe.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/image_only/seed_42/openearthmap/results/evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_717facbe.json",
+      "sha256": "a0f68eaba8d0a185360527e7e0695aa8a229be67620df5293a4d1bbfef1dfc82",
+      "eval_id": "evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_717facbe",
+      "variant": "image_only",
+      "dataset": "openearthmap",
+      "samples": 384
+    },
+    {
+      "path": "data/native_results/paper_final/no_distillation/seed_42/openearthmap/results/evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_c91b8422.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_distillation/seed_42/openearthmap/results/evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_c91b8422.json",
+      "sha256": "502c7c9cd1b4b813110ca97d3ddf25ad593f21a6f6f4326ba19ca5bb9df735ea",
+      "eval_id": "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_c91b8422",
+      "variant": "no_distillation",
+      "dataset": "openearthmap",
+      "samples": 384
+    },
+    {
+      "path": "data/native_results/paper_final/no_intra/seed_42/openearthmap/results/evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_1018f9f3.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_intra/seed_42/openearthmap/results/evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_1018f9f3.json",
+      "sha256": "0ccac5452a6c1db8da598ac8cf90a19205da80f22d520e60b1dcdeb0158d33dc",
+      "eval_id": "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_1018f9f3",
+      "variant": "no_intra",
+      "dataset": "openearthmap",
+      "samples": 384
+    },
+    {
+      "path": "data/native_results/paper_final/no_remoteclip_guidance/seed_42/openearthmap/results/evaluation_openearthmap_val_step1000_openearthmap_wo_xbd_val384_native9_resize1008_v1_839119f6.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_remoteclip_guidance/seed_42/openearthmap/results/evaluation_openearthmap_val_step1000_openearthmap_wo_xbd_val384_native9_resize1008_v1_839119f6.json",
+      "sha256": "b864a26599b66d5eca569b0e473d6153a66a027c260efbb81c16f069c768c862",
+      "eval_id": "evaluation_openearthmap_val_step1000_openearthmap_wo_xbd_val384_native9_resize1008_v1_839119f6",
+      "variant": "no_remoteclip_guidance",
+      "dataset": "openearthmap",
+      "samples": 384
+    },
+    {
+      "path": "data/native_results/paper_final/self_only/seed_42/openearthmap/results/evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_0bfed9f3.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/self_only/seed_42/openearthmap/results/evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_0bfed9f3.json",
+      "sha256": "8f4fa0ef7d3d58df00f33eb97fccad3fddc82afcf7d7e3cb767ced39b4e8d7ca",
+      "eval_id": "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_0bfed9f3",
+      "variant": "self_only",
+      "dataset": "openearthmap",
+      "samples": 384
+    },
+    {
+      "path": "data/native_results/paper_final/single_scale/seed_42/openearthmap/results/evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_77a3bd55.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/single_scale/seed_42/openearthmap/results/evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_77a3bd55.json",
+      "sha256": "4f231ef3f9bc7ace17e45f652ce398b64f148d3a1236d884a5fa7de7d15e842a",
+      "eval_id": "evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_77a3bd55",
+      "variant": "single_scale",
+      "dataset": "openearthmap",
+      "samples": 384
+    },
+    {
+      "path": "data/native_results/paper_final/text_only/seed_42/openearthmap/results/evaluation_openearthmap_val_step2000_openearthmap_wo_xbd_val384_native9_resize1008_v1_e5942b63.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/text_only/seed_42/openearthmap/results/evaluation_openearthmap_val_step2000_openearthmap_wo_xbd_val384_native9_resize1008_v1_e5942b63.json",
+      "sha256": "35c3de678adc844572d7e81d36552297866e4f49f03e611b24dc2af105332092",
+      "eval_id": "evaluation_openearthmap_val_step2000_openearthmap_wo_xbd_val384_native9_resize1008_v1_e5942b63",
+      "variant": "text_only",
+      "dataset": "openearthmap",
+      "samples": 384
+    },
+    {
+      "path": "data/native_results/paper_final/unshared_windows/seed_42/openearthmap/results/evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_42b5e679.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/unshared_windows/seed_42/openearthmap/results/evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_42b5e679.json",
+      "sha256": "15379f220442928bcac4f594e87a3ac6329536dab00975635b04bd925de3a7a0",
+      "eval_id": "evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_42b5e679",
+      "variant": "unshared_windows",
+      "dataset": "openearthmap",
+      "samples": 384
+    },
+    {
+      "path": "data/native_results/paper_final/semantic_only/seed_42/openearthmap/results/evaluation_openearthmap_val_step0_openearthmap_wo_xbd_val384_native9_resize1008_v1_b5bbe447.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/semantic_only/seed_42/openearthmap/results/evaluation_openearthmap_val_step0_openearthmap_wo_xbd_val384_native9_resize1008_v1_b5bbe447.json",
+      "sha256": "cb3baea9f1985e2b6470519f817ef3c1666436a1e509e4d892d8aa554bb25a94",
+      "eval_id": "evaluation_openearthmap_val_step0_openearthmap_wo_xbd_val384_native9_resize1008_v1_b5bbe447",
+      "variant": "semantic_only",
+      "dataset": "openearthmap",
+      "samples": 384
+    },
+    {
+      "path": "data/native_results/paper_final/frozen_remoteclip/seed_42/potsdam/results/evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_aba669ec.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/frozen_remoteclip/seed_42/potsdam/results/evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_aba669ec.json",
+      "sha256": "46fc44dab4396841dbc34a08bc95d395bbe72f6d15e0773388262e332a365b89",
+      "eval_id": "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_aba669ec",
+      "variant": "frozen_remoteclip",
+      "dataset": "potsdam",
+      "samples": 2016
+    },
+    {
+      "path": "data/native_results/paper_final/full/seed_42/potsdam/results/evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_aa601159.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/full/seed_42/potsdam/results/evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_aa601159.json",
+      "sha256": "ef19eb1fa3609e73c662e7e2ed251f62943ac63a1daf6c4345bce4bc74cba2dd",
+      "eval_id": "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_aa601159",
+      "variant": "full",
+      "dataset": "potsdam",
+      "samples": 2016
+    },
+    {
+      "path": "data/native_results/paper_final/image_only/seed_42/potsdam/results/evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_9c050256.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/image_only/seed_42/potsdam/results/evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_9c050256.json",
+      "sha256": "0515ffa916baca804480393681a3f76e6428ee42e89b23faff6296b0d37d4893",
+      "eval_id": "evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_9c050256",
+      "variant": "image_only",
+      "dataset": "potsdam",
+      "samples": 2016
+    },
+    {
+      "path": "data/native_results/paper_final/no_distillation/seed_42/potsdam/results/evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_53482de2.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_distillation/seed_42/potsdam/results/evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_53482de2.json",
+      "sha256": "9a79c7749e9c34f7212b01094eb4be6d59dfd9e5de398b6e499b024909ffae8d",
+      "eval_id": "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_53482de2",
+      "variant": "no_distillation",
+      "dataset": "potsdam",
+      "samples": 2016
+    },
+    {
+      "path": "data/native_results/paper_final/no_intra/seed_42/potsdam/results/evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_0a51f78d.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_intra/seed_42/potsdam/results/evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_0a51f78d.json",
+      "sha256": "05789389c7e2733f26496d845bd97bc1567111fa160c157c895d00e533973aad",
+      "eval_id": "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_0a51f78d",
+      "variant": "no_intra",
+      "dataset": "potsdam",
+      "samples": 2016
+    },
+    {
+      "path": "data/native_results/paper_final/no_remoteclip_guidance/seed_42/potsdam/results/evaluation_potsdam_val_step1000_potsdam_val_resize1008_v1_e4cf2940.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_remoteclip_guidance/seed_42/potsdam/results/evaluation_potsdam_val_step1000_potsdam_val_resize1008_v1_e4cf2940.json",
+      "sha256": "7f6c11a718e8c5b8e07fc0d35ca3abc442a183e55140c76eadf176b16373103e",
+      "eval_id": "evaluation_potsdam_val_step1000_potsdam_val_resize1008_v1_e4cf2940",
+      "variant": "no_remoteclip_guidance",
+      "dataset": "potsdam",
+      "samples": 2016
+    },
+    {
+      "path": "data/native_results/paper_final/self_only/seed_42/potsdam/results/evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_82b3576f.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/self_only/seed_42/potsdam/results/evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_82b3576f.json",
+      "sha256": "4a82207883701d86921c63bfd44bf4f2266f14dbe8edc4ab028dcadb45246b3b",
+      "eval_id": "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_82b3576f",
+      "variant": "self_only",
+      "dataset": "potsdam",
+      "samples": 2016
+    },
+    {
+      "path": "data/native_results/paper_final/single_scale/seed_42/potsdam/results/evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_b53879d7.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/single_scale/seed_42/potsdam/results/evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_b53879d7.json",
+      "sha256": "60fb19b37dff5d5e51183011b39aa13305111a3337f5700b6cf5243af46349e1",
+      "eval_id": "evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_b53879d7",
+      "variant": "single_scale",
+      "dataset": "potsdam",
+      "samples": 2016
+    },
+    {
+      "path": "data/native_results/paper_final/text_only/seed_42/potsdam/results/evaluation_potsdam_val_step2000_potsdam_val_resize1008_v1_17e8092c.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/text_only/seed_42/potsdam/results/evaluation_potsdam_val_step2000_potsdam_val_resize1008_v1_17e8092c.json",
+      "sha256": "7545f18910104d379f44f8d5790522950bcc82d85cd795bff3083d41df823a69",
+      "eval_id": "evaluation_potsdam_val_step2000_potsdam_val_resize1008_v1_17e8092c",
+      "variant": "text_only",
+      "dataset": "potsdam",
+      "samples": 2016
+    },
+    {
+      "path": "data/native_results/paper_final/unshared_windows/seed_42/potsdam/results/evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_01159a9d.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/unshared_windows/seed_42/potsdam/results/evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_01159a9d.json",
+      "sha256": "50b2252d1854e5e6318332f614882aeb100e5659a5e11fe028c97af05bfb9a2b",
+      "eval_id": "evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_01159a9d",
+      "variant": "unshared_windows",
+      "dataset": "potsdam",
+      "samples": 2016
+    },
+    {
+      "path": "data/native_results/paper_final/semantic_only/seed_42/potsdam/results/evaluation_potsdam_val_step0_potsdam_val_resize1008_v1_944dd7ee.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/semantic_only/seed_42/potsdam/results/evaluation_potsdam_val_step0_potsdam_val_resize1008_v1_944dd7ee.json",
+      "sha256": "37885c1286d7ad6b216c408da235e031bfd1c4bff555104b90eb935700f6525b",
+      "eval_id": "evaluation_potsdam_val_step0_potsdam_val_resize1008_v1_944dd7ee",
+      "variant": "semantic_only",
+      "dataset": "potsdam",
+      "samples": 2016
+    },
+    {
+      "path": "data/native_results/paper_final/frozen_remoteclip/seed_42/uavid/results/evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_b9037003.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/frozen_remoteclip/seed_42/uavid/results/evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_b9037003.json",
+      "sha256": "a2a5ff6b87bfb4c4b9c7bef6535f06d6cc7feda511d97f412fdd199c749fdbe5",
+      "eval_id": "evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_b9037003",
+      "variant": "frozen_remoteclip",
+      "dataset": "uavid",
+      "samples": 1020
+    },
+    {
+      "path": "data/native_results/paper_final/full/seed_42/uavid/results/evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_8e82cd9b.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/full/seed_42/uavid/results/evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_8e82cd9b.json",
+      "sha256": "395db6e6d9725c6965edc7d629359cd0876d738fa15cef9c22900c63343e3498",
+      "eval_id": "evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_8e82cd9b",
+      "variant": "full",
+      "dataset": "uavid",
+      "samples": 1020
+    },
+    {
+      "path": "data/native_results/paper_final/image_only/seed_42/uavid/results/evaluation_uavid_test_step4000_uavid_7class_merged_car_test_resize1008_v2_9c4171f1.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/image_only/seed_42/uavid/results/evaluation_uavid_test_step4000_uavid_7class_merged_car_test_resize1008_v2_9c4171f1.json",
+      "sha256": "bec7b9c0749c73a5160cd2ff9c21138d2440fe42f0722fd9af2cabe4ee7a1ef9",
+      "eval_id": "evaluation_uavid_test_step4000_uavid_7class_merged_car_test_resize1008_v2_9c4171f1",
+      "variant": "image_only",
+      "dataset": "uavid",
+      "samples": 1020
+    },
+    {
+      "path": "data/native_results/paper_final/no_distillation/seed_42/uavid/results/evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_2f7d1af9.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_distillation/seed_42/uavid/results/evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_2f7d1af9.json",
+      "sha256": "77c557ba2a94c516cd8213f069f1271a709d07c6925ddfb8874e20c3bdba3148",
+      "eval_id": "evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_2f7d1af9",
+      "variant": "no_distillation",
+      "dataset": "uavid",
+      "samples": 1020
+    },
+    {
+      "path": "data/native_results/paper_final/no_intra/seed_42/uavid/results/evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_4d945e0c.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_intra/seed_42/uavid/results/evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_4d945e0c.json",
+      "sha256": "f66dc285ca7a1d5c9efd3c7eaf6cd2a12853e970099933531fdfad37c2c7dfe7",
+      "eval_id": "evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_4d945e0c",
+      "variant": "no_intra",
+      "dataset": "uavid",
+      "samples": 1020
+    },
+    {
+      "path": "data/native_results/paper_final/no_remoteclip_guidance/seed_42/uavid/results/evaluation_uavid_test_step1000_uavid_7class_merged_car_test_resize1008_v2_403a248f.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_remoteclip_guidance/seed_42/uavid/results/evaluation_uavid_test_step1000_uavid_7class_merged_car_test_resize1008_v2_403a248f.json",
+      "sha256": "36fa8976986f6f5410be34c8c6235f5791802e346cb49bd3d4ff4b10b3f59bc9",
+      "eval_id": "evaluation_uavid_test_step1000_uavid_7class_merged_car_test_resize1008_v2_403a248f",
+      "variant": "no_remoteclip_guidance",
+      "dataset": "uavid",
+      "samples": 1020
+    },
+    {
+      "path": "data/native_results/paper_final/self_only/seed_42/uavid/results/evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_f0e90281.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/self_only/seed_42/uavid/results/evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_f0e90281.json",
+      "sha256": "33a307af1a10665a674f7d12627c367a24b3f4ae5eb31e23e135bc3a8a2463cf",
+      "eval_id": "evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_f0e90281",
+      "variant": "self_only",
+      "dataset": "uavid",
+      "samples": 1020
+    },
+    {
+      "path": "data/native_results/paper_final/single_scale/seed_42/uavid/results/evaluation_uavid_test_step4000_uavid_7class_merged_car_test_resize1008_v2_02af7266.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/single_scale/seed_42/uavid/results/evaluation_uavid_test_step4000_uavid_7class_merged_car_test_resize1008_v2_02af7266.json",
+      "sha256": "9894a58769123fe2aa9e219cca6c4c8fad48cfb65edcb0af50306f4a4b3fe51d",
+      "eval_id": "evaluation_uavid_test_step4000_uavid_7class_merged_car_test_resize1008_v2_02af7266",
+      "variant": "single_scale",
+      "dataset": "uavid",
+      "samples": 1020
+    },
+    {
+      "path": "data/native_results/paper_final/text_only/seed_42/uavid/results/evaluation_uavid_test_step2000_uavid_7class_merged_car_test_resize1008_v2_8cc7cba4.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/text_only/seed_42/uavid/results/evaluation_uavid_test_step2000_uavid_7class_merged_car_test_resize1008_v2_8cc7cba4.json",
+      "sha256": "7d8f8571f93fff201b9d932ad44322b507f32872f55bc6c2ad8ef1bbc1c1ba31",
+      "eval_id": "evaluation_uavid_test_step2000_uavid_7class_merged_car_test_resize1008_v2_8cc7cba4",
+      "variant": "text_only",
+      "dataset": "uavid",
+      "samples": 1020
+    },
+    {
+      "path": "data/native_results/paper_final/unshared_windows/seed_42/uavid/results/evaluation_uavid_test_step4000_uavid_7class_merged_car_test_resize1008_v2_cb0a4ad4.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/unshared_windows/seed_42/uavid/results/evaluation_uavid_test_step4000_uavid_7class_merged_car_test_resize1008_v2_cb0a4ad4.json",
+      "sha256": "af81c074d94b4e4f8a14d0b61bb57c6054883f3e87f3a6a82aa0ffe05154e329",
+      "eval_id": "evaluation_uavid_test_step4000_uavid_7class_merged_car_test_resize1008_v2_cb0a4ad4",
+      "variant": "unshared_windows",
+      "dataset": "uavid",
+      "samples": 1020
+    },
+    {
+      "path": "data/native_results/paper_final/semantic_only/seed_42/uavid/results/evaluation_uavid_test_step0_uavid_7class_merged_car_test_resize1008_v2_2cc91cc0.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/semantic_only/seed_42/uavid/results/evaluation_uavid_test_step0_uavid_7class_merged_car_test_resize1008_v2_2cc91cc0.json",
+      "sha256": "fff4ae4a03ea939608f6052b7d7079eca03f20fa42d7ceb381df8eb9969f894e",
+      "eval_id": "evaluation_uavid_test_step0_uavid_7class_merged_car_test_resize1008_v2_2cc91cc0",
+      "variant": "semantic_only",
+      "dataset": "uavid",
+      "samples": 1020
+    },
+    {
+      "path": "data/native_results/paper_final/frozen_remoteclip/seed_42/udd/results/evaluation_udd_val_step3000_udd_val_resize1008_v1_3b474edb.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/frozen_remoteclip/seed_42/udd/results/evaluation_udd_val_step3000_udd_val_resize1008_v1_3b474edb.json",
+      "sha256": "073c66caa45c6997fb489dfe6be4374f0a9dd56a3c88d0440c55c3e2ebe79dc6",
+      "eval_id": "evaluation_udd_val_step3000_udd_val_resize1008_v1_3b474edb",
+      "variant": "frozen_remoteclip",
+      "dataset": "udd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/full/seed_42/udd/results/evaluation_udd_val_step3000_udd_val_resize1008_v1_3de768d0.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/full/seed_42/udd/results/evaluation_udd_val_step3000_udd_val_resize1008_v1_3de768d0.json",
+      "sha256": "8cd308cd8c393cb653aafc1e9aa868a32b1d1fc32a84062522f5cb7a677d5ece",
+      "eval_id": "evaluation_udd_val_step3000_udd_val_resize1008_v1_3de768d0",
+      "variant": "full",
+      "dataset": "udd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/image_only/seed_42/udd/results/evaluation_udd_val_step4000_udd_val_resize1008_v1_de5cf630.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/image_only/seed_42/udd/results/evaluation_udd_val_step4000_udd_val_resize1008_v1_de5cf630.json",
+      "sha256": "c5b2612f407f75f48ce145a1466ab9d16e6b682887dcad0c477d4233922a24a7",
+      "eval_id": "evaluation_udd_val_step4000_udd_val_resize1008_v1_de5cf630",
+      "variant": "image_only",
+      "dataset": "udd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/no_distillation/seed_42/udd/results/evaluation_udd_val_step3000_udd_val_resize1008_v1_daf74c5f.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_distillation/seed_42/udd/results/evaluation_udd_val_step3000_udd_val_resize1008_v1_daf74c5f.json",
+      "sha256": "844fb2c122685f58ac827aeb12a47a8d3e8578f0a386c0e128e267fb2b2f3d49",
+      "eval_id": "evaluation_udd_val_step3000_udd_val_resize1008_v1_daf74c5f",
+      "variant": "no_distillation",
+      "dataset": "udd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/no_intra/seed_42/udd/results/evaluation_udd_val_step3000_udd_val_resize1008_v1_b71237b4.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_intra/seed_42/udd/results/evaluation_udd_val_step3000_udd_val_resize1008_v1_b71237b4.json",
+      "sha256": "fbf5e0c5e3e502805e83ea099d75b90cb040a50b8a9eb98924364d7026d0f731",
+      "eval_id": "evaluation_udd_val_step3000_udd_val_resize1008_v1_b71237b4",
+      "variant": "no_intra",
+      "dataset": "udd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/no_remoteclip_guidance/seed_42/udd/results/evaluation_udd_val_step1000_udd_val_resize1008_v1_318fc7c4.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_remoteclip_guidance/seed_42/udd/results/evaluation_udd_val_step1000_udd_val_resize1008_v1_318fc7c4.json",
+      "sha256": "d62382629dbe28e66c3dd928500783d3dd532d1a320b5e953379814f97e92026",
+      "eval_id": "evaluation_udd_val_step1000_udd_val_resize1008_v1_318fc7c4",
+      "variant": "no_remoteclip_guidance",
+      "dataset": "udd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/self_only/seed_42/udd/results/evaluation_udd_val_step3000_udd_val_resize1008_v1_f108569b.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/self_only/seed_42/udd/results/evaluation_udd_val_step3000_udd_val_resize1008_v1_f108569b.json",
+      "sha256": "644bf0c3191e704589dac21f968b67fde24aed5211b480b47e4237137138abc1",
+      "eval_id": "evaluation_udd_val_step3000_udd_val_resize1008_v1_f108569b",
+      "variant": "self_only",
+      "dataset": "udd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/single_scale/seed_42/udd/results/evaluation_udd_val_step4000_udd_val_resize1008_v1_61d5b56e.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/single_scale/seed_42/udd/results/evaluation_udd_val_step4000_udd_val_resize1008_v1_61d5b56e.json",
+      "sha256": "ef50c8e2ceaae5bda9f06d312701b46fdf831c6116fc355592adfee1090ba45e",
+      "eval_id": "evaluation_udd_val_step4000_udd_val_resize1008_v1_61d5b56e",
+      "variant": "single_scale",
+      "dataset": "udd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/text_only/seed_42/udd/results/evaluation_udd_val_step2000_udd_val_resize1008_v1_fdb6a9ab.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/text_only/seed_42/udd/results/evaluation_udd_val_step2000_udd_val_resize1008_v1_fdb6a9ab.json",
+      "sha256": "fdf034902975843ad14cb9a8f9d37d63171a90bd39b2556f5342a76c23611666",
+      "eval_id": "evaluation_udd_val_step2000_udd_val_resize1008_v1_fdb6a9ab",
+      "variant": "text_only",
+      "dataset": "udd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/unshared_windows/seed_42/udd/results/evaluation_udd_val_step4000_udd_val_resize1008_v1_c0ce7a42.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/unshared_windows/seed_42/udd/results/evaluation_udd_val_step4000_udd_val_resize1008_v1_c0ce7a42.json",
+      "sha256": "5e2f70a0eff68d67a36c1c5fcdd0594ec041b69a4b7013e49b2668dd8ac30cb4",
+      "eval_id": "evaluation_udd_val_step4000_udd_val_resize1008_v1_c0ce7a42",
+      "variant": "unshared_windows",
+      "dataset": "udd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/semantic_only/seed_42/udd/results/evaluation_udd_val_step0_udd_val_resize1008_v1_8bb82e36.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/semantic_only/seed_42/udd/results/evaluation_udd_val_step0_udd_val_resize1008_v1_8bb82e36.json",
+      "sha256": "ff24eef18555c0ef3718b13dd94b8802ae176bc7d0709a69ef61f67c27184d60",
+      "eval_id": "evaluation_udd_val_step0_udd_val_resize1008_v1_8bb82e36",
+      "variant": "semantic_only",
+      "dataset": "udd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/frozen_remoteclip/seed_42/vaihingen/results/evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_80a548c6.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/frozen_remoteclip/seed_42/vaihingen/results/evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_80a548c6.json",
+      "sha256": "36bd5cc6eae2c6b402ac4621feef847743430d828dd1dd300c52426238e5a363",
+      "eval_id": "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_80a548c6",
+      "variant": "frozen_remoteclip",
+      "dataset": "vaihingen",
+      "samples": 398
+    },
+    {
+      "path": "data/native_results/paper_final/full/seed_42/vaihingen/results/evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_b9916224.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/full/seed_42/vaihingen/results/evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_b9916224.json",
+      "sha256": "7041feb215844b8002cf1bd96e559419f974478bf3d013a0d425e9b5b10b5130",
+      "eval_id": "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_b9916224",
+      "variant": "full",
+      "dataset": "vaihingen",
+      "samples": 398
+    },
+    {
+      "path": "data/native_results/paper_final/image_only/seed_42/vaihingen/results/evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_a74448da.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/image_only/seed_42/vaihingen/results/evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_a74448da.json",
+      "sha256": "bf38274f3a490a83b8cb26aef265f5c6ad951340b22866d7bf86b7b5e7c697e9",
+      "eval_id": "evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_a74448da",
+      "variant": "image_only",
+      "dataset": "vaihingen",
+      "samples": 398
+    },
+    {
+      "path": "data/native_results/paper_final/no_distillation/seed_42/vaihingen/results/evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_5f1670b0.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_distillation/seed_42/vaihingen/results/evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_5f1670b0.json",
+      "sha256": "a0161155ee720f8b71ca6bbf21e532535afb144bd6c5857ca234e4c572592930",
+      "eval_id": "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_5f1670b0",
+      "variant": "no_distillation",
+      "dataset": "vaihingen",
+      "samples": 398
+    },
+    {
+      "path": "data/native_results/paper_final/no_intra/seed_42/vaihingen/results/evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_2bf83047.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_intra/seed_42/vaihingen/results/evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_2bf83047.json",
+      "sha256": "c7c4237231776ef797adb7a7b7612a0e7e0664932e93062293d0c67bb943b675",
+      "eval_id": "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_2bf83047",
+      "variant": "no_intra",
+      "dataset": "vaihingen",
+      "samples": 398
+    },
+    {
+      "path": "data/native_results/paper_final/no_remoteclip_guidance/seed_42/vaihingen/results/evaluation_vaihingen_val_step1000_vaihingen_val_resize1008_v1_dac6bff2.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_remoteclip_guidance/seed_42/vaihingen/results/evaluation_vaihingen_val_step1000_vaihingen_val_resize1008_v1_dac6bff2.json",
+      "sha256": "3c532c6254a60d7d094d7f2d9a1f46461195359f2ea818cfe5f80542ee4ca5da",
+      "eval_id": "evaluation_vaihingen_val_step1000_vaihingen_val_resize1008_v1_dac6bff2",
+      "variant": "no_remoteclip_guidance",
+      "dataset": "vaihingen",
+      "samples": 398
+    },
+    {
+      "path": "data/native_results/paper_final/self_only/seed_42/vaihingen/results/evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_d5840f30.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/self_only/seed_42/vaihingen/results/evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_d5840f30.json",
+      "sha256": "987e95326e20e9b969850bdfb1ff5542e152809fac55f546168c3ac3267ee074",
+      "eval_id": "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_d5840f30",
+      "variant": "self_only",
+      "dataset": "vaihingen",
+      "samples": 398
+    },
+    {
+      "path": "data/native_results/paper_final/single_scale/seed_42/vaihingen/results/evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_1ce60754.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/single_scale/seed_42/vaihingen/results/evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_1ce60754.json",
+      "sha256": "f330c2fb306b10ed10d3b1a39e9b4cbdae0d593dfc9abb88869cdc7dcf6e0e54",
+      "eval_id": "evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_1ce60754",
+      "variant": "single_scale",
+      "dataset": "vaihingen",
+      "samples": 398
+    },
+    {
+      "path": "data/native_results/paper_final/text_only/seed_42/vaihingen/results/evaluation_vaihingen_val_step2000_vaihingen_val_resize1008_v1_91d0d057.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/text_only/seed_42/vaihingen/results/evaluation_vaihingen_val_step2000_vaihingen_val_resize1008_v1_91d0d057.json",
+      "sha256": "4b1217058ba42ec6188924f96e8a8d696d8f34c749cf480483b8f484abd5d280",
+      "eval_id": "evaluation_vaihingen_val_step2000_vaihingen_val_resize1008_v1_91d0d057",
+      "variant": "text_only",
+      "dataset": "vaihingen",
+      "samples": 398
+    },
+    {
+      "path": "data/native_results/paper_final/unshared_windows/seed_42/vaihingen/results/evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_840c4aa8.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/unshared_windows/seed_42/vaihingen/results/evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_840c4aa8.json",
+      "sha256": "28b6cf588a91c92ac94e0cec9b20ce250b18817846f25b9a270099a42654ab1b",
+      "eval_id": "evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_840c4aa8",
+      "variant": "unshared_windows",
+      "dataset": "vaihingen",
+      "samples": 398
+    },
+    {
+      "path": "data/native_results/paper_final/semantic_only/seed_42/vaihingen/results/evaluation_vaihingen_val_step0_vaihingen_val_resize1008_v1_ab8c054a.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/semantic_only/seed_42/vaihingen/results/evaluation_vaihingen_val_step0_vaihingen_val_resize1008_v1_ab8c054a.json",
+      "sha256": "4c72832760a89cf2cd253004590c7b1449f8ac32185d558ed46ac28b1ad4bd1a",
+      "eval_id": "evaluation_vaihingen_val_step0_vaihingen_val_resize1008_v1_ab8c054a",
+      "variant": "semantic_only",
+      "dataset": "vaihingen",
+      "samples": 398
+    },
+    {
+      "path": "data/native_results/paper_final/frozen_remoteclip/seed_42/vdd/results/evaluation_vdd_test_step3000_vdd_test_resize1008_v2_887e59df.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/frozen_remoteclip/seed_42/vdd/results/evaluation_vdd_test_step3000_vdd_test_resize1008_v2_887e59df.json",
+      "sha256": "878021c7a8f0f301aea6fbe5238c8b27dd3330a40187b59d333d10861316b04f",
+      "eval_id": "evaluation_vdd_test_step3000_vdd_test_resize1008_v2_887e59df",
+      "variant": "frozen_remoteclip",
+      "dataset": "vdd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/full/seed_42/vdd/results/evaluation_vdd_test_step3000_vdd_test_resize1008_v2_a0d72c66.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/full/seed_42/vdd/results/evaluation_vdd_test_step3000_vdd_test_resize1008_v2_a0d72c66.json",
+      "sha256": "ef0fc44e10e2c12748b0540f5899653add1c28e49b96df25437a37f01c7abf9d",
+      "eval_id": "evaluation_vdd_test_step3000_vdd_test_resize1008_v2_a0d72c66",
+      "variant": "full",
+      "dataset": "vdd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/image_only/seed_42/vdd/results/evaluation_vdd_test_step4000_vdd_test_resize1008_v2_f9a2eb9a.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/image_only/seed_42/vdd/results/evaluation_vdd_test_step4000_vdd_test_resize1008_v2_f9a2eb9a.json",
+      "sha256": "9762d6f937a5776598d49aa40ee9d8eca4d9e4bb5b578df170772eb8cd1cf0af",
+      "eval_id": "evaluation_vdd_test_step4000_vdd_test_resize1008_v2_f9a2eb9a",
+      "variant": "image_only",
+      "dataset": "vdd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/no_distillation/seed_42/vdd/results/evaluation_vdd_test_step3000_vdd_test_resize1008_v2_30c955c8.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_distillation/seed_42/vdd/results/evaluation_vdd_test_step3000_vdd_test_resize1008_v2_30c955c8.json",
+      "sha256": "a5c21f2a41103a5e91b57c887a48d20a60d9596e4343b99d2aacf8eab20893d9",
+      "eval_id": "evaluation_vdd_test_step3000_vdd_test_resize1008_v2_30c955c8",
+      "variant": "no_distillation",
+      "dataset": "vdd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/no_intra/seed_42/vdd/results/evaluation_vdd_test_step3000_vdd_test_resize1008_v2_03c5a211.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_intra/seed_42/vdd/results/evaluation_vdd_test_step3000_vdd_test_resize1008_v2_03c5a211.json",
+      "sha256": "cbe233082b4799c7e6dbea87fd98f3991e66d21ed555f7dfde3f4eeb11fcf861",
+      "eval_id": "evaluation_vdd_test_step3000_vdd_test_resize1008_v2_03c5a211",
+      "variant": "no_intra",
+      "dataset": "vdd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/no_remoteclip_guidance/seed_42/vdd/results/evaluation_vdd_test_step1000_vdd_test_resize1008_v2_886f38a0.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/no_remoteclip_guidance/seed_42/vdd/results/evaluation_vdd_test_step1000_vdd_test_resize1008_v2_886f38a0.json",
+      "sha256": "7bf2140ec672a6801040cc9e1a557b44f4b9a39a7d244116df00014d17948c9b",
+      "eval_id": "evaluation_vdd_test_step1000_vdd_test_resize1008_v2_886f38a0",
+      "variant": "no_remoteclip_guidance",
+      "dataset": "vdd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/self_only/seed_42/vdd/results/evaluation_vdd_test_step3000_vdd_test_resize1008_v2_1598e9c0.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/self_only/seed_42/vdd/results/evaluation_vdd_test_step3000_vdd_test_resize1008_v2_1598e9c0.json",
+      "sha256": "33f8321344ed3d3df1fa971ce5256f7fa94cee9da15732e4f922ad03fe48bef5",
+      "eval_id": "evaluation_vdd_test_step3000_vdd_test_resize1008_v2_1598e9c0",
+      "variant": "self_only",
+      "dataset": "vdd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/single_scale/seed_42/vdd/results/evaluation_vdd_test_step4000_vdd_test_resize1008_v2_509e4a6f.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/single_scale/seed_42/vdd/results/evaluation_vdd_test_step4000_vdd_test_resize1008_v2_509e4a6f.json",
+      "sha256": "5e4d880182fb8873a4e666eb7ecb95c29ca5f6ed9791aaf94e2fd0da796af03f",
+      "eval_id": "evaluation_vdd_test_step4000_vdd_test_resize1008_v2_509e4a6f",
+      "variant": "single_scale",
+      "dataset": "vdd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/text_only/seed_42/vdd/results/evaluation_vdd_test_step2000_vdd_test_resize1008_v2_da4ad316.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/text_only/seed_42/vdd/results/evaluation_vdd_test_step2000_vdd_test_resize1008_v2_da4ad316.json",
+      "sha256": "2497c666ec0b5c077d413ed0bb4ef808d7fb37403ae4efa6a1d7dc6541afda80",
+      "eval_id": "evaluation_vdd_test_step2000_vdd_test_resize1008_v2_da4ad316",
+      "variant": "text_only",
+      "dataset": "vdd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/unshared_windows/seed_42/vdd/results/evaluation_vdd_test_step4000_vdd_test_resize1008_v2_ad212023.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/unshared_windows/seed_42/vdd/results/evaluation_vdd_test_step4000_vdd_test_resize1008_v2_ad212023.json",
+      "sha256": "d847641b763d004f890d073b1f9d03e8178f63c24beca5a7855b3614cb842d05",
+      "eval_id": "evaluation_vdd_test_step4000_vdd_test_resize1008_v2_ad212023",
+      "variant": "unshared_windows",
+      "dataset": "vdd",
+      "samples": 40
+    },
+    {
+      "path": "data/native_results/paper_final/semantic_only/seed_42/vdd/results/evaluation_vdd_test_step0_vdd_test_resize1008_v2_6ebdeadf.json",
+      "remote_path": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final/semantic_only/seed_42/vdd/results/evaluation_vdd_test_step0_vdd_test_resize1008_v2_6ebdeadf.json",
+      "sha256": "55e40c365c01584d74c6c4f6c60d0f3b763a093d200e294e1c537604b3857ca9",
+      "eval_id": "evaluation_vdd_test_step0_vdd_test_resize1008_v2_6ebdeadf",
+      "variant": "semantic_only",
+      "dataset": "vdd",
+      "samples": 40
+    }
+  ],
+  "efficiency": "Not measured; remains --",
+  "literature": "Existing cited reports retained"
+}

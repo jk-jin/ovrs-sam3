@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "record_type": "single_run",
+  "eval_id": "evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_01159a9d",
+  "status": "completed",
+  "role": "evaluation",
+  "experiment": {
+    "run_id": "unshared_windows_eval-afaf537a",
+    "name": "unshared_windows",
+    "method_id": "reca_sam3",
+    "method_name": "ReCA-SAM3",
+    "variant_id": "unshared_windows",
+    "implementation_id": "reca-sam3-paper-ablation-v1",
+    "kind": "ablation",
+    "seed": 42,
+    "factors": {
+      "directional_fusion": false,
+      "present_class_weight": 0.8,
+      "reference_distill_weight": 0.5,
+      "num_blocks": 2,
+      "share_window_weights_across_scales": false,
+      "cross_class_mode": "all",
+      "intra_class_enabled": true,
+      "window_scales": "36,24,12",
+      "use_remoteclip_guidance": true,
+      "image_encoder": "attention",
+      "text_encoder": "attention"
+    }
+  },
+  "training": {
+    "regime": "supervised_adaptation",
+    "dataset": "dlrsd",
+    "split": "train",
+    "protocol_id": "dlrsd_ovrsisbench_official_train_v1"
+  },
+  "checkpoint": {
+    "path": "../../../../../../unshared_windows/seed_42/train/best.pth",
+    "step": 4000,
+    "sha256": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796",
+    "selection": {
+      "dataset": "loveda",
+      "split": "val",
+      "metric": "semantic.miou",
+      "mode": "max",
+      "value": 0.5099430777304935,
+      "is_best": true
+    }
+  },
+  "evaluation": {
+    "dataset": "potsdam",
+    "split": "val",
+    "data_version": "prepared-v1",
+    "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639",
+    "expected_samples": 2016,
+    "evaluated_samples": 2016,
+    "is_full": true,
+    "protocol_id": "potsdam_val_resize1008_v1",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "class_names": [
+      "road,pavement",
+      "building",
+      "grass",
+      "tree",
+      "car",
+      "clutter"
+    ],
+    "metric_class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ignore_index": 255,
+    "include_background": true,
+    "absent_class_policy": "iou_union_positive_acc_target_positive",
+    "geometry": {
+      "input_hw": [
+        1008,
+        1008
+      ],
+      "keep_ratio": false
+    },
+    "background_prob_threshold": 0.0,
+    "postprocess": {
+      "prediction_prob_threshold": 0.0
+    },
+    "tta": {
+      "enabled": false,
+      "views": [
+        "none"
+      ]
+    }
+  },
+  "metrics": {
+    "unit": "fraction",
+    "miou": 0.6150434330641112,
+    "macc": 0.7283158139889793,
+    "pixel_acc": 0.8258335568379856,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "road,pavement",
+        "iou": 0.7981740693174144,
+        "accuracy": 0.9220793469088828,
+        "intersection": 44922295.0,
+        "union": 56281326.0,
+        "target_pixels": 48718470.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "building",
+        "iou": 0.86803469752415,
+        "accuracy": 0.9517294411787026,
+        "intersection": 36808198.0,
+        "union": 42404063.0,
+        "target_pixels": 38675065.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "grass",
+        "iou": 0.6391029709136724,
+        "accuracy": 0.8679556864168633,
+        "intersection": 27800776.0,
+        "union": 43499682.0,
+        "target_pixels": 32030179.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "tree",
+        "iou": 0.5246247506424917,
+        "accuracy": 0.5965421385348615,
+        "intersection": 15931039.0,
+        "union": 30366541.0,
+        "target_pixels": 26705639.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "car",
+        "iou": 0.8122279885234686,
+        "accuracy": 0.9827744750922296,
+        "intersection": 2420718.0,
+        "union": 2980343.0,
+        "target_pixels": 2463147.0
+      },
+      {
+        "class_id": 5,
+        "class_name": "clutter",
+        "iou": 0.0480961214634704,
+        "accuracy": 0.04881379580233607,
+        "intersection": 324811.0,
+        "union": 6753372.0,
+        "target_pixels": 6654082.0
+      }
+    ],
+    "extra": {
+      "valid_iou_classes": 6,
+      "valid_acc_classes": 6
+    }
+  },
+  "efficiency": null,
+  "provenance": {
+    "source": "native",
+    "git_commit": null,
+    "git_dirty": null,
+    "git_untracked_code": null,
+    "config_path": "../../../../../../unshared_windows/seed_42/train/config.json",
+    "config_fingerprint": "8686894cb557b36f99d3f98adeafe4554cac9b83f6289360dcbca7c353640118",
+    "attempt_id": "73b18b9fdca7",
+    "resume_from_step": null
+  }
+}

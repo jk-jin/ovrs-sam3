@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "record_type": "single_run",
+  "eval_id": "evaluation_udd_val_step0_udd_val_resize1008_v1_8bb82e36",
+  "status": "completed",
+  "role": "evaluation",
+  "experiment": {
+    "run_id": "semantic_only_eval-8fdb3152",
+    "name": "semantic_only",
+    "method_id": "sam3_semantic",
+    "method_name": "SAM 3",
+    "variant_id": "semantic_only",
+    "implementation_id": "sam3-original-semantic-v1",
+    "kind": "baseline",
+    "seed": 42,
+    "factors": {
+      "reference_distill_weight": 0.0,
+      "present_class_weight": 0.8
+    }
+  },
+  "training": {
+    "regime": "training_free",
+    "dataset": "none",
+    "split": null,
+    "protocol_id": "sam3_original_pretrained"
+  },
+  "checkpoint": {
+    "path": "../../../../../../../../weights/sam3.pt",
+    "step": 0,
+    "sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+    "selection": {
+      "dataset": null,
+      "split": null,
+      "metric": null,
+      "mode": null,
+      "value": null,
+      "is_best": null
+    }
+  },
+  "evaluation": {
+    "dataset": "udd",
+    "split": "val",
+    "data_version": "prepared-v1",
+    "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876",
+    "expected_samples": 40,
+    "evaluated_samples": 40,
+    "is_full": true,
+    "protocol_id": "udd_val_resize1008_v1",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "class_names": [
+      "vegetation",
+      "building",
+      "road",
+      "vehicle",
+      "background"
+    ],
+    "metric_class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "ignore_index": 255,
+    "include_background": true,
+    "absent_class_policy": "iou_union_positive_acc_target_positive",
+    "geometry": {
+      "input_hw": [
+        1008,
+        1008
+      ],
+      "keep_ratio": false
+    },
+    "background_prob_threshold": 0.0,
+    "postprocess": {
+      "prediction_prob_threshold": 0.4
+    },
+    "tta": {
+      "enabled": false,
+      "views": [
+        "none"
+      ]
+    }
+  },
+  "metrics": {
+    "unit": "fraction",
+    "miou": 0.6642013081671861,
+    "macc": 0.78698245768144,
+    "pixel_acc": 0.8312894844714506,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "vegetation",
+        "iou": 0.8052412362478935,
+        "accuracy": 0.8459282505547058,
+        "intersection": 790333.0,
+        "union": 981486.0,
+        "target_pixels": 934279.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "building",
+        "iou": 0.8842569195594503,
+        "accuracy": 0.9365459527242898,
+        "intersection": 1235291.0,
+        "union": 1396982.0,
+        "target_pixels": 1318986.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "road",
+        "iou": 0.5187612837450352,
+        "accuracy": 0.5496597230974201,
+        "intersection": 244238.0,
+        "union": 470810.0,
+        "target_pixels": 444344.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "vehicle",
+        "iou": 0.6444883966244725,
+        "accuracy": 0.8171392269626856,
+        "intersection": 24439.0,
+        "union": 37920.0,
+        "target_pixels": 29908.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "background",
+        "iou": 0.4682587046590791,
+        "accuracy": 0.7856391350680991,
+        "intersection": 463718.0,
+        "union": 990303.0,
+        "target_pixels": 590243.0
+      }
+    ],
+    "extra": {
+      "valid_iou_classes": 5,
+      "valid_acc_classes": 5
+    }
+  },
+  "efficiency": null,
+  "provenance": {
+    "source": "native",
+    "git_commit": null,
+    "git_dirty": null,
+    "git_untracked_code": null,
+    "config_path": "../config.json",
+    "config_fingerprint": "60e637ebebc9606e50dd3d7458f8aad8f151b84e11c04b4639cfdc1613eaf96a",
+    "attempt_id": "622d9965cf91",
+    "resume_from_step": null
+  }
+}

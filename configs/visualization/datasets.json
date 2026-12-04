@@ -1,0 +1,940 @@
+{
+  "schema_version": 1,
+  "alpha": 0.4,
+  "output_size": "original",
+  "ignore_id": 255,
+  "note": "Visualization IDs only. Training/evaluation protocols are unchanged. iSAID display IDs include background; 15-class predictions map to IDs 1..15.",
+  "datasets": {
+    "dlrsd": {
+      "config": "configs/test/dlrsd.py",
+      "classes": [
+        {
+          "name": "airplane",
+          "color": [
+            0,
+            255,
+            255
+          ],
+          "aliases": [
+            "plane",
+            "aircraft"
+          ]
+        },
+        {
+          "name": "bare soil",
+          "color": [
+            139,
+            69,
+            19
+          ],
+          "aliases": [
+            "bareland",
+            "barren",
+            "bare land"
+          ]
+        },
+        {
+          "name": "buildings",
+          "color": [
+            255,
+            0,
+            0
+          ],
+          "aliases": [
+            "building",
+            "roof",
+            "house"
+          ]
+        },
+        {
+          "name": "cars",
+          "color": [
+            255,
+            255,
+            0
+          ],
+          "aliases": [
+            "car"
+          ]
+        },
+        {
+          "name": "chaparral",
+          "color": [
+            128,
+            128,
+            0
+          ],
+          "aliases": [
+            "shrub",
+            "shrubs"
+          ]
+        },
+        {
+          "name": "court",
+          "color": [
+            0,
+            128,
+            255
+          ],
+          "aliases": []
+        },
+        {
+          "name": "dock",
+          "color": [
+            128,
+            0,
+            255
+          ],
+          "aliases": []
+        },
+        {
+          "name": "field",
+          "color": [
+            255,
+            128,
+            0
+          ],
+          "aliases": []
+        },
+        {
+          "name": "grass",
+          "color": [
+            128,
+            255,
+            128
+          ],
+          "aliases": []
+        },
+        {
+          "name": "mobile home",
+          "color": [
+            255,
+            128,
+            128
+          ],
+          "aliases": [
+            "mobile homes"
+          ]
+        },
+        {
+          "name": "pavement",
+          "color": [
+            128,
+            128,
+            128
+          ],
+          "aliases": [
+            "paved area"
+          ]
+        },
+        {
+          "name": "sand",
+          "color": [
+            210,
+            180,
+            140
+          ],
+          "aliases": []
+        },
+        {
+          "name": "sea",
+          "color": [
+            0,
+            0,
+            128
+          ],
+          "aliases": []
+        },
+        {
+          "name": "ship",
+          "color": [
+            255,
+            0,
+            255
+          ],
+          "aliases": [
+            "ships",
+            "boat"
+          ]
+        },
+        {
+          "name": "tanks",
+          "color": [
+            128,
+            0,
+            128
+          ],
+          "aliases": [
+            "tank",
+            "storage tank",
+            "store tank"
+          ]
+        },
+        {
+          "name": "trees",
+          "color": [
+            0,
+            128,
+            0
+          ],
+          "aliases": [
+            "tree",
+            "forest"
+          ]
+        },
+        {
+          "name": "water",
+          "color": [
+            0,
+            0,
+            255
+          ],
+          "aliases": [
+            "river",
+            "lake"
+          ]
+        }
+      ]
+    },
+    "isaid": {
+      "config": "configs/test/isaid_16_bg.py",
+      "classes": [
+        {
+          "name": "background",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "aliases": []
+        },
+        {
+          "name": "ship",
+          "color": [
+            255,
+            0,
+            255
+          ],
+          "aliases": [
+            "boat"
+          ]
+        },
+        {
+          "name": "store tank",
+          "color": [
+            128,
+            0,
+            128
+          ],
+          "aliases": [
+            "storage tank",
+            "tank",
+            "tanks"
+          ]
+        },
+        {
+          "name": "baseball diamond",
+          "color": [
+            255,
+            128,
+            0
+          ],
+          "aliases": []
+        },
+        {
+          "name": "tennis court",
+          "color": [
+            0,
+            128,
+            255
+          ],
+          "aliases": []
+        },
+        {
+          "name": "basketball court",
+          "color": [
+            128,
+            255,
+            255
+          ],
+          "aliases": []
+        },
+        {
+          "name": "ground track field",
+          "color": [
+            128,
+            128,
+            0
+          ],
+          "aliases": []
+        },
+        {
+          "name": "bridge",
+          "color": [
+            128,
+            0,
+            255
+          ],
+          "aliases": []
+        },
+        {
+          "name": "large vehicle",
+          "color": [
+            255,
+            255,
+            0
+          ],
+          "aliases": []
+        },
+        {
+          "name": "small vehicle",
+          "color": [
+            255,
+            255,
+            128
+          ],
+          "aliases": []
+        },
+        {
+          "name": "helicopter",
+          "color": [
+            128,
+            255,
+            0
+          ],
+          "aliases": []
+        },
+        {
+          "name": "swimming pool",
+          "color": [
+            0,
+            255,
+            128
+          ],
+          "aliases": []
+        },
+        {
+          "name": "roundabout",
+          "color": [
+            255,
+            128,
+            128
+          ],
+          "aliases": []
+        },
+        {
+          "name": "soccer ball field",
+          "color": [
+            128,
+            255,
+            128
+          ],
+          "aliases": [
+            "soccer field"
+          ]
+        },
+        {
+          "name": "plane",
+          "color": [
+            0,
+            255,
+            255
+          ],
+          "aliases": [
+            "airplane",
+            "aircraft"
+          ]
+        },
+        {
+          "name": "harbor",
+          "color": [
+            0,
+            0,
+            128
+          ],
+          "aliases": [
+            "harbour"
+          ]
+        }
+      ]
+    },
+    "loveda": {
+      "config": "configs/test/loveda.py",
+      "classes": [
+        {
+          "name": "background",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "aliases": []
+        },
+        {
+          "name": "building",
+          "color": [
+            255,
+            0,
+            0
+          ],
+          "aliases": [
+            "buildings",
+            "roof",
+            "house"
+          ]
+        },
+        {
+          "name": "road",
+          "color": [
+            128,
+            128,
+            128
+          ],
+          "aliases": [
+            "roads"
+          ]
+        },
+        {
+          "name": "water",
+          "color": [
+            0,
+            0,
+            255
+          ],
+          "aliases": [
+            "river",
+            "lake"
+          ]
+        },
+        {
+          "name": "barren",
+          "color": [
+            139,
+            69,
+            19
+          ],
+          "aliases": [
+            "bare soil",
+            "bareland",
+            "bare land"
+          ]
+        },
+        {
+          "name": "forest",
+          "color": [
+            0,
+            128,
+            0
+          ],
+          "aliases": [
+            "tree",
+            "trees"
+          ]
+        },
+        {
+          "name": "agricultural",
+          "color": [
+            192,
+            192,
+            0
+          ],
+          "aliases": [
+            "agriculture",
+            "cropland",
+            "farmland"
+          ]
+        }
+      ]
+    },
+    "potsdam": {
+      "config": "configs/test/potsdam.py",
+      "classes": [
+        {
+          "name": "road,pavement",
+          "color": [
+            128,
+            128,
+            128
+          ],
+          "aliases": [
+            "impervious surface",
+            "impervious surfaces",
+            "paved area"
+          ]
+        },
+        {
+          "name": "building",
+          "color": [
+            255,
+            0,
+            0
+          ],
+          "aliases": [
+            "buildings",
+            "roof",
+            "house"
+          ]
+        },
+        {
+          "name": "grass",
+          "color": [
+            128,
+            255,
+            128
+          ],
+          "aliases": [
+            "low vegetation"
+          ]
+        },
+        {
+          "name": "tree",
+          "color": [
+            0,
+            128,
+            0
+          ],
+          "aliases": [
+            "trees",
+            "forest"
+          ]
+        },
+        {
+          "name": "car",
+          "color": [
+            255,
+            255,
+            0
+          ],
+          "aliases": [
+            "cars"
+          ]
+        },
+        {
+          "name": "clutter",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "aliases": [
+            "background",
+            "clutter/background",
+            "clutter background"
+          ]
+        }
+      ]
+    },
+    "vaihingen": {
+      "config": "configs/test/vaihingen.py",
+      "classes": [
+        {
+          "name": "road,pavement",
+          "color": [
+            128,
+            128,
+            128
+          ],
+          "aliases": [
+            "impervious surface",
+            "impervious surfaces",
+            "paved area"
+          ]
+        },
+        {
+          "name": "building",
+          "color": [
+            255,
+            0,
+            0
+          ],
+          "aliases": [
+            "buildings",
+            "roof",
+            "house"
+          ]
+        },
+        {
+          "name": "grass",
+          "color": [
+            128,
+            255,
+            128
+          ],
+          "aliases": [
+            "low vegetation"
+          ]
+        },
+        {
+          "name": "tree",
+          "color": [
+            0,
+            128,
+            0
+          ],
+          "aliases": [
+            "trees",
+            "forest"
+          ]
+        },
+        {
+          "name": "car",
+          "color": [
+            255,
+            255,
+            0
+          ],
+          "aliases": [
+            "cars"
+          ]
+        },
+        {
+          "name": "clutter",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "aliases": [
+            "background",
+            "clutter/background",
+            "clutter background"
+          ]
+        }
+      ]
+    },
+    "uavid": {
+      "config": "configs/test/uavid.py",
+      "classes": [
+        {
+          "name": "background",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "aliases": [
+            "clutter"
+          ]
+        },
+        {
+          "name": "building",
+          "color": [
+            255,
+            0,
+            0
+          ],
+          "aliases": [
+            "buildings",
+            "roof",
+            "house"
+          ]
+        },
+        {
+          "name": "road",
+          "color": [
+            128,
+            128,
+            128
+          ],
+          "aliases": []
+        },
+        {
+          "name": "tree",
+          "color": [
+            0,
+            128,
+            0
+          ],
+          "aliases": [
+            "trees"
+          ]
+        },
+        {
+          "name": "low vegetation",
+          "color": [
+            128,
+            255,
+            128
+          ],
+          "aliases": [
+            "grass"
+          ]
+        },
+        {
+          "name": "car",
+          "color": [
+            255,
+            255,
+            0
+          ],
+          "aliases": [
+            "cars",
+            "static car",
+            "moving car"
+          ]
+        },
+        {
+          "name": "human",
+          "color": [
+            255,
+            0,
+            255
+          ],
+          "aliases": [
+            "person",
+            "people",
+            "pedestrian"
+          ]
+        }
+      ]
+    },
+    "udd5": {
+      "config": "configs/test/udd.py",
+      "classes": [
+        {
+          "name": "vegetation",
+          "color": [
+            0,
+            128,
+            0
+          ],
+          "aliases": []
+        },
+        {
+          "name": "building",
+          "color": [
+            255,
+            0,
+            0
+          ],
+          "aliases": [
+            "buildings",
+            "roof",
+            "house"
+          ]
+        },
+        {
+          "name": "road",
+          "color": [
+            128,
+            128,
+            128
+          ],
+          "aliases": []
+        },
+        {
+          "name": "vehicle",
+          "color": [
+            255,
+            255,
+            0
+          ],
+          "aliases": [
+            "car",
+            "cars",
+            "vehicles"
+          ]
+        },
+        {
+          "name": "background",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "aliases": [
+            "clutter"
+          ]
+        }
+      ]
+    },
+    "vdd": {
+      "config": "configs/test/vdd.py",
+      "classes": [
+        {
+          "name": "background",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "aliases": []
+        },
+        {
+          "name": "facade",
+          "color": [
+            255,
+            128,
+            0
+          ],
+          "aliases": [
+            "building facade"
+          ]
+        },
+        {
+          "name": "road",
+          "color": [
+            128,
+            128,
+            128
+          ],
+          "aliases": []
+        },
+        {
+          "name": "vegetation",
+          "color": [
+            0,
+            128,
+            0
+          ],
+          "aliases": []
+        },
+        {
+          "name": "vehicle",
+          "color": [
+            255,
+            255,
+            0
+          ],
+          "aliases": [
+            "car",
+            "cars",
+            "vehicles"
+          ]
+        },
+        {
+          "name": "roof,rooftop,building top",
+          "color": [
+            255,
+            0,
+            0
+          ],
+          "aliases": []
+        },
+        {
+          "name": "water",
+          "color": [
+            0,
+            0,
+            255
+          ],
+          "aliases": [
+            "river",
+            "lake"
+          ]
+        }
+      ]
+    },
+    "openearthmap": {
+      "config": "configs/test/openearthmap.py",
+      "classes": [
+        {
+          "name": "background",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "aliases": []
+        },
+        {
+          "name": "bareland",
+          "color": [
+            139,
+            69,
+            19
+          ],
+          "aliases": [
+            "bare land",
+            "bare soil",
+            "barren"
+          ]
+        },
+        {
+          "name": "grass",
+          "color": [
+            128,
+            255,
+            128
+          ],
+          "aliases": []
+        },
+        {
+          "name": "paved surface",
+          "color": [
+            128,
+            128,
+            128
+          ],
+          "aliases": [
+            "pavement",
+            "paved area"
+          ]
+        },
+        {
+          "name": "road",
+          "color": [
+            128,
+            128,
+            128
+          ],
+          "aliases": [
+            "highway",
+            "footpath",
+            "roads"
+          ]
+        },
+        {
+          "name": "tree",
+          "color": [
+            0,
+            128,
+            0
+          ],
+          "aliases": [
+            "trees",
+            "forest"
+          ]
+        },
+        {
+          "name": "water",
+          "color": [
+            0,
+            0,
+            255
+          ],
+          "aliases": [
+            "river",
+            "lake"
+          ]
+        },
+        {
+          "name": "cropland",
+          "color": [
+            192,
+            192,
+            0
+          ],
+          "aliases": [
+            "agricultural",
+            "agriculture",
+            "farmland"
+          ]
+        },
+        {
+          "name": "building",
+          "color": [
+            255,
+            0,
+            0
+          ],
+          "aliases": [
+            "buildings",
+            "roof",
+            "house"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "record_type": "single_run",
+  "eval_id": "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_72184af1",
+  "status": "completed",
+  "role": "evaluation",
+  "experiment": {
+    "run_id": "frozen_remoteclip_eval-2b801f1f",
+    "name": "frozen_remoteclip",
+    "method_id": "reca_sam3",
+    "method_name": "ReCA-SAM3",
+    "variant_id": "frozen_remoteclip",
+    "implementation_id": "reca-sam3-paper-ablation-v1",
+    "kind": "ablation",
+    "seed": 42,
+    "factors": {
+      "directional_fusion": false,
+      "present_class_weight": 0.8,
+      "reference_distill_weight": 0.5,
+      "num_blocks": 2,
+      "share_window_weights_across_scales": true,
+      "cross_class_mode": "all",
+      "intra_class_enabled": true,
+      "window_scales": "36,24,12",
+      "use_remoteclip_guidance": true,
+      "image_encoder": "frozen",
+      "text_encoder": "frozen"
+    }
+  },
+  "training": {
+    "regime": "supervised_adaptation",
+    "dataset": "dlrsd",
+    "split": "train",
+    "protocol_id": "dlrsd_ovrsisbench_official_train_v1"
+  },
+  "checkpoint": {
+    "path": "../../../../../../frozen_remoteclip/seed_42/train/best.pth",
+    "step": 3000,
+    "sha256": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea",
+    "selection": {
+      "dataset": "loveda",
+      "split": "val",
+      "metric": "semantic.miou",
+      "mode": "max",
+      "value": 0.42746400495239634,
+      "is_best": true
+    }
+  },
+  "evaluation": {
+    "dataset": "openearthmap",
+    "split": "val",
+    "data_version": "official-zenodo7223446-wo-xbd-val384-v1",
+    "sample_list_sha256": "e9583e5303bf22e4ecb67dfab80e69d7e130052795c2128d30805473657898a8",
+    "expected_samples": 384,
+    "evaluated_samples": 384,
+    "is_full": true,
+    "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "class_names": [
+      "background",
+      "bareland",
+      "grass",
+      "paved surface",
+      "road,highway",
+      "tree",
+      "water",
+      "cropland,agricultural",
+      "building,roof,house"
+    ],
+    "metric_class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "ignore_index": 255,
+    "include_background": true,
+    "absent_class_policy": "iou_union_positive_acc_target_positive",
+    "geometry": {
+      "input_hw": [
+        1008,
+        1008
+      ],
+      "keep_ratio": false
+    },
+    "background_prob_threshold": 0.0,
+    "postprocess": {
+      "prediction_prob_threshold": 0.0
+    },
+    "tta": {
+      "enabled": false,
+      "views": [
+        "none"
+      ]
+    }
+  },
+  "metrics": {
+    "unit": "fraction",
+    "miou": 0.407127290131308,
+    "macc": 0.5323226889063444,
+    "pixel_acc": 0.6344572781535333,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "background",
+        "iou": 0.12259750815069316,
+        "accuracy": 0.14036608965072384,
+        "intersection": 39822.0,
+        "union": 324819.0,
+        "target_pixels": 283701.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "bareland",
+        "iou": 0.04570764941968193,
+        "accuracy": 0.08811826338014248,
+        "intersection": 38334.0,
+        "union": 838678.0,
+        "target_pixels": 435029.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "grass",
+        "iou": 0.43426970036466583,
+        "accuracy": 0.7324149735446741,
+        "intersection": 4789085.0,
+        "union": 11027905.0,
+        "target_pixels": 6538759.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "paved surface",
+        "iou": 0.28379509165609135,
+        "accuracy": 0.3608907310420213,
+        "intersection": 2303170.0,
+        "union": 8115609.0,
+        "target_pixels": 6381904.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "road,highway",
+        "iou": 0.3649972110716469,
+        "accuracy": 0.4941709341186021,
+        "intersection": 1144490.0,
+        "union": 3135613.0,
+        "target_pixels": 2315980.0
+      },
+      {
+        "class_id": 5,
+        "class_name": "tree",
+        "iou": 0.5797892231804445,
+        "accuracy": 0.682347822561278,
+        "intersection": 3938049.0,
+        "union": 6792208.0,
+        "target_pixels": 5771322.0
+      },
+      {
+        "class_id": 6,
+        "class_name": "water",
+        "iou": 0.7292224693129851,
+        "accuracy": 0.839547441852222,
+        "intersection": 615824.0,
+        "union": 844494.0,
+        "target_pixels": 733519.0
+      },
+      {
+        "class_id": 7,
+        "class_name": "cropland,agricultural",
+        "iou": 0.43955786031477095,
+        "accuracy": 0.496543241745735,
+        "intersection": 1773503.0,
+        "union": 4034743.0,
+        "target_pixels": 3571699.0
+      },
+      {
+        "class_id": 8,
+        "class_name": "building,roof,house",
+        "iou": 0.6642088977107924,
+        "accuracy": 0.9565047022617018,
+        "intersection": 5565502.0,
+        "union": 8379144.0,
+        "target_pixels": 5818583.0
+      }
+    ],
+    "extra": {
+      "valid_iou_classes": 9,
+      "valid_acc_classes": 9,
+      "semantic.groups.landcover8.miou": 0.44269351287888487,
+      "semantic.groups.landcover8.valid_iou_classes": 8,
+      "semantic.groups.landcover8.macc": 0.5813172638132971,
+      "semantic.groups.landcover8.valid_acc_classes": 8
+    }
+  },
+  "efficiency": null,
+  "provenance": {
+    "source": "native",
+    "git_commit": null,
+    "git_dirty": null,
+    "git_untracked_code": null,
+    "config_path": "../../../../../../frozen_remoteclip/seed_42/train/config.json",
+    "config_fingerprint": "30594ea3b0c1a9546415ce5f623c67cbde11d5f72a52eafb2b5688bc4808d8c3",
+    "attempt_id": "fba95a6bf203",
+    "resume_from_step": null
+  }
+}

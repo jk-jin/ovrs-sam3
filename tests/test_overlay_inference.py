@@ -48,14 +48,15 @@ class TestOverlayContract(unittest.TestCase):
             batch = types.SimpleNamespace(raw_images_original=[image],raw_images=[Image.new("RGB",(1008,1008))])
             self.assertEqual(manager._extract_overlay_image(batch,0).size,(4,2))
 
-    def test_eight_class_orders_match_existing_protocols(self):
+    def test_registered_class_orders_match_existing_protocols(self):
         spec = overlay.load_spec()
-        self.assertEqual(set(spec["datasets"]), {"dlrsd","isaid","loveda","potsdam","vaihingen","uavid","udd5","vdd"})
+        self.assertEqual(set(spec["datasets"]), {"dlrsd","isaid","loveda","potsdam","vaihingen","uavid","udd5","vdd","openearthmap"})
         for name, profile in spec["datasets"].items():
             cfg, _ = config.build_effective_config(REPO_ROOT / profile["config"])
             declared = cfg["val_dataloader"]["dataset"]["classes"]
-            self.assertEqual([x["name"] for x in profile["classes"]], declared)
-            self.assertEqual(overlay.class_mapping(name, declared), dict(enumerate(range(len(declared)))))
+            with self.subTest(dataset=name):
+                self.assertEqual(len(profile["classes"]), len(declared))
+                self.assertEqual(overlay.class_mapping(name, declared), dict(enumerate(range(len(declared)))))
 
     def test_isaid_foreground_is_not_shifted_twice(self):
         cfg, _ = config.build_effective_config(REPO_ROOT / "configs/test/isaid_15_ignbg.py")

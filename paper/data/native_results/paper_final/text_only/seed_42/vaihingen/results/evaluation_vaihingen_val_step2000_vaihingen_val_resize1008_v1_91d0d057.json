@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "record_type": "single_run",
+  "eval_id": "evaluation_vaihingen_val_step2000_vaihingen_val_resize1008_v1_91d0d057",
+  "status": "completed",
+  "role": "evaluation",
+  "experiment": {
+    "run_id": "text_only_eval-915d95ab",
+    "name": "text_only",
+    "method_id": "reca_sam3",
+    "method_name": "ReCA-SAM3",
+    "variant_id": "text_only",
+    "implementation_id": "reca-sam3-paper-ablation-v1",
+    "kind": "ablation",
+    "seed": 42,
+    "factors": {
+      "directional_fusion": false,
+      "present_class_weight": 0.8,
+      "reference_distill_weight": 0.5,
+      "num_blocks": 2,
+      "share_window_weights_across_scales": true,
+      "cross_class_mode": "all",
+      "intra_class_enabled": true,
+      "window_scales": "36,24,12",
+      "use_remoteclip_guidance": true,
+      "image_encoder": "frozen",
+      "text_encoder": "attention"
+    }
+  },
+  "training": {
+    "regime": "supervised_adaptation",
+    "dataset": "dlrsd",
+    "split": "train",
+    "protocol_id": "dlrsd_ovrsisbench_official_train_v1"
+  },
+  "checkpoint": {
+    "path": "../../../../../../text_only/seed_42/train/best.pth",
+    "step": 2000,
+    "sha256": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d",
+    "selection": {
+      "dataset": "loveda",
+      "split": "val",
+      "metric": "semantic.miou",
+      "mode": "max",
+      "value": 0.4579193032980962,
+      "is_best": true
+    }
+  },
+  "evaluation": {
+    "dataset": "vaihingen",
+    "split": "val",
+    "data_version": "prepared-v1",
+    "sample_list_sha256": "a003386592da63482fdf8451de01d39bc94c859b39334c867ea879fab2ff2849",
+    "expected_samples": 398,
+    "evaluated_samples": 398,
+    "is_full": true,
+    "protocol_id": "vaihingen_val_resize1008_v1",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "class_names": [
+      "road,pavement",
+      "building",
+      "grass",
+      "tree",
+      "car",
+      "clutter"
+    ],
+    "metric_class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ignore_index": 255,
+    "include_background": true,
+    "absent_class_policy": "iou_union_positive_acc_target_positive",
+    "geometry": {
+      "input_hw": [
+        1008,
+        1008
+      ],
+      "keep_ratio": false
+    },
+    "background_prob_threshold": 0.0,
+    "postprocess": {
+      "prediction_prob_threshold": 0.0
+    },
+    "tta": {
+      "enabled": false,
+      "views": [
+        "none"
+      ]
+    }
+  },
+  "metrics": {
+    "unit": "fraction",
+    "miou": 0.6693787492174087,
+    "macc": 0.7708544430111655,
+    "pixel_acc": 0.8596052978999649,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "road,pavement",
+        "iou": 0.7984750578675243,
+        "accuracy": 0.9072126518828717,
+        "intersection": 7549410.0,
+        "union": 9454785.0,
+        "target_pixels": 8321544.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "building",
+        "iou": 0.8758124929963744,
+        "accuracy": 0.9571030294971522,
+        "intersection": 7557788.0,
+        "union": 8629459.0,
+        "target_pixels": 7896525.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "grass",
+        "iou": 0.5713897580245213,
+        "accuracy": 0.6249938182698412,
+        "intersection": 4082049.0,
+        "union": 7144071.0,
+        "target_pixels": 6531343.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "tree",
+        "iou": 0.7498771897971741,
+        "accuracy": 0.934909245800642,
+        "intersection": 6286111.0,
+        "union": 8382854.0,
+        "target_pixels": 6723766.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "car",
+        "iou": 0.7191930191489423,
+        "accuracy": 0.8858290487291669,
+        "intersection": 249647.0,
+        "union": 347121.0,
+        "target_pixels": 281823.0
+      },
+      {
+        "class_id": 5,
+        "class_name": "clutter",
+        "iou": 0.3015249774699157,
+        "accuracy": 0.31507886388731937,
+        "intersection": 85318.0,
+        "union": 282955.0,
+        "target_pixels": 270783.0
+      }
+    ],
+    "extra": {
+      "valid_iou_classes": 6,
+      "valid_acc_classes": 6
+    }
+  },
+  "efficiency": null,
+  "provenance": {
+    "source": "native",
+    "git_commit": null,
+    "git_dirty": null,
+    "git_untracked_code": null,
+    "config_path": "../../../../../../text_only/seed_42/train/config.json",
+    "config_fingerprint": "db7e793d2cb6429aadcba7617c5d3707e8f9f2fe6cc15ec0645ce49e5ba303d9",
+    "attempt_id": "7dc73dcc4daa",
+    "resume_from_step": null
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "record_type": "single_run",
+  "eval_id": "evaluation_loveda_val_step1000_loveda_7class_resize1008_v1_71be64e7",
+  "status": "completed",
+  "role": "evaluation",
+  "experiment": {
+    "run_id": "no_remoteclip_guidance_eval-c354ff33",
+    "name": "no_remoteclip_guidance",
+    "method_id": "reca_sam3",
+    "method_name": "ReCA-SAM3",
+    "variant_id": "no_remoteclip_guidance",
+    "implementation_id": "reca-sam3-paper-ablation-v1",
+    "kind": "ablation",
+    "seed": 42,
+    "factors": {
+      "directional_fusion": false,
+      "present_class_weight": 0.8,
+      "reference_distill_weight": 0.5,
+      "num_blocks": 2,
+      "share_window_weights_across_scales": true,
+      "cross_class_mode": "all",
+      "intra_class_enabled": true,
+      "window_scales": "36,24,12",
+      "use_remoteclip_guidance": false,
+      "image_encoder": "frozen",
+      "text_encoder": "frozen"
+    }
+  },
+  "training": {
+    "regime": "supervised_adaptation",
+    "dataset": "dlrsd",
+    "split": "train",
+    "protocol_id": "dlrsd_ovrsisbench_official_train_v1"
+  },
+  "checkpoint": {
+    "path": "../../../../../../no_remoteclip_guidance/seed_42/train/best.pth",
+    "step": 1000,
+    "sha256": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1",
+    "selection": {
+      "dataset": "loveda",
+      "split": "val",
+      "metric": "semantic.miou",
+      "mode": "max",
+      "value": 0.4114925503243893,
+      "is_best": true
+    }
+  },
+  "evaluation": {
+    "dataset": "loveda",
+    "split": "val",
+    "data_version": "prepared-v1",
+    "sample_list_sha256": "81066a544e21fd4f3e6d2afc85a0d4aff59994ccfe823bd06d9329282e31fec4",
+    "expected_samples": 1669,
+    "evaluated_samples": 1669,
+    "is_full": true,
+    "protocol_id": "loveda_7class_resize1008_v1",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "class_names": [
+      "background",
+      "building",
+      "road",
+      "water",
+      "barren",
+      "forest",
+      "agricultural"
+    ],
+    "metric_class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "ignore_index": 255,
+    "include_background": true,
+    "absent_class_policy": "iou_union_positive_acc_target_positive",
+    "geometry": {
+      "input_hw": [
+        1008,
+        1008
+      ],
+      "keep_ratio": false
+    },
+    "background_prob_threshold": 0.0,
+    "postprocess": {
+      "prediction_prob_threshold": 0.5
+    },
+    "tta": {
+      "enabled": false,
+      "views": [
+        "none"
+      ]
+    }
+  },
+  "metrics": {
+    "unit": "fraction",
+    "miou": 0.4115030574286386,
+    "macc": 0.6049089663614012,
+    "pixel_acc": 0.5527365188033094,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "background",
+        "iou": 0.30588332514329525,
+        "accuracy": 0.41656343281604014,
+        "intersection": 20273235.0,
+        "union": 66277673.0,
+        "target_pixels": 48667822.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "building",
+        "iou": 0.5119815523968342,
+        "accuracy": 0.8551797134813798,
+        "intersection": 8309777.0,
+        "union": 16230618.0,
+        "target_pixels": 9716995.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "road",
+        "iou": 0.5461479560655235,
+        "accuracy": 0.7003778972586369,
+        "intersection": 4410059.0,
+        "union": 8074843.0,
+        "target_pixels": 6296685.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "water",
+        "iou": 0.5651369188338341,
+        "accuracy": 0.6606090897928726,
+        "intersection": 10426931.0,
+        "union": 18450274.0,
+        "target_pixels": 15783814.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "barren",
+        "iou": 0.15868107045067523,
+        "accuracy": 0.5373214323645741,
+        "intersection": 3161962.0,
+        "union": 19926523.0,
+        "target_pixels": 5884675.0
+      },
+      {
+        "class_id": 5,
+        "class_name": "forest",
+        "iou": 0.3539681951003027,
+        "accuracy": 0.4571594692793281,
+        "intersection": 4543094.0,
+        "union": 12834752.0,
+        "target_pixels": 9937657.0
+      },
+      {
+        "class_id": 6,
+        "class_name": "agricultural",
+        "iou": 0.4387223840100055,
+        "accuracy": 0.6071517295369779,
+        "intersection": 23393816.0,
+        "union": 53322595.0,
+        "target_pixels": 38530428.0
+      }
+    ],
+    "extra": {
+      "valid_iou_classes": 7,
+      "valid_acc_classes": 7
+    }
+  },
+  "efficiency": null,
+  "provenance": {
+    "source": "native",
+    "git_commit": null,
+    "git_dirty": null,
+    "git_untracked_code": null,
+    "config_path": "../../../../../../no_remoteclip_guidance/seed_42/train/config.json",
+    "config_fingerprint": "ab279a6718c6651072558a040888b487de577dda6e63a317cf241b18ac0bdddb",
+    "attempt_id": "6e3fab4e1a4c",
+    "resume_from_step": null
+  }
+}

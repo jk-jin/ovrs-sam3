@@ -84,6 +84,7 @@ def evaluation_config(source, target, work):
     cfg["runtime"]["work_dir"] = str(work)
     cfg["model"]["eval_mode"] = True
     cfg["logging"]["wandb"]["mode"] = "offline"
+    cfg["visualization"]["enabled"] = False
     return finalize_config(cfg)
 
 
