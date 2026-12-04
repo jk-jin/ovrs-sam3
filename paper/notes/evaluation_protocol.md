@@ -59,4 +59,4 @@ Figure 1–3 使用用户上传的五组 Potsdam 无 GT 可视化中的一个主
 
 用户提供五条路径的原始性能汇总，保存在 data/performance/loveda_summary.json，600 次测量、七提示。测试设备由用户确认为 NVIDIA GeForce RTX 4080 系列、自动混合精度；测试期间仅运行性能测试推理进程。具体型号后缀、AMP dtype 与完整逐变体 JSON 未提供，不据 nvidia-smi 的 CUDA 显示推断 PyTorch 运行时版本。已确认字段与缺失项在 provenance.json 登记。
 
-正式延迟使用文本缓存预热后的逐图完整推理，包含 RemoteCLIP 图像编码和 score embedding；两个原始基线不构建 RemoteCLIP。无类内／无类间路径直接移除 Full 的相应模块，weights_source 为 full_ablation，属于计时消融，不与独立训练精度消融混淆。显存采用峰值 allocated 而非 reserved，单位为十进制 GB；Trainable 按 requires_grad 张量统计。
+正式延迟使用文本缓存预热后的逐图完整推理，包含 RemoteCLIP 图像编码和 score embedding；两个原始基线不构建 RemoteCLIP。无类内／无类间路径直接移除 Full 的相应模块，weights_source 为 full_ablation，属于计时消融，不与独立训练精度消融混淆。FPS 使用同一汇总中的 fps 字段（与未舍入平均延迟的倒数一致），展示一位小数并对最大值加粗。显存采用峰值 allocated 而非 reserved，单位为十进制 GB；Trainable 按 requires_grad 张量统计。

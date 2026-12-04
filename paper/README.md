@@ -22,7 +22,7 @@
 | figures/loveda_per_class.tex | 两方法 LoveDA 七类分组柱状图，mIoU 在图注报告 |
 | tables/ablation_core.tex | 单栏；Full 与六个单因素变体 |
 | tables/ablation_freeze.tex | 单栏；RemoteCLIP 图像／文本微调四组合；共同微调复用 Full |
-| tables/efficiency.tex | 五条推理路径的参数量、平均延迟与峰值显存；使用用户提供的真实性能汇总 |
+| tables/efficiency.tex | 五条推理路径的参数量、平均延迟、FPS 与峰值显存；使用用户提供的真实性能汇总 |
 
 ```bash
 python tools/collect_experiments.py paper/data/native_results/paper_final --output paper/generated/data/results_long.csv

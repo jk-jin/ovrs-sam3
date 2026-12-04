@@ -173,7 +173,7 @@ def displayed_number(cell):
     return (Decimal(match[1]), Decimal(match[2]) if match[2] else None) if match else None
 
 
-def format_and_bold(rows, lower_is_better=False):
+def format_and_bold(rows, lower_is_better=False, maximize_columns=()):
     result=[]
     for row in rows:
         if isinstance(row,str):
@@ -191,7 +191,7 @@ def format_and_bold(rows, lower_is_better=False):
     for col in range(width):
         selected=[(r,displayed_number(r[col])) for r in result if isinstance(r,list) and col<len(r) and displayed_number(r[col])]
         if not selected:continue
-        best=(min if lower_is_better else max)(n[0] for _,n in selected)
+        best=(min if lower_is_better and col not in maximize_columns else max)(n[0] for _,n in selected)
         for row,n in selected:
             if n[0]==best:row[col]=r'\textbf{'+row[col]+'}'
     return result
@@ -269,8 +269,9 @@ def measurement(selection, native, row_id, field, missing):
 
 
 def table(caption,label,columns,rows,align,wide=False,note=''):
-    rows=format_and_bold(rows,lower_is_better=label=='tab:efficiency')
-    note += (' Bold: column minimum.' if label=='tab:efficiency' else ' Bold: column best; displayed ties are retained.')
+    rows=format_and_bold(rows,lower_is_better=label=='tab:efficiency',
+                         maximize_columns=(4,) if label=='tab:efficiency' else ())
+    note += (' Bold: lowest cost or highest FPS.' if label=='tab:efficiency' else ' Bold: column best; displayed ties are retained.')
     env='table*' if wide else 'table'
     align=align.replace('p{','L{')
     content=[f'\\begin{{{env}}}'+('[!tbp]' if wide else '[!htbp]'),r'\centering',f'\\caption{{{caption}}}',f'\\label{{{label}}}',r'\footnotesize',(r'\setlength{\tabcolsep}{0.75pt}' if label in {'tab:ablation_core','tab:ablation_freeze'} else r'\setlength{\tabcolsep}{2pt}'),f'\\begin{{tabularx}}{{\\linewidth}}{{{align}}}',r'\toprule',' & '.join(columns)+r'\\',r'\midrule']
@@ -549,15 +550,16 @@ def build(args):
         values = [(str(summary[variant][field]) if summary is not None else
                    measurement(spec.get('efficiency_selection',{}).get(variant,{}).get(field),native,
                                'cost_' + variant,field,missing))
-                  for field in ['total_parameters_m','trainable_parameters_m','time_ms','peak_memory_gb']]
+                  for field in ['total_parameters_m','trainable_parameters_m','time_ms','fps','peak_memory_gb']]
         body.append([latex(row['name']).replace('×',r'$\times$')] + values)
     outputs['efficiency.tex'] = table(
         'Computational cost on LoveDA with seven prompts.', 'tab:efficiency',
         ['Method',r'\shortstack{Total\\(M)}',r'\shortstack{Trainable\\(M)}',
-         r'\shortstack{Latency\\(ms)}',r'\shortstack{Peak\\memory\\(GB)}'],body,
-        r'@{}L{0.36\linewidth}*{4}{C}@{}',False,
+         r'\shortstack{Latency\\(ms)}','FPS',r'\shortstack{Peak\\memory\\(GB)}'],body,
+        r'@{}L{0.32\linewidth}*{5}{C}@{}',False,
         r'M: million parameters. Trainable counts \texttt{requires\_grad} tensors. '
-        'Latency: mean over 600 predictions with cached text features.')
+        'Latency: mean over 600 predictions with cached text features. '
+        'FPS: predictions per second, computed from unrounded mean latency.')
     report = dict(draft=args.draft,literature_records=len(lit),native_records=len(native),
                   missing_cells=missing,protocol_locked=spec['protocol_locked'],
                   generated_tables=list(outputs), generated_figures=['loveda_per_class'],

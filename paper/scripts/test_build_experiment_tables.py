@@ -187,6 +187,14 @@ class RendererBoundaries(unittest.TestCase):
             efficiency=(args.output/'efficiency.tex').read_text()
             for value in ('187.2','248.7','211.0','216.4','218.9','102.8'):
                 self.assertIn(value,efficiency)
+            self.assertIn(' & FPS & ',efficiency)
+            expected_fps=[r'\textbf{5.3}', '4.0', '4.7', '4.6', '4.6']
+            data_rows=[line for line in efficiency.splitlines() if line.startswith(('SAM 3 ', 'ReCA-SAM3 ')) or line.startswith('ReCA-SAM3 &')]
+            self.assertEqual(len(data_rows),5)
+            for line,fps in zip(data_rows,expected_fps):
+                cells=line.removesuffix(r'\\').split(' & ')
+                self.assertEqual(len(cells),6)
+                self.assertEqual(cells[4],fps)
             args.draft=False
             m.build(args)
         audit=json.loads((paper/'data/comparison_audit_20261124.json').read_text())

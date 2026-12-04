@@ -55,6 +55,6 @@
 ## 本轮图表主张与证据
 
 - LoveDA 柱状图：七类 IoU 和 mIoU 直接复用 Full／Semantic-only 的正式 native 选择器；零起点，两方法顺序固定，不从显示值重算均值。
-- 性能表：五条路径的原始数字逐项保存在 data/performance/loveda_summary.json；用户确认 RTX 4080 系列 GPU、AMP、测试时仅一个推理进程。未推断具体型号后缀、运行时 CUDA 或 AMP dtype。
+- 性能表：五条路径的原始数字逐项保存在 data/performance/loveda_summary.json；Table V 已包含 FPS，直接读取原始汇总、一位小数展示且最大值加粗；用户确认 RTX 4080 系列 GPU、AMP、测试时仅一个推理进程。未推断具体型号后缀、运行时 CUDA 或 AMP dtype。
 - Full 的 12.0% 延迟下降只相对项目内 Semantic+Instance 基线、当前七提示设置，不宣称快于外部方法。无类内／类间路径仅用于计时。
 - 五维自审：数据来源可追溯；图表和正文使用同一口径；方法和训练结果不改动；统计与环境缺失如实记录；矢量图及整篇编译目检结果记录于 source_snapshot.json。

@@ -170,7 +170,7 @@
       "generator": "../scripts/build_experiment_tables.py",
       "source_sha256": "2fb702223bef6225b0d5790dd5ddcfd03529d0547915a8a54f6b12491cfcecba",
       "pdf_sha256": "8e9bd35259f7b1eee33f28d4e7822b1b4854ec53033537734343b7d885431f1e",
-      "generator_sha256": "45491f6df9f8255c21e398f035b7bc5bad99509e1d1062703aa4cf3a05adcb93",
+      "generator_sha256": "354e4e78d5f03e860d610bb9fe5701ccbd1a092a370485e045505dbe22571468",
       "width_inches": 7.1,
       "height_inches": 2.35,
       "categories": 7,

@@ -534,7 +534,15 @@
     "gpu": "NVIDIA GeForce RTX 4080 series",
     "precision": "AMP",
     "full_ablation_weights": true,
-    "new_gpu_run_performed": false
+    "new_gpu_run_performed": false,
+    "display_metrics": [
+      "total_parameters_m",
+      "trainable_parameters_m",
+      "time_ms",
+      "fps",
+      "peak_memory_gb"
+    ],
+    "fps_display": "one decimal; use original fps from summary, maximum bold"
   },
   "loveda_per_class_display": {
     "kind": "grouped bar chart",

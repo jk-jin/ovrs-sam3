@@ -44,6 +44,6 @@ GFMR、ConceptBank、PRS-Seg 不纳入比较或正文引用；VLex-SAM3、Concep
 
 ## 当前本地填表记录与显示
 
-本地成绩使用data/native_results/paper_final中的83份完整正式评测记录（seed42），源JSON与SHA256清单原样保留，导入与协议/权重/类别IoU复核见data/native_results/import_audit.json。Semantic-only使用原始SAM3 checkpoint，各训练变体在所有域使用同一checkpoint。两张消融表以四域mIoU等权Avg.替代Trainable列。成绩列最大值加粗，效率列最小值加粗；显示到一位小数后并列的值全部保留粗体。原始数值不改写，均值使用舍入前数值。效率数据来自用户提供的五变体实测汇总，不从精度评测日志估算；来源与已确认环境记录在 data/performance/provenance.json。
+本地成绩使用data/native_results/paper_final中的83份完整正式评测记录（seed42），源JSON与SHA256清单原样保留，导入与协议/权重/类别IoU复核见data/native_results/import_audit.json。Semantic-only使用原始SAM3 checkpoint，各训练变体在所有域使用同一checkpoint。两张消融表以四域mIoU等权Avg.替代Trainable列。成绩列及 FPS 列最大值加粗，参数量、延迟和显存列最小值加粗；显示到一位小数后并列的值全部保留粗体。原始数值不改写，均值使用舍入前数值。效率数据来自用户提供的五变体实测汇总，不从精度评测日志估算；来源与已确认环境记录在 data/performance/provenance.json。
 
 主表固定以Full作为倒数第二行，Semantic-only (Baseline)作为末行；两行连续展示，不在两者之间插入训练属性组标题。消融固定使用LoveDA、Potsdam、OpenEarthMap、UDD5四域；UDD在论文中写作UDD5。
