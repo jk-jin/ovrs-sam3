@@ -1,7 +1,7 @@
 % Generated from paper/data; do not hand-edit numeric cells.
 \begin{table}[!htbp]
 \centering
-\caption{Computational cost under a common evaluation setup.}
+\caption{Computational cost on LoveDA with seven prompts.}
 \label{tab:efficiency}
 \footnotesize
 \setlength{\tabcolsep}{2pt}
@@ -9,14 +9,15 @@
 \toprule
 Method & \shortstack{Total\\(M)} & \shortstack{Trainable\\(M)} & \shortstack{Latency\\(ms)} & \shortstack{Peak\\memory\\(GB)}\\
 \midrule
-SAM 3 Semantic-only & -- & -- & -- & --\\
-ReCA-SAM3 & -- & -- & -- & --\\
-ReCA-SAM3 (single scale) & -- & -- & -- & --\\
-ReCA-SAM3 (unshared) & -- & -- & -- & --\\
+SAM 3 Semantic-only & \textbf{827.6} & \textbf{0.0} & \textbf{187.2} & \textbf{5.0}\\
+SAM 3 Semantic+Instance & 840.5 & \textbf{0.0} & 248.7 & 5.1\\
+ReCA-SAM3 w/o intra-class & 1259.8 & 101.8 & 211.0 & 7.0\\
+ReCA-SAM3 w/o inter-class & 1260.1 & 102.0 & 216.4 & 7.0\\
+ReCA-SAM3 & 1260.8 & 102.8 & 218.9 & 7.0\\
 \bottomrule
 \end{tabularx}
 \par\vspace{3pt}
 \begin{minipage}{\linewidth}
-\footnotesize M: million parameters. --: not reported. Bold: column minimum.
+\footnotesize M: million parameters. Trainable counts \texttt{requires\_grad} tensors. Latency: mean over 600 predictions with cached text features. Bold: column minimum.
 \end{minipage}
 \end{table}

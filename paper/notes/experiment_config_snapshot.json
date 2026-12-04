@@ -518,5 +518,28 @@
     "Potsdam",
     "OpenEarthMap",
     "UDD5"
-  ]
+  ],
+  "performance_measurement": {
+    "source": "paper/data/performance/loveda_summary.json",
+    "provenance": "paper/data/performance/provenance.json",
+    "variants": [
+      "semantic_only",
+      "semantic_instance",
+      "no_intra",
+      "no_inter",
+      "full"
+    ],
+    "num_prompts": 7,
+    "num_measurements": 600,
+    "gpu": "NVIDIA GeForce RTX 4080 series",
+    "precision": "AMP",
+    "full_ablation_weights": true,
+    "new_gpu_run_performed": false
+  },
+  "loveda_per_class_display": {
+    "kind": "grouped bar chart",
+    "source": "same native selectors as main tables",
+    "zero_baseline": true,
+    "raw_data": "paper/figures/loveda_per_class.json"
+  }
 }

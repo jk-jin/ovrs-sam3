@@ -1475,16 +1475,20 @@
       "name": "SAM 3 Semantic-only"
     },
     {
+      "row_id": "semantic_instance",
+      "name": "SAM 3 Semantic+Instance"
+    },
+    {
+      "row_id": "no_intra",
+      "name": "ReCA-SAM3 w/o intra-class"
+    },
+    {
+      "row_id": "no_inter",
+      "name": "ReCA-SAM3 w/o inter-class"
+    },
+    {
       "row_id": "full",
       "name": "ReCA-SAM3"
-    },
-    {
-      "row_id": "single_scale",
-      "name": "ReCA-SAM3 (single scale)"
-    },
-    {
-      "row_id": "unshared_windows",
-      "name": "ReCA-SAM3 (unshared)"
     }
   ],
   "protocol_locked": true,
@@ -1672,5 +1676,6 @@
     "bold_best": true,
     "tie_policy": "all ties at displayed precision",
     "ablation_summary": "Equal mean of LoveDA, Potsdam, OpenEarthMap and UDD5; within seed before seed aggregation"
-  }
+  },
+  "efficiency_summary": "performance/loveda_summary.json"
 }

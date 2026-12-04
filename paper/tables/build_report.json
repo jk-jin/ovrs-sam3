@@ -108,97 +108,20 @@
       "dataset": "main_segearth8.tex",
       "metric": "avg8",
       "reason": "incomplete_eight_dataset_results"
-    },
-    {
-      "row": "cost_semantic_only",
-      "metric": "total_parameters_m",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_semantic_only",
-      "metric": "trainable_parameters_m",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_semantic_only",
-      "metric": "time_ms",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_semantic_only",
-      "metric": "peak_memory_gb",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_full",
-      "metric": "total_parameters_m",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_full",
-      "metric": "trainable_parameters_m",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_full",
-      "metric": "time_ms",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_full",
-      "metric": "peak_memory_gb",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_single_scale",
-      "metric": "total_parameters_m",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_single_scale",
-      "metric": "trainable_parameters_m",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_single_scale",
-      "metric": "time_ms",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_single_scale",
-      "metric": "peak_memory_gb",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_unshared_windows",
-      "metric": "total_parameters_m",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_unshared_windows",
-      "metric": "trainable_parameters_m",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_unshared_windows",
-      "metric": "time_ms",
-      "reason": "planned_measurement"
-    },
-    {
-      "row": "cost_unshared_windows",
-      "metric": "peak_memory_gb",
-      "reason": "planned_measurement"
     }
   ],
   "protocol_locked": true,
   "generated_tables": [
     "main_rskt8.tex",
     "main_segearth8.tex",
-    "loveda_per_class.tex",
     "ablation_core.tex",
     "ablation_freeze.tex",
     "efficiency.tex"
   ],
+  "generated_figures": [
+    "loveda_per_class"
+  ],
+  "efficiency_source": "performance/loveda_summary.json",
   "selected_literature_ids": [
     "active_proc_reproduction_isaid",
     "active_proc_reproduction_loveda",

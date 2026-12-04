@@ -1,0 +1,72 @@
+{
+  "class_names": [
+    "background",
+    "building",
+    "road",
+    "water",
+    "barren",
+    "forest",
+    "agricultural"
+  ],
+  "metric": "IoU (%)",
+  "y_limits": [
+    0,
+    80
+  ],
+  "series": [
+    {
+      "variant": "semantic_only",
+      "name": "SAM 3 Semantic-only",
+      "values": [
+        36.1838020975998,
+        47.863526369704545,
+        49.92087030799097,
+        36.18364643067843,
+        22.60258704460739,
+        27.278085776708632,
+        26.523189576945473
+      ],
+      "miou": 35.22224394346217,
+      "native_selection": {
+        "eval_ids": [
+          "evaluation_loveda_val_step0_loveda_7class_resize1008_v1_73b8ae32"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+        },
+        "eval_protocol_id": "loveda_7class_resize1008_v1",
+        "eval_split": "val"
+      }
+    },
+    {
+      "variant": "full",
+      "name": "ReCA-SAM3",
+      "values": [
+        43.32715739998792,
+        61.3973110698918,
+        53.84897879064907,
+        69.27543146808738,
+        30.812143069743804,
+        44.05546718099627,
+        54.68133541785709
+      ],
+      "miou": 51.05683205674475,
+      "native_selection": {
+        "eval_ids": [
+          "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_02100fe6"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+        },
+        "eval_protocol_id": "loveda_7class_resize1008_v1",
+        "eval_split": "val"
+      }
+    }
+  ]
+}

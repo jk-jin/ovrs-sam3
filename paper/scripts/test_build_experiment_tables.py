@@ -24,6 +24,26 @@ def current_native(paper):
         p=Path(d)/'native.csv';native_csv(paper,p);return m.read_native(p)
 
 class RendererBoundaries(unittest.TestCase):
+    def test_performance_summary_preserves_user_precision_and_rejects_inconsistent_records(self):
+        import copy
+        paper=Path(__file__).resolve().parents[1]
+        path=paper/'data/performance/loveda_summary.json'
+        records=m.read_performance_summary(path)
+        self.assertEqual(set(records), {'semantic_only','semantic_instance','no_intra','no_inter','full'})
+        self.assertEqual(records['full']['time_ms'], 218.87517621119818)
+        self.assertEqual(records['full']['trainable_parameters_m'], 102.831638)
+        self.assertEqual(records['no_inter']['weights_source'],'full_ablation')
+        original=json.loads(path.read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            invalid=Path(tmp)/'summary.json'
+            bad_rows=[original+[original[0]], copy.deepcopy(original), copy.deepcopy(original), copy.deepcopy(original)]
+            bad_rows[1][0]['fps']=1000
+            bad_rows[2][0]['num_prompts']=8
+            bad_rows[3][0]['peak_memory_gb']=-1
+            for rows in bad_rows:
+                invalid.write_text(json.dumps(rows))
+                with self.assertRaises(m.DataError):m.read_performance_summary(invalid)
+
     def test_approved_reported_value_preserves_protocol_limit(self):
         record=dict(dataset='LoveDA',method_id='cat',method_variant='isaid',metric='miou',protocol_status='unresolved',value='25.11',unit='percent')
         row=dict(row_id='cat',method_id='cat',variant_id='isaid',panel='reference',literature_record_ids={'LoveDA':'reported'})
@@ -129,7 +149,7 @@ class RendererBoundaries(unittest.TestCase):
                                  native=Path(d)/'native.csv',output=Path(d)/'tables',draft=True)
             native_csv(paper,args.native)
             m.build(args)
-            expected={'main_rskt8.tex','main_segearth8.tex','loveda_per_class.tex',
+            expected={'main_rskt8.tex','main_segearth8.tex',
                       'ablation_core.tex','ablation_freeze.tex','efficiency.tex'}
             self.assertEqual({p.name for p in args.output.glob('*.tex')},expected)
             for p in args.output.glob('*.tex'):
@@ -155,12 +175,20 @@ class RendererBoundaries(unittest.TestCase):
             self.assertIn('Unshared multiscale windows',core)
             self.assertIn('Strict prompt self-interaction',core)
             self.assertNotIn('shifted',core.lower())
-            per_class=(args.output/'loveda_per_class.tex').read_text()
-            self.assertIn('Background',per_class)
-            self.assertIn('Agricultural',per_class)
-            self.assertIn('mIoU',per_class)
+            chart=json.loads((args.output.parent/'figures/loveda_per_class.json').read_text())
+            self.assertEqual(chart['class_names'], ['background','building','road','water','barren','forest','agricultural'])
+            self.assertEqual([r['variant'] for r in chart['series']], ['semantic_only','full'])
+            self.assertEqual(chart['y_limits'], [0,80])
+            self.assertEqual(len(chart['series'][0]['values']),7)
+            self.assertTrue((args.output.parent/'figures/loveda_per_class.pdf').read_bytes().startswith(b'%PDF-'))
+            for row in chart['series']:
+                original=next(r for r in json.loads(args.spec.read_text())['main_rows'] if r['row_id']==row['variant'])
+                self.assertEqual(row['native_selection'],original['native_selection']['LoveDA'])
+            efficiency=(args.output/'efficiency.tex').read_text()
+            for value in ('187.2','248.7','211.0','216.4','218.9','102.8'):
+                self.assertIn(value,efficiency)
             args.draft=False
-            with self.assertRaises(m.DataError):m.build(args)
+            m.build(args)
         audit=json.loads((paper/'data/comparison_audit_20261124.json').read_text())
         config=json.loads((paper/'data/table_spec.json').read_text())
         selected={rid for r in config['main_rows'] for rid in r.get('literature_record_ids',{}).values()}
@@ -293,8 +321,10 @@ class RendererBoundaries(unittest.TestCase):
         self.assertEqual(len(config['freeze_rows']),4)
         self.assertEqual(len(config['ablation_rows']),7)
         chapter=(paper/'sections/experiments.tex').read_text()
-        for name in ('main_rskt8','main_segearth8','loveda_per_class','ablation_core','ablation_freeze','efficiency'):
+        for name in ('main_rskt8','main_segearth8','ablation_core','ablation_freeze','efficiency'):
             self.assertIn('\\input{tables/'+name+'}',chapter)
+        self.assertIn('\\input{figures/loveda_per_class}',chapter)
+        self.assertNotIn('tab:loveda_per_class',chapter)
         self.assertNotIn('tab:dataset_protocol',chapter)
         self.assertNotIn('2e-6',chapter)
         self.assertNotIn('四个完整块',chapter)

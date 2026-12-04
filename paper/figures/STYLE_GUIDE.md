@@ -328,6 +328,10 @@ latexmk -xelatex -halt-on-error -file-line-error -outdir=build main.tex
 
 后续新增风格规则优先修改本文件；图目录 README 维护文件索引和当前结构定义，避免在多个文档中各写一套相互矛盾的颜色、边距或叠框标准。
 
-### Figure 4 定性图网格
+### 定性图网格
 
 当前采用8行×9列：Input、Ground truth、五个外部方法、SAM 3 Semantic-only、ReCA-SAM3。所有图片采用180×180显示单元，非方形图片直接拉伸、不裁剪；列间距8，删除列时同步收紧画布宽度。GT和预测沿用服务器真实overlay及透明度0.4。
+
+## 15. 定量数据图
+
+定量图从正式结果选择器或已登记实测数据生成，使用 Matplotlib 等标准绘图库导出矢量 PDF；数据 JSON／CSV 与生成脚本即其可编辑来源，不要求复制成 draw.io。横向比较的柱状图数值轴从零开始，不截断以放大差异。LoveDA 七类采用跨双栏分组竖柱，每类两柱，基线灰色、Full 蓝色，柱顶一位小数；mIoU 在图注说明，不作为第八个语义类别。保持白底、英文标注、轻网格和可读字体，无重复大标题。figures 清单维护架构图，data_figures 清单维护定量图。

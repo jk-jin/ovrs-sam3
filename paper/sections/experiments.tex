@@ -24,8 +24,8 @@ Semantic-only 使用原始 SAM 3 预训练权重，直接输出语义概率，�
 训练组优先采用 DLRSD 单源设置，其他训练数据在表中列明。文献成绩直接采用所引来源的报告值，转引及第三方复现的数据来源在表注中集中说明。
 
 \subsection{LoveDA 逐类分析}
-\input{tables/loveda_per_class}
-表~\ref{tab:loveda_per_class} 比较原始 SAM 3 Semantic-only 基线与完整模型在 LoveDA 上的逐类 IoU，用于分析不同语义类别的分割表现。
+\input{figures/loveda_per_class}
+图~\ref{fig:loveda_per_class} 比较原始 SAM 3 Semantic-only 基线与完整模型在 LoveDA 上的七类 IoU。完整模型在各类别上均取得提升，Water 和 Agricultural 类别的改善较为明显；对应 mIoU 从 35.2\% 提高至 51.1\%。
 
 \subsection{核心结构与监督消融}
 \input{tables/ablation_core}
@@ -41,7 +41,9 @@ Semantic-only 使用原始 SAM 3 预训练权重，直接输出语义概率，�
 
 \subsection{计算开销与定性分析}
 \input{tables/efficiency}
-表~\ref{tab:efficiency} 比较原始 SAM 3 Semantic-only 基线、完整模型、单尺度变体和独立权重变体的参数量、端到端推理时间及峰值显存。各方法在相同硬件、精度、输入尺寸与提示集合下测量完整推理流程，不包含训练教师分支。
+表~\ref{tab:efficiency} 比较原始 SAM 3 Semantic-only、语义--实例双分支基线、移除类内注意力、移除类间注意力及完整模型。性能测试在 NVIDIA GeForce RTX 4080 系列 GPU 上以自动混合精度运行，使用相同的 LoveDA 七提示集合。各变体顺序独立运行，平均延迟由 600 次预测统计；固定文本特征预编码并缓存，图像编码、特征融合与后处理逐图执行，不包含磁盘读取、模型加载及训练教师分支。后三个变体均保留 RemoteCLIP 图像编码与 score embedding。
+
+完整模型的平均延迟为 218.9\,ms，相比双分支基线的 248.7\,ms 降低约 12.0\%，但总参数量和峰值显存更高。移除类内或类间注意力后，平均延迟分别为 211.0\,ms 和 216.4\,ms，表明在当前提示规模下聚合带来的边际开销较小。两种注意力移除路径复用完整模型权重，仅用于计算开销测量，不替代重新训练后的精度消融。Trainable 按性能脚本中标记为可求梯度的参数张量统计。
 
 \input{figures/qualitative_comparison}
 图~\ref{fig:qualitative_comparison} 展示八个目标数据集的定性比较，每个数据集选取一张图像。各列依次给出输入、真实标签以及五个外部方法、原始 SAM 3 Semantic-only 基线和 ReCA-SAM3 的预测叠加图。同一行使用相同输入和类别配色，所有图像统一拉伸为相同大小的正方形进行展示，不裁剪；iSAID 采用含背景的十六类显示协议。

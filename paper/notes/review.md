@@ -7,7 +7,7 @@
 | 主表文献值 | data/literature_results.csv 与 data/comparison_audit_20261124.json；引用来源，不代表本地复现 |
 | 两套八域比较与平均分 | comparison_policy.md：RSKT 表含 DLRSD、iSAID 15-IgnBG；SegEarth 表含 OpenEarthMap、iSAID 16-BG；两表均有 Full 与唯一的 Semantic-only 基线，八项齐全才计算等权 Avg.，多种子在 seed 内先平均 |
 | OpenEarthMap 文献补录 | 11 个数值逐格匹配已选论文版本及表格，PDF 指纹与既有来源相同；RSGPNet 原文未报告该数据集，保留 --，不拼接第三方复现值；来源及页码见 literature_fill_audit.md |
-| 本地权重与结果复用 | data/native_results/paper_final的83份正式记录及import_audit.json；seed42、完整样本数、每变体同一checkpoint、同协议同样本清单，以及逐类IoU与mIoU一致性均已核验。两张主表、逐类及消融复用同一选择器；仅效率无测量保持 -- |
+| 本地权重与结果复用 | data/native_results/paper_final的83份正式记录及import_audit.json；seed42、完整样本数、每变体同一checkpoint、同协议同样本清单，以及逐类IoU与mIoU一致性均已核验。两张主表、逐类图及精度消融复用同一选择器；效率表另用用户提供的五变体实测摘要 |
 | 当前模型与配置 | notes/experiment_config_snapshot.json、notes/source_snapshot.json；当前默认值不称实测最优值 |
 | 聚合正文与公式 | models/aggregation_attention.py 与 models/feature_aggregation.py：两个完整块、语义仅引导 Q/K、条件特征提供 V、块内共享三尺度普通窗口与三个标量 Softmax 融合 |
 | SDF 与推理正文 | models/semantic_detail_fusion.py、models/adapters/semantic_adapter.py 与 engine/evaluator.py：单方向双支路、全配置类别前向、直接类别索引和数据集独立阈值 |
@@ -46,8 +46,15 @@
 
 ## 真实成绩与表格样式
 
-83份完整单种子正式评测记录原样导入，来源SHA256保留。主表、LoveDA逐类及两张消融表已填数；消融末列改为四域Avg.。所有成绩与费用显示一位小数，成绩列最大值/费用列最小值加粗，并列显示最优同时标注。生成器边界检查通过；整篇XeLaTeX编译11页，目检第7页两张主表和第10页消融/效率表无越界，iSAID协议列保持独立。没有效率测量，没有填入估算的开销，没有多种子方差或本地重跑外部模型成绩。
+83份完整单种子正式评测记录原样导入，来源SHA256保留。主表和两张精度消融表已填数，LoveDA逐类值已转为分组柱状图；消融末列改为四域Avg.。所有成绩与费用显示一位小数，成绩列最大值/费用列最小值加粗，并列显示最优同时标注。生成器边界检查通过；整篇XeLaTeX编译11页，目检第7页两张主表、第8页消融表及第9页柱状图/效率表无越界，iSAID协议列保持独立。已补入用户提供的五条推理路径性能实测，不填入估算开销；没有多种子方差或本地重跑外部模型成绩。
 
-五维自审：贡献主张不扩展；正文统计口径已改为实际seed42；结果原件与选择器可追溯；效率和多种子仍属缺失证据；模型结构与训练设置未改动。
+五维自审：贡献主张不扩展；正文统计口径已改为实际seed42；结果原件与选择器可追溯；性能原始逐图 JSON 与多种子仍未齐备；模型结构与训练设置未改动。
 
-本次表格更新：服务器83份完整正式结果已重新导入并校验。Semantic-only为唯一本地基线，主表末两行固定Full、Baseline。消融改为LoveDA/Potsdam/OpenEarthMap/UDD5，Full四域Avg.为56.8；两套八域主表Avg.分别为66.1与58.4。20项边界检查通过，正文11页，目检第7页主表及第10页消融表无越界。外部文献成绩保持原报告，效率仍未测。
+本次表格更新：服务器83份完整正式结果已重新导入并校验。Semantic-only为唯一本地基线，主表末两行固定Full、Baseline。消融改为LoveDA/Potsdam/OpenEarthMap/UDD5，Full四域Avg.为56.8；两套八域主表Avg.分别为66.1与58.4。21项边界检查通过，正文11页，目检第7页主表、第8页消融表、第9页柱状图/效率表及第10页定性图无越界。外部文献成绩保持原报告，性能表另按用户提供的汇总登记。
+
+## 本轮图表主张与证据
+
+- LoveDA 柱状图：七类 IoU 和 mIoU 直接复用 Full／Semantic-only 的正式 native 选择器；零起点，两方法顺序固定，不从显示值重算均值。
+- 性能表：五条路径的原始数字逐项保存在 data/performance/loveda_summary.json；用户确认 RTX 4080 系列 GPU、AMP、测试时仅一个推理进程。未推断具体型号后缀、运行时 CUDA 或 AMP dtype。
+- Full 的 12.0% 延迟下降只相对项目内 Semantic+Instance 基线、当前七提示设置，不宣称快于外部方法。无类内／类间路径仅用于计时。
+- 五维自审：数据来源可追溯；图表和正文使用同一口径；方法和训练结果不改动；统计与环境缺失如实记录；矢量图及整篇编译目检结果记录于 source_snapshot.json。

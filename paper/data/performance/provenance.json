@@ -1,0 +1,36 @@
+{
+  "source": "User-provided benchmark summary in this conversation; numerical values transcribed without rounding",
+  "recorded_date": "2026-12-04",
+  "dataset": "LoveDA",
+  "num_prompts": 7,
+  "num_measurements_per_variant": 600,
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 4080 series",
+    "full_gpu_name": "Not supplied: nvidia-smi output truncates the suffix",
+    "precision": "Automatic mixed precision (AMP)",
+    "amp_dtype": null,
+    "exclusive_inference": "User confirmed only the benchmark process executed GPU inference during performance measurement"
+  },
+  "protocol": {
+    "input_hw": [
+      1008,
+      1008
+    ],
+    "remoteclip_input_hw": [
+      504,
+      504
+    ],
+    "text_features": "Encoded once and cached; image encoding and score embedding execute per image",
+    "latency": "Warm-cache complete image-to-label inference; excludes image file I/O and model loading",
+    "peak_memory": "peak_memory_gb: CUDA max_memory_allocated, decimal GB",
+    "trainable_parameters": "Reported benchmark tensor count: sum(p.numel() for p in model.parameters() if p.requires_grad); not the count of elements with nonzero gradients",
+    "attention_ablation_weights": "Full checkpoint with the selected attention module removed; timing-only, not retrained accuracy ablations"
+  },
+  "not_supplied": [
+    "Full per-variant benchmark JSON files",
+    "Checkpoint SHA256 bindings for this benchmark",
+    "PyTorch and runtime CUDA versions",
+    "Exact AMP dtype"
+  ],
+  "source_script": "utils/performance_benchmark.py"
+}

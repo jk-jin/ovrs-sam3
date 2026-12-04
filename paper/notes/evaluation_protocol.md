@@ -6,7 +6,7 @@
 
 DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域评测。LoveDA 七类验证用于 checkpoint 选择，是开发域。其余 iSAID、Potsdam、Vaihingen、UAVid、UDD5、VDD 及 OpenEarthMap 为目标域。消融展示 LoveDA、Potsdam、OpenEarthMap、UDD5；LoveDA 不作为独立目标域证据。
 
-每个变体在相同预算内按 LoveDA 七类 mIoU 选一份权重，用于该种子的全部域及不同表格。主模型只训练一次，在主表、核心消融、图文微调与逐类表中复用同一选择。禁止逐目标数据集挑最佳 checkpoint。
+每个变体在相同预算内按 LoveDA 七类 mIoU 选一份权重，用于该种子的全部域及不同表格。主模型只训练一次，在主表、核心消融、图文微调与逐类图中复用同一选择。禁止逐目标数据集挑最佳 checkpoint。
 
 ## 十个训练变体
 
@@ -27,7 +27,7 @@ DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域
 
 首轮按当前默认 seed 42 开展；正式多种子集合仍需预先锁定，各变体使用相同集合。单种子不写标准差，多种子使用样本标准差。现已登记服务器paper_final的83份seed42完整正式评测记录，原件与校验清单位于data/native_results/。
 
-## 唯一的 Semantic-only 基线
+## 精度比较中的 Semantic-only 基线
 
 仅保留 `semantic_only`，使用原始 SAM 3 权重，training-free、step 0，直接输出原始语义概率。已有文献行继续作为原设置参考，不自动安排其本地训练。
 
@@ -37,7 +37,7 @@ DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域
 
 ## 表格与溯源
 
-六张表均在实验章节引用。两张主表分别采用 RSKT 八域协议（DLRSD，iSAID 十五类）与 SegEarth 八域协议（384 张非 xBD OpenEarthMap，iSAID 十六类），均包含 Full 与唯一的Semantic-only基线。每表 Avg. 为八项 mIoU 的等权平均，缺项为 --；前表包含 DLRSD 源域，不视为纯目标域平均。多种子先计算各 seed 的八域平均，再汇总均值和样本标准差。核心结构表7行，图文组合表4行，共10个不同训练变体；效率表包括Semantic-only基线、Full、单尺度、独立权重。LoveDA逐类表只使用本地两方法的相同评测选择。
+五张表与 LoveDA 逐类柱状图均在实验章节引用。两张主表分别采用 RSKT 八域协议（DLRSD，iSAID 十五类）与 SegEarth 八域协议（384 张非 xBD OpenEarthMap，iSAID 十六类），均包含 Full 与唯一的Semantic-only基线。每表 Avg. 为八项 mIoU 的等权平均，缺项为 --；前表包含 DLRSD 源域，不视为纯目标域平均。多种子先计算各 seed 的八域平均，再汇总均值和样本标准差。核心结构表7行，图文组合表4行，共10个不同训练变体；效率表包括 Semantic-only、Semantic+Instance、无类内注意力、无类间注意力和 Full；不改变精度主表的唯一基线。LoveDA 逐类柱状图使用本地两方法的相同评测选择。
 
 正式填数要求实际 eval_id、seed、checkpoint SHA-256、数据划分与协议，且评测完整。文献与本地分区，不混算综合平均；原报告来源不改写。效率统一设备、精度、输入、提示数量、批量、预热、同步和缓存条件，在相同推理条件下实际测量。缺失值为 --，不是0。
 
@@ -54,3 +54,9 @@ OpenEarthMap 本地入口为 configs/test/openearthmap.py，protocol ID 为 open
 Figure 1–3 使用用户上传的五组 Potsdam 无 GT 可视化中的一个主样例及两张输入叠片背景；文件与参数指纹见 figures/assets/potsdam/manifest.json。建筑类 ID 1 对应提示 ID 2；学生／教师的逐类与逐提示 PNG 相同，概率共享 0–1 色标，模板 0–3 共享原始余弦范围。它们仅用于结构图，不作为新的评测分数或其他方法的复现证据。原始实例数据缺失，按用户确认使用矢量示意。
 
 当前导入的 UAVid 为1020张测试图像，VDD为40张测试图像；协议ID分别为uavid_7class_merged_car_test_resize1008_v2与vdd_test_resize1008_v2。消融Avg.固定对LoveDA、Potsdam、OpenEarthMap、UDD5四项未舍入mIoU等权平均。
+
+## 五变体性能实测
+
+用户提供五条路径的原始性能汇总，保存在 data/performance/loveda_summary.json，600 次测量、七提示。测试设备由用户确认为 NVIDIA GeForce RTX 4080 系列、自动混合精度；测试期间仅运行性能测试推理进程。具体型号后缀、AMP dtype 与完整逐变体 JSON 未提供，不据 nvidia-smi 的 CUDA 显示推断 PyTorch 运行时版本。已确认字段与缺失项在 provenance.json 登记。
+
+正式延迟使用文本缓存预热后的逐图完整推理，包含 RemoteCLIP 图像编码和 score embedding；两个原始基线不构建 RemoteCLIP。无类内／无类间路径直接移除 Full 的相应模块，weights_source 为 full_ablation，属于计时消融，不与独立训练精度消融混淆。显存采用峰值 allocated 而非 reserved，单位为十进制 GB；Trainable 按 requires_grad 张量统计。

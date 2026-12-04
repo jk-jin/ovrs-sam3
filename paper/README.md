@@ -1,6 +1,6 @@
 # ReCA-SAM3 论文工作区
 
-正文暂用中文，图表、表题和表注用英文。图注只解释核心机制，表注集中说明数据来源及必要标记；外部评测细节不在论文中展开。表格源数据由 data/table_spec.json 与 scripts/build_experiment_tables.py 管理；本地未测量的成绩与开销为 --。
+正文暂用中文，图表、表题和表注用英文。图注只解释核心机制，表注集中说明数据来源及必要标记；外部评测细节不在论文中展开。表格源数据由 data/table_spec.json 与 scripts/build_experiment_tables.py 管理；本地未测量的成绩与开销为 --。LoveDA 性能数据保留在 data/performance/loveda_summary.json，来源与统计口径见 data/performance/provenance.json。
 
 ## 阅读入口
 
@@ -13,18 +13,19 @@
 | [scripts/README.md](scripts/README.md) | 真实评测选择器、生成命令与证据字段 |
 | [notes/review.md](notes/review.md) | 当前主张与证据、验收标准 |
 
-## 六张实验表
+## 实验图表
 
 | 表格 | 内容 |
 | --- | --- |
 | tables/main_rskt8.tex | RSKT 八域协议：DLRSD＋其余七域，iSAID 十五类；训练方法、Full 和唯一的Semantic-only基线，含 Avg. |
 | tables/main_segearth8.tex | SegEarth 八域协议：OpenEarthMap＋其余七域，iSAID 十六类；免训练方法、唯一的Semantic-only基线及 Full，含 Avg. |
-| tables/loveda_per_class.tex | 本地两方法的 LoveDA 七类 IoU 与 mIoU |
+| figures/loveda_per_class.tex | 两方法 LoveDA 七类分组柱状图，mIoU 在图注报告 |
 | tables/ablation_core.tex | 单栏；Full 与六个单因素变体 |
 | tables/ablation_freeze.tex | 单栏；RemoteCLIP 图像／文本微调四组合；共同微调复用 Full |
-| tables/efficiency.tex | 唯一的Semantic-only基线、Full、单尺度及独立权重的参数与推理开销 |
+| tables/efficiency.tex | 五条推理路径的参数量、平均延迟与峰值显存；使用用户提供的真实性能汇总 |
 
 ```bash
+python tools/collect_experiments.py paper/data/native_results/paper_final --output paper/generated/data/results_long.csv
 python paper/scripts/test_build_experiment_tables.py
 python paper/scripts/build_experiment_tables.py --draft
 cd paper
@@ -44,3 +45,5 @@ latexmk -xelatex -halt-on-error -file-line-error -outdir=build main.tex
 - references.bib 保持 Zotero 自动导出；references_extra.bib 保存人工补充。未引用条目不会进入参考文献。
 
 消融与iSAID双协议入口已实现，运行方式见 ../docs/experiment_suites.md。正文、公式和图注已对齐当前两个完整聚合块、固定语义 Q/K 引导、共享三尺度普通窗口及单方向 SDF。方法的非公式说明暂用中文；公式与符号说明保持英文。overview 是已确认的白底三板块、浅色内部功能组与灰色蒸馏栏视觉基准；五处图像／响应已替换为同一 Potsdam 主样例的真实输出，RGB 使用三图叠片、RemoteCLIP 使用四模板叠片。动机图也使用本项目的实际响应作信息流示意，实例位置按用户确认保留矢量示意；Figure 3 展示相同模板图，张量示意保持不变。素材来源与绑定见 figures/assets/potsdam/manifest.json。动机图已按同一风格更新为代价聚合、响应融合、提示／响应适配及本文特征聚合四子图，纳入 ProC-SAM3 与 ROSE-SAM3；聚合图采用连续单图，重点展示 64 模板相似度与卷积生成 score embedding，以及其在单块内指导类间／类内 Q/K、条件特征提供 V 的关系；三尺度细节保留在 overview；独立 SDF 图已删除。后续新增或重绘统一遵循 [绘图规范](figures/STYLE_GUIDE.md)，文件索引与当前图示定义见 [figures/README.md](figures/README.md)。定性对比图已下载八个目标数据集的指定样本，包含五种外部方法、唯一的Semantic-only基线及Full的真实overlay，并已接入正文；剩余工作见 notes/manuscript_status.md，哈希及检查见 notes/source_snapshot.json。
+
+LoveDA 逐类柱状图由表格生成器从现有正式 native 选择器生成，PDF、数据 JSON 与 LaTeX 图注同步更新；不再生成逐类表。其余五张表保持各自用途，效率表自动编号为 Table V。性能原始值不舍入保存，展示为一位小数。柱状图使用 Matplotlib 矢量 PDF，不依赖 draw.io。

@@ -6,6 +6,8 @@ import csv
 import json
 import re
 import statistics
+import math
+import hashlib
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 
@@ -280,6 +282,86 @@ def table(caption,label,columns,rows,align,wide=False,note=''):
     content.append(f'\\end{{{env}}}')
     return '\n'.join(content)+'\n'
 
+
+def read_performance_summary(path):
+    """Read separately supplied timing records, never treating them as mIoU runs."""
+    rows = json.loads(path.read_text())
+    records = {}
+    for row in rows:
+        variant = row['variant']
+        if variant in records:
+            raise DataError('Duplicate performance variant: ' + variant)
+        for key in ('total_parameters_m', 'trainable_parameters_m', 'time_ms', 'fps',
+                    'peak_memory_gb', 'num_prompts', 'num_measurements'):
+            if number(row.get(key), 10**15) is None:
+                raise DataError('Missing performance field: ' + key)
+        if row['time_ms'] <= 0 or row['num_measurements'] <= 0 or row['num_prompts'] <= 0:
+            raise DataError('Performance latency/counts must be positive')
+        if row['trainable_parameters_m'] > row['total_parameters_m']:
+            raise DataError('Trainable parameters exceed total parameters')
+        if not math.isclose(row['fps'], 1000 / row['time_ms'], rel_tol=1e-6):
+            raise DataError('Performance FPS/latency mismatch')
+        records[variant] = row
+    if len({(r['num_prompts'], r['num_measurements']) for r in rows}) != 1:
+        raise DataError('Performance rows must use the same prompt and measurement counts')
+    return records
+
+
+def plot_loveda(series, class_names, output):
+    """Write a vector grouped bar chart from the selected unrounded class IoUs."""
+    import matplotlib
+    matplotlib.use('Agg')
+    from matplotlib import pyplot as plt
+    from matplotlib.ticker import MultipleLocator
+    output.mkdir(parents=True, exist_ok=True)
+    data = dict(class_names=class_names, metric='IoU (%)', y_limits=[0, 80], series=series)
+    (output / 'loveda_per_class.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
+    with plt.rc_context({'font.family':'serif', 'font.serif':['STIXGeneral','DejaVu Serif'],
+                         'font.size':9, 'pdf.fonttype':42, 'ps.fonttype':42,
+                         'axes.linewidth':0.65, 'xtick.major.width':0.65, 'ytick.major.width':0.65}):
+        figure, axis = plt.subplots(figsize=(7.1, 2.35))
+        figure.subplots_adjust(left=.065, right=.993, bottom=.18, top=.85)
+        width = .34
+        for index, row in enumerate(series):
+            positions = [x + (index - .5) * width for x in range(len(class_names))]
+            bars = axis.bar(positions, row['values'], width, label=row['name'],
+                            color=['#AEB8C2','#4B7EA6'][index], edgecolor='white', linewidth=.4)
+            axis.bar_label(bars, labels=[f'{v:.1f}' for v in row['values']], padding=2, fontsize=8.5)
+        axis.set_xticks(range(len(class_names)), [name.title() for name in class_names])
+        axis.set_xlim(-.6, len(class_names)-.4)
+        axis.set_ylim(0, 80)
+        axis.yaxis.set_major_locator(MultipleLocator(20))
+        axis.set_ylabel('IoU (%)', fontweight='bold')
+        axis.set_axisbelow(True)
+        axis.grid(axis='y', color='#E4E8EC', linewidth=.5)
+        axis.spines[['top','right']].set_visible(False)
+        axis.tick_params(axis='x', length=0, pad=7)
+        axis.legend(loc='lower center', bbox_to_anchor=(.5,1.01), ncol=2, frameon=False,
+                    handlelength=1.4, columnspacing=2)
+        figure.savefig(output / 'loveda_per_class.pdf', metadata={'Creator':'ReCA-SAM3 paper renderer',
+                       'CreationDate':None, 'ModDate':None})
+        plt.close(figure)
+    baseline, full = series
+    caption = (r'Per-class IoU on LoveDA. The corresponding mIoU is '
+               f"{baseline['miou']:.1f}\\% for SAM 3 Semantic-only and {full['miou']:.1f}\\% for ReCA-SAM3.")
+    (output / 'loveda_per_class.tex').write_text(
+        '% Generated from the same native result selectors as the comparison tables.\n'
+        '\\begin{figure*}[!tbp]\n\\centering\n'
+        '\\includegraphics[width=\\textwidth]{figures/loveda_per_class.pdf}\n'
+        f'\\caption{{{caption}}}\n\\label{{fig:loveda_per_class}}\n\\end{{figure*}}\n')
+    manifest_path = output / 'figure_manifest.json'
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text())
+        record = dict(name='loveda_per_class', kind='grouped_bar_chart', source='loveda_per_class.json',
+                      pdf='loveda_per_class.pdf', generator='../scripts/build_experiment_tables.py',
+                      source_sha256=hashlib.sha256((output/'loveda_per_class.json').read_bytes()).hexdigest(),
+                      pdf_sha256=hashlib.sha256((output/'loveda_per_class.pdf').read_bytes()).hexdigest(),
+                      generator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                      width_inches=7.1, height_inches=2.35, categories=7, series=2, vector=True)
+        manifest['data_figures'] = [r for r in manifest.get('data_figures', [])
+                                    if r['name'] != 'loveda_per_class'] + [record]
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n')
+
 def validate_shared_selections(spec):
     """One preselected checkpoint per variant/seed, shared across tables/domains."""
     selected = {}
@@ -414,22 +496,19 @@ def build(args):
             layout['caption'], layout['label'], ['Method', layout['data_header']] + headers,
             body, r'@{}L{0.22\linewidth}L{0.09\linewidth}*{9}{C}@{}', True, note)
 
-    body = []
-    for row in (r for r in spec['main_rows'] if r['panel'] == 'native'):
+    chart_series = []
+    for variant in ('semantic_only', 'full'):
+        row = registry[variant]
         selector = row.get('native_selection', {}).get('LoveDA')
         metrics = ['iou.' + name for name in spec['per_class_names']] + ['miou']
         if selector:
-            values = [native_value(selector,native,row,'LoveDA',spec,metric)[0] for metric in metrics]
+            values = [native_value(selector,native,row,'LoveDA',spec,metric)[1] for metric in metrics]
         else:
-            values = ['--'] * len(metrics)
+            values = [None] * len(metrics)
             missing.extend(dict(row=row['row_id'],dataset='LoveDA',metric=metric,reason='planned_or_not_reported')
                            for metric in metrics)
-        body.append([latex(row['label']).replace('×',r'$\times$')] + values)
-    outputs['loveda_per_class.tex'] = table(
-        r'Per-class IoU and mIoU on LoveDA (\%).', 'tab:loveda_per_class',
-        ['Method','Background','Building','Road','Water','Barren','Forest','Agricultural','mIoU'],
-        body,r'@{}L{0.25\linewidth}*{8}{C}@{}',True,
-        '--: not reported.')
+        chart_series.append(dict(variant=variant, name='SAM 3 Semantic-only' if variant=='semantic_only' else 'ReCA-SAM3',
+                                 values=values[:-1], miou=values[-1], native_selection=selector))
 
     for key, filename, label, caption in [
         ('ablation_rows','ablation_core.tex','tab:ablation_core',
@@ -461,21 +540,28 @@ def build(args):
         outputs[filename] = table(caption,label,columns,body,align,False,note)
 
     body = []
+    summary = (read_performance_summary(args.spec.parent / spec['efficiency_summary'])
+               if spec.get('efficiency_summary') else None)
+    if summary is not None and set(summary) != {r['row_id'] for r in spec['efficiency_rows']}:
+        raise DataError('Performance summary variants differ from the selected efficiency rows')
     for row in spec['efficiency_rows']:
         variant = row['row_id']
-        values = [measurement(spec.get('efficiency_selection',{}).get(variant,{}).get(field),native,
-                              'cost_' + variant,field,missing)
+        values = [(str(summary[variant][field]) if summary is not None else
+                   measurement(spec.get('efficiency_selection',{}).get(variant,{}).get(field),native,
+                               'cost_' + variant,field,missing))
                   for field in ['total_parameters_m','trainable_parameters_m','time_ms','peak_memory_gb']]
         body.append([latex(row['name']).replace('×',r'$\times$')] + values)
     outputs['efficiency.tex'] = table(
-        'Computational cost under a common evaluation setup.', 'tab:efficiency',
+        'Computational cost on LoveDA with seven prompts.', 'tab:efficiency',
         ['Method',r'\shortstack{Total\\(M)}',r'\shortstack{Trainable\\(M)}',
          r'\shortstack{Latency\\(ms)}',r'\shortstack{Peak\\memory\\(GB)}'],body,
         r'@{}L{0.36\linewidth}*{4}{C}@{}',False,
-        'M: million parameters. --: not reported.')
+        r'M: million parameters. Trainable counts \texttt{requires\_grad} tensors. '
+        'Latency: mean over 600 predictions with cached text features.')
     report = dict(draft=args.draft,literature_records=len(lit),native_records=len(native),
                   missing_cells=missing,protocol_locked=spec['protocol_locked'],
-                  generated_tables=list(outputs),
+                  generated_tables=list(outputs), generated_figures=['loveda_per_class'],
+                  efficiency_source=spec.get('efficiency_summary'),
                   selected_literature_ids=sorted({rid for row in spec['main_rows'] for rid in row.get('literature_record_ids',{}).values()}),
                   note='Ten planned training variants and one original SAM3 baseline; no synthetic scores.')
     required = {r['row_id'] for r in spec['main_rows'] if r['panel']=='native'}
@@ -486,8 +572,13 @@ def build(args):
     args.output.mkdir(parents=True,exist_ok=True)
     for name, content in outputs.items():
         (args.output/name).write_text('% Generated from paper/data; do not hand-edit numeric cells.\n' + content,encoding='utf-8')
+    old_table = args.output / 'loveda_per_class.tex'
+    if old_table.exists():
+        old_table.unlink()
+    if all(value is not None for row in chart_series for value in row['values']+[row['miou']]):
+        plot_loveda(chart_series, spec['per_class_names'], args.output.parent / 'figures')
     (args.output/'build_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-    print(f'Generated {len(outputs)} tables; literature={len(lit)}, native={len(native)}, missing/blocked={len(missing)}; draft={args.draft}')
+    print(f'Generated {len(outputs)} tables and the LoveDA chart; literature={len(lit)}, native={len(native)}, missing/blocked={len(missing)}; draft={args.draft}')
 
 
 def main():

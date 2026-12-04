@@ -55,4 +55,8 @@ python3 paper/scripts/export_figures.py --force
 
 更新图时同步提交 .drawio、PDF 和清单。定性图已经替换全部占位并加入正文；后续更换样本需同步素材清单、图内绑定及PDF。
 
-Figure 4 的 UAVid 与 VDD 行分别使用更新后测试集样例 `000_seq21_000100_0_1080_0_1280` 和 `034_DJI_10529`；其余六行保留原样。仅保留 Semantic-only 基线列，所有图格继续统一为180×180。
+定性比较图 的 UAVid 与 VDD 行分别使用更新后测试集样例 `000_seq21_000100_0_1080_0_1280` 和 `034_DJI_10529`；其余六行保留原样。仅保留 Semantic-only 基线列，所有图格继续统一为180×180。
+
+## LoveDA 逐类分组柱状图
+
+`loveda_per_class.pdf` 替代原 Table III，在正文中按 Figure 自动编号；两个方法、七个类别，保留柱顶数值，图注报告 mIoU。`loveda_per_class.json` 由同一正式 native 选择器生成，保存完整精度与来源，`.tex` 为图注入口。生成命令为 `python paper/scripts/build_experiment_tables.py --draft`，需要 Matplotlib；该数据图不使用 draw.io，清单项在 `data_figures` 下单独维护。

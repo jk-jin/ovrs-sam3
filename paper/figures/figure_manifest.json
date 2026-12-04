@@ -160,5 +160,22 @@
   },
   "export_format": "pdf",
   "export_command": "python3 paper/scripts/export_figures.py",
-  "renderer": "Vector PDFs generated from the same geometry and explicit text line breaks as the native draw.io sources; sources remain compatible with draw.io Desktop PDF export."
+  "renderer": "Vector PDFs generated from the same geometry and explicit text line breaks as the native draw.io sources; sources remain compatible with draw.io Desktop PDF export.",
+  "data_figures": [
+    {
+      "name": "loveda_per_class",
+      "kind": "grouped_bar_chart",
+      "source": "loveda_per_class.json",
+      "pdf": "loveda_per_class.pdf",
+      "generator": "../scripts/build_experiment_tables.py",
+      "source_sha256": "2fb702223bef6225b0d5790dd5ddcfd03529d0547915a8a54f6b12491cfcecba",
+      "pdf_sha256": "8e9bd35259f7b1eee33f28d4e7822b1b4854ec53033537734343b7d885431f1e",
+      "generator_sha256": "45491f6df9f8255c21e398f035b7bc5bad99509e1d1062703aa4cf3a05adcb93",
+      "width_inches": 7.1,
+      "height_inches": 2.35,
+      "categories": 7,
+      "series": 2,
+      "vector": true
+    }
+  ]
 }
