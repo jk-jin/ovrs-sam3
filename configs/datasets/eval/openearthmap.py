@@ -7,8 +7,8 @@ val_dataloader = dict(
         img_dir="data/datasets/OpenEarthMap/img_dir/val",
         ann_dir="data/datasets/OpenEarthMap/ann_dir/val",
         classes=[
-            'background', 'bareland', 'grass', 'paved surface', 'road,highway',
-            'tree', 'water', 'cropland,agricultural', 'building,roof,house',
+            'background', 'bareland', 'grass', 'paved surface,paved area', 'road,asphalt road',
+            'tree', 'water', 'cultivated field,agricultural', 'building,roof',
         ],
         img_suffix=".tif",
         seg_suffix=".tif",

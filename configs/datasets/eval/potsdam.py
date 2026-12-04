@@ -7,10 +7,10 @@ val_dataloader = dict(
         classes=[
         'road,pavement',
         'building',
-        'grass',
+        'grass,lawn',
         'tree',
         'car',
-        'clutter'
+        'clutter,mixed,scattered'
         ],
         img_suffix=".png",
         seg_suffix=".png",
@@ -19,7 +19,7 @@ val_dataloader = dict(
         background_cfg=dict(
             enabled=True,
             class_id=5,
-            class_name='clutter',
+            class_name='clutter,mixed,scattered',
         ),
     ),
 )

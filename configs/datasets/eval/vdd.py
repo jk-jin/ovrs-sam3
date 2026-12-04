@@ -5,11 +5,11 @@ val_dataloader = dict(
         img_dir="data/datasets/VDD/test/src",
         ann_dir="data/datasets/VDD/test/gt",
         classes=[
-        'background',
+        'background,other',
         'facade',
         'road',
-        'vegetation',
-        'vehicle',
+        'vegetation,tree',
+        'vehicle,car',
         'roof,rooftop,building top',
         'water'
         ],
@@ -20,7 +20,7 @@ val_dataloader = dict(
         background_cfg=dict(
             enabled=True,
             class_id=0,
-            class_name='background',
+            class_name='background,other',
         ),
     ),
 )

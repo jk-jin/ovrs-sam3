@@ -7,7 +7,7 @@ val_dataloader = dict(
         classes=[
         'road,pavement',
         'building',
-        'grass',
+        'grass,low vegetation,yard',
         'tree',
         'car',
         'clutter'

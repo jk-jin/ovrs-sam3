@@ -6,10 +6,10 @@ val_dataloader = dict(
         ann_dir="data/datasets/UDD/UDD5/val/gt",
         classes=[
         'vegetation',
-        'building',
+        'building,house',
         'road',
-        'vehicle',
-        'background'
+        'car',
+        'background,sky,sports field'
         ],
         img_suffix=".JPG",
         seg_suffix=".png",
@@ -18,7 +18,7 @@ val_dataloader = dict(
         background_cfg=dict(
             enabled=True,
             class_id=4,
-            class_name='background',
+            class_name='background,sky,sports field',
         ),
     ),
 )
