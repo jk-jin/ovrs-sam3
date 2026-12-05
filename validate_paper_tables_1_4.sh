@@ -24,7 +24,7 @@ suite['selections'] = [dict(variant=e['variant'], seed=42,
 for entry in suite['baselines']:
     entry['checkpoint'] = 'weights/sam3.pt'
 variants = [e['variant'] for e in suite['experiments'] + suite['baselines']]
-parser = argparse.ArgumentParser(description='All 93 paper validation jobs; resume matching completed results.')
+parser = argparse.ArgumentParser(description='All 66 paper validation jobs; resume matching completed results.')
 parser.add_argument('--check-only', '--dry-run', action='store_true', dest='check_only',
                     help='Check datasets, weights, config identities and existing results; no GPU or outputs.')
 parser.add_argument('--only', nargs='+', choices=variants)
@@ -35,7 +35,7 @@ suite['validation_name'] = m.token(args.validation_name)
 
 print('Checking checkpoints and building the complete validation matrix...', flush=True)
 jobs, pending = m.validation_jobs(suite, args.only)
-if pending or (not args.only and len(jobs) != 93):
+if pending or (not args.only and len(jobs) != 66):
     raise RuntimeError(f'Incomplete validation matrix: {len(jobs)} jobs; pending={pending}')
 seen_datasets = set()
 states = Counter()

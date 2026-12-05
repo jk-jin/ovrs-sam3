@@ -511,8 +511,9 @@ def plot_radar(spec, registry, literature, native, output):
         axis.set_ylim(*radar['radial_limits'])
         axis.set_xticks(angles,['OEM','LoveDA','iSAID','Potsdam','Vaihingen','UAVid','UDD5','VDD'])
         axis.tick_params(axis='x',pad=9)
-        axis.set_yticks([20,40,60,80],['20','40','60','80'],fontsize=6.5,color='#7B838B')
-        axis.set_rlabel_position(22.5)
+        axis.set_yticks([30,40,50,60,70,80],['30','40','50','60','70','80'],
+                       fontsize=6.5,color='#7B838B')
+        axis.set_rlabel_position(15)
         axis.grid(color='#DCE1E5',linewidth=.55)
         axis.spines['polar'].set_color('#CDD4DA')
         for index,row in enumerate(series):
@@ -532,10 +533,15 @@ def plot_radar(spec, registry, literature, native, output):
         figure.legend(*axis.get_legend_handles_labels(),loc='lower center',ncol=2,
                       bbox_to_anchor=(.5,.035),frameon=False,fontsize=7.8,
                       handlelength=2,columnspacing=1.1,labelspacing=.8)
-        figure.text(.5,.005,'mIoU (%) | shared scale: 0-80',ha='center',fontsize=7,color='#5F6770')
+        low, high = radar['radial_limits']
+        if any(not low <= value <= high for row in series for value in row['values']):
+            raise DataError('Radar limits must include every score')
+        figure.text(.5,.005,f'mIoU (%) | truncated shared scale: {low}-{high}',
+                    ha='center',fontsize=7,color='#5F6770')
         figure.savefig(output/'benchmark_radar.pdf',metadata={'CreationDate':None,'ModDate':None})
         plt.close(figure)
-    caption = (r'Eight-benchmark mIoU (\%) with a shared radial scale. Literature scores: '
+    caption = (r'Eight-benchmark mIoU (\%). All radial axes are truncated to 25--80; '
+               r'the center represents 25, not zero. Literature scores: '
                r'SegEarth-OV3~\cite{liSegEarthOV3ExploringSAM2026}, '
                r'ProC-SAM3~\cite{songPromptCalibratedSAM32026}, '
                r'ROSE-SAM3~\cite{songROSESAM3ResponseOrientedPrompt2026}, and '

@@ -56,7 +56,10 @@ class RendererBoundaries(unittest.TestCase):
         config=json.loads((paper/'data/table_spec.json').read_text())
         native=current_native(paper);literature=m.read_literature(paper/'data/literature_results.csv')
         registry={r['row_id']:r for r in config['main_rows']}
-        self.assertEqual(data['radial_limits'],[0,80])
+        self.assertEqual(data['radial_limits'],[25,80])
+        self.assertTrue(all(25 <= value <= 80 for row in data['series'] for value in row['values']))
+        caption=(paper/'figures/benchmark_radar.tex').read_text()
+        self.assertIn('the center represents 25, not zero',caption)
         self.assertEqual(len(data['series']),5)
         for series in data['series']:
             row=registry[series['row_id']]
@@ -305,7 +308,14 @@ class RendererBoundaries(unittest.TestCase):
     def test_ablation_average_uses_all_four_target_datasets(self):
         paper=Path(__file__).resolve().parents[1]
         config=json.loads((paper/'data/table_spec.json').read_text())
-        self.assertEqual(config['ablation_datasets'],['LoveDA','Potsdam','OpenEarthMap','UDD5'])
+        self.assertEqual(config['ablation_datasets'],['LoveDA','Potsdam','Vaihingen','OpenEarthMap'])
+        import runpy
+        suite=runpy.run_path(str(paper.parent/'configs/suites/_paper.py'))['suite']
+        self.assertEqual(suite['dataset_groups']['ablation'],['loveda','potsdam','vaihingen','openearthmap'])
+        export=json.loads((paper/'export_config.json').read_text())
+        self.assertEqual({table['filter']['evaluation.dataset'] for table in export['tables']
+                          if table['name'].startswith('ablation_')},
+                         {'loveda','potsdam','vaihingen','openearthmap'})
         records=current_native(paper)
         for variant,selectors in config['ablation_native_selection'].items():
             row=dict(row_id=variant,method_id='reca_sam3',variant_id=variant,native_selection=selectors)

@@ -699,9 +699,9 @@
       "bold_best": true
     },
     {
-      "name": "ablation_core_udd",
+      "name": "ablation_core_vaihingen",
       "filter": {
-        "evaluation.dataset": "udd"
+        "evaluation.dataset": "vaihingen"
       },
       "rows": [
         {
@@ -765,8 +765,8 @@
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
-      "caption": "Core ablation on udd (percent).",
-      "label": "tab:ablation_core_udd",
+      "caption": "Core ablation on vaihingen (percent).",
+      "label": "tab:ablation_core_vaihingen",
       "bold_best": true
     },
     {
@@ -820,9 +820,9 @@
       "bold_best": true
     },
     {
-      "name": "ablation_freeze_udd",
+      "name": "ablation_freeze_vaihingen",
       "filter": {
-        "evaluation.dataset": "udd"
+        "evaluation.dataset": "vaihingen"
       },
       "rows": [
         {
@@ -865,8 +865,8 @@
       "aggregate_seeds": true,
       "std_ddof": 1,
       "layout": "column",
-      "caption": "Freeze ablation on udd (percent).",
-      "label": "tab:ablation_freeze_udd",
+      "caption": "Freeze ablation on vaihingen (percent).",
+      "label": "tab:ablation_freeze_vaihingen",
       "bold_best": true
     }
   ],

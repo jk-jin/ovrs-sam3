@@ -50,4 +50,4 @@ LoveDA 逐类柱状图由表格生成器从现有正式 native 选择器生成�
 
 ## 最新评测更新
 
-当前表格优先采用 `data/evaluations.csv` 的93条完整seed42记录，选择器和核验见 `data/evaluations_audit.json`。83份历史JSON保持原样；CSV不冒充逐类结果JSON。LoveDA两方法的权重、协议、样本、几何、阈值和三项汇总指标与历史记录一致，逐类图保留实际历史逐类数据及独立来源eval_id。最新Full两套八域Avg.为67.1/60.1，四域消融Avg.为58.7。开篇新增八域雷达图；主表补入AdaSeg v3原报告值，并单列其FLAIR策略训练设置。现有定性图和五变体计时数据保持原样。
+当前表格优先采用 `data/evaluations.csv` 的93条完整seed42记录，选择器和核验见 `data/evaluations_audit.json`。83份历史JSON保持原样；CSV不冒充逐类结果JSON。LoveDA两方法的权重、协议、样本、几何、阈值和三项汇总指标与历史记录一致，逐类图保留实际历史逐类数据及独立来源eval_id。最新Full两套八域Avg.为67.1/60.1，四域消融Avg.为58.3。开篇新增八域雷达图；主表补入AdaSeg v3原报告值，并单列其FLAIR策略训练设置。现有定性图和五变体计时数据保持原样。

@@ -41,5 +41,4 @@ suite = {'root': 'work_dirs/reca_sam3_paper',
                              'udd',
                              'vdd',
                              'openearthmap'],
-                    'ablation': ['loveda', 'potsdam', 'vaihingen', 'uavid',
-                                 'udd', 'vdd', 'openearthmap']}}
+                    'ablation': ['loveda', 'potsdam', 'vaihingen', 'openearthmap']}}

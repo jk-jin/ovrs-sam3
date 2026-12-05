@@ -46,8 +46,8 @@ GFMR、ConceptBank、PRS-Seg 不纳入比较或正文引用；VLex-SAM3、Concep
 
 本地成绩使用data/evaluations.csv的93条最新汇总记录（seed42），data/native_results/paper_final保留83份历史完整评测JSON，源JSON与SHA256清单原样保留，导入与协议/权重/类别IoU复核见data/native_results/import_audit.json。Semantic-only使用原始SAM3 checkpoint，各训练变体在所有域使用同一checkpoint。两张消融表以四域mIoU等权Avg.替代Trainable列。成绩列及 FPS 列最大值加粗，参数量、延迟和显存列最小值加粗；显示到一位小数后并列的值全部保留粗体。原始数值不改写，均值使用舍入前数值。效率数据来自用户提供的五变体实测汇总，不从精度评测日志估算；来源与已确认环境记录在 data/performance/provenance.json。
 
-主表固定以Full作为倒数第二行，Semantic-only (Baseline)作为末行；两行连续展示，不在两者之间插入训练属性组标题。消融固定使用LoveDA、Potsdam、OpenEarthMap、UDD5四域；UDD在论文中写作UDD5。
+主表固定以Full作为倒数第二行，Semantic-only (Baseline)作为末行；两行连续展示，不在两者之间插入训练属性组标题。消融固定使用LoveDA、Potsdam、Vaihingen、OpenEarthMap四域；UDD在论文中写作UDD5。
 
 ## 开篇雷达图与AdaSeg
 
-雷达图与SegEarth主表共用五方法八域数值，不从图像估读；各轴统一0–80 mIoU（%），不按数据集重新缩放。新加AdaSeg采用arXiv:2611.37175v3第6页Table 1完整一行，第12页附录明确iSAID十六类含背景和UAVid七类合并车辆。AdaSeg在FLAIR上训练配置策略，归入独立的“Frozen segmenter with a trained policy”组；不能归为整个系统免训练。原论文OEM具体图像与背景绑定未完整确立，继续按原报告值参考展示，不宣称严格协议等价。新增8条来源登记，原228条文献记录原样保留；当前总计236条，主表选用175条。
+雷达图与SegEarth主表共用五方法八域数值，不从图像估读；各轴统一25–80 mIoU（%）截断刻度，圆心为25而非0；不按数据集重新缩放。新加AdaSeg采用arXiv:2611.37175v3第6页Table 1完整一行，第12页附录明确iSAID十六类含背景和UAVid七类合并车辆。AdaSeg在FLAIR上训练配置策略，归入独立的“Frozen segmenter with a trained policy”组；不能归为整个系统免训练。原论文OEM具体图像与背景绑定未完整确立，继续按原报告值参考展示，不宣称严格协议等价。新增8条来源登记，原228条文献记录原样保留；当前总计236条，主表选用175条。

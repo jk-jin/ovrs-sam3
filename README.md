@@ -227,7 +227,7 @@ python tools/train.py configs/experiments/main/dlrsd_loveda_full.py \
 python -m unittest discover -s tests -v
 ```
 
-保留当前训练与推理所需的配置、数据增强、优化器调度、提示注意力、特征聚合、语义损失与后处理、消融、93 项验证调度、图片可视化和性能测试。测试在内存或临时目录中使用合成输入，不产生真实实验成绩，也不运行正式权重 GPU 训练。当前论文表格生成器的检查位于 `paper/scripts/test_build_experiment_tables.py`；转换器、旧通用导入导出及日志曲线附加测试已移除。
+保留当前训练与推理所需的配置、数据增强、优化器调度、提示注意力、特征聚合、语义损失与后处理、消融、66 项验证调度、图片可视化和性能测试。测试在内存或临时目录中使用合成输入，不产生真实实验成绩，也不运行正式权重 GPU 训练。当前论文表格生成器的检查位于 `paper/scripts/test_build_experiment_tables.py`；转换器、旧通用导入导出及日志曲线附加测试已移除。
 
 ## 权重与实验目录
 

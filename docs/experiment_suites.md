@@ -85,7 +85,7 @@ python tools/collect_experiments.py work_dirs/reca_sam3_paper/validation \
   --output paper/generated/data/results_long.csv
 ```
 
-Full 和两个基线默认评测十个主比较目标，其他九个消融默认评测 LoveDA、Potsdam、Vaihingen、UAVid、UDD5、VDD、OpenEarthMap；单种子全部选定后共 93 个验证任务。独立验证关闭图片可视化，即使训练配置快照曾开启可视化也不会生成图片；训练期间的验证设置不受影响。所有变体用 LoveDA 选择一份权重，再用于其全部目标，不能按目标数据集选最优 checkpoint。
+Full 和两个基线默认评测十个主比较目标，其他九个消融默认评测 LoveDA、Potsdam、Vaihingen、OpenEarthMap；单种子全部选定后共 66 个验证任务。独立验证关闭图片可视化，即使训练配置快照曾开启可视化也不会生成图片；训练期间的验证设置不受影响。所有变体用 LoveDA 选择一份权重，再用于其全部目标，不能按目标数据集选最优 checkpoint。
 
 --dry-run 同样适用于验证命令；训练模型的指定权重及 config.json 仍须存在，才能检查结构。它只生成任务预览，不能代替真实模型运行。标准结果保留真实 dataset、protocol ID、种子、checkpoint哈希、完整性和指标；metrics_summary.csv 额外保留评测目标名，避免两个 iSAID 协议混淆。CPU合成检查不产生论文成绩。
 

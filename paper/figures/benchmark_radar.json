@@ -11,10 +11,10 @@
   ],
   "metric": "mIoU (%)",
   "radial_limits": [
-    0,
+    25,
     80
   ],
-  "notes": "Original reported literature scores; Full from evaluations.csv. Same values and selectors as the SegEarth comparison table. Training settings differ. No per-axis normalization.",
+  "notes": "Original reported literature scores; Full from evaluations.csv. Same values and selectors as the SegEarth comparison table. Training settings differ. Shared radial scale truncated to 25-80 (center=25); all scores retained, no per-axis normalization.",
   "series": [
     {
       "row_id": "ov3_original",

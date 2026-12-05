@@ -444,7 +444,7 @@ UAVid 使用官方带标注测试集 `test_gt.zip`，采用合并车辆的七类
 
 configs/experiments/ablation/提供九个单因素配置，继承Full。训练suite含十个变体，两个sam3原始基线只验证。输出使用work_dirs/reca_sam3_paper，实验因素从最终生效配置生成，旧的semantic_init、update_streams、方向融合与移位窗口字段仍不支持。
 
-验证从指定权重旁config.json恢复结构，支持--only、--checkpoint、--datasets、--seed及--validation-name。Full和两个原始SAM3基线各评测十个目标；九个消融各评测LoveDA、Potsdam、Vaihingen、UAVid、UDD5、VDD和OpenEarthMap，单种子全部选定时共93个任务。独立验证关闭图片可视化，训练验证的可视化设置不变。VDD读取测试集并使用vdd_test_resize1008_v2协议。iSAID的15类忽略背景与16类含背景使用显式目标与协议ID，真实数据集名仍为isaid；不变换标量成绩。统一验证入口为validate_paper_tables_1_4.sh，完整命令见docs/experiment_suites.md。正式训练和数据集成绩须在数据／权重齐备的GPU机器运行，CPU合成测试不代表论文成绩。
+验证从指定权重旁config.json恢复结构，支持--only、--checkpoint、--datasets、--seed及--validation-name。Full和两个原始SAM3基线各评测十个目标；九个消融各评测LoveDA、Potsdam、Vaihingen和OpenEarthMap，单种子全部选定时共66个任务。独立验证关闭图片可视化，训练验证的可视化设置不变。VDD读取测试集并使用vdd_test_resize1008_v2协议。iSAID的15类忽略背景与16类含背景使用显式目标与协议ID，真实数据集名仍为isaid；不变换标量成绩。统一验证入口为validate_paper_tables_1_4.sh，完整命令见docs/experiment_suites.md。正式训练和数据集成绩须在数据／权重齐备的GPU机器运行，CPU合成测试不代表论文成绩。
 
 ## 15. 五变体推理性能测试
 

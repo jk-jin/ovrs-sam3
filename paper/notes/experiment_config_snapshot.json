@@ -516,8 +516,8 @@
   "current_ablation_datasets": [
     "LoveDA",
     "Potsdam",
-    "OpenEarthMap",
-    "UDD5"
+    "Vaihingen",
+    "OpenEarthMap"
   ],
   "performance_measurement": {
     "source": "paper/data/performance/loveda_summary.json",
@@ -668,5 +668,15 @@
         "NVIDIA GeForce RTX 4080 SUPER"
       ]
     }
+  },
+  "current_validation_matrix": {
+    "ablation_targets": [
+      "loveda",
+      "potsdam",
+      "vaihingen",
+      "openearthmap"
+    ],
+    "main_targets_unchanged": true,
+    "total_jobs_per_seed": 66
   }
 }

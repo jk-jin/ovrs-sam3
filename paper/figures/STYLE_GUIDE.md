@@ -336,4 +336,4 @@ latexmk -xelatex -halt-on-error -file-line-error -outdir=build main.tex
 
 定量图从正式结果选择器或已登记实测数据生成，使用 Matplotlib 等标准绘图库导出矢量 PDF；数据 JSON／CSV 与生成脚本即其可编辑来源，不要求复制成 draw.io。横向比较的柱状图数值轴从零开始，不截断以放大差异。LoveDA 七类采用跨双栏分组竖柱，每类两柱，基线灰色、Full 蓝色，柱顶一位小数；mIoU 在图注说明，不作为第八个语义类别。保持白底、英文标注、轻网格和可读字体，无重复大标题。figures 清单维护架构图，data_figures 清单维护定量图。
 
-开篇雷达图按 OEM、LoveDA、iSAID、Potsdam、Vaihingen、UAVid、UDD5、VDD 顺时针排列，所有轴共用 0–80 mIoU（%）刻度，不逐轴归一化。使用白底、轻网格、不同线型及点形；本方法以低饱和棕红色加粗并标一位小数。数据与 SegEarth 主表复用相同选择器；图注区分 DLRSD 监督适配、FLAIR 策略训练和免训练方法。图例与最下方数据集标签分离，单栏印刷尺寸仍须可读。
+开篇雷达图按 OEM、LoveDA、iSAID、Potsdam、Vaihingen、UAVid、UDD5、VDD 顺时针排列，所有轴共用 25–80 mIoU（%）截断刻度，圆心表示25而非0；图底与图注明确标出范围，不逐轴归一化。使用白底、轻网格、不同线型及点形；本方法以低饱和棕红色加粗并标一位小数。数据与 SegEarth 主表复用相同选择器；图注区分 DLRSD 监督适配、FLAIR 策略训练和免训练方法。图例与最下方数据集标签分离，单栏印刷尺寸仍须可读。

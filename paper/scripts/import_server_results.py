@@ -44,11 +44,11 @@ def main():
   layout['row_ids']=[v for v in layout['row_ids'] if v not in ('full','semantic_only','semantic_presence')]+['full','semantic_only']
   layout['note']=layout['note'].replace('The two original SAM 3 baselines use no adaptation data.','The final two rows show ReCA-SAM3 and its Semantic-only baseline; the baseline uses no adaptation data.')
   if 'final two rows' not in layout['note']:layout['note']+=' The final two rows show ReCA-SAM3 and its Semantic-only baseline.'
- spec['ablation_datasets']=['LoveDA','Potsdam','OpenEarthMap','UDD5']
+ spec['ablation_datasets']=['LoveDA', 'Potsdam', 'Vaihingen', 'OpenEarthMap']
  spec['ablation_native_selection']={v:{ds:by_variant.get(v,{}).get(ds) for ds in spec['ablation_datasets'] if ds in by_variant.get(v,{})} for v in sorted({r['variant_id'] for r in spec['ablation_rows']+spec['freeze_rows']})}
  spec['efficiency_rows']=[r for r in spec['efficiency_rows'] if r['row_id']!='semantic_presence']
  spec['comparison_protocol_policy']['cross_table_weights']='Full and the Semantic-only baseline each reuse one checkpoint per seed across both protocols.'
- spec['formatting']['ablation_summary']='Equal mean of LoveDA, Potsdam, OpenEarthMap and UDD5; within seed before seed aggregation'
+ spec['formatting']['ablation_summary']='Equal mean of LoveDA, Potsdam, Vaihingen and OpenEarthMap; within seed before seed aggregation'
  save(specpath,spec)
  entries=[]
  for r in records:

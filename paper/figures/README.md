@@ -66,4 +66,4 @@ python3 paper/scripts/export_figures.py --force
 
 ## 开篇八域雷达图
 
-`benchmark_radar.pdf` 为正文前部的 Figure 1，使用与 SegEarth 主表完全相同的选择器，比较 SegEarth-OV3、ProC-SAM3、ROSE-SAM3、AdaSeg 和 ReCA-SAM3。八轴共用0–80 mIoU（%）刻度，iSAID采用十六类含背景口径。本地值来自 `../data/evaluations.csv`，外部值来自登记的原论文表格；AdaSeg 的 FLAIR 策略监督和本方法的 DLRSD 监督均在图注说明。生成脚本为 `../scripts/build_experiment_tables.py`，可编辑数值与选择器保存在 `benchmark_radar.json`；不使用截图描点或逐轴归一化。结构图依次成为 Figure 2–4，LoveDA柱状图为Figure 5，定性图为Figure 6；LaTeX引用保持自动编号。
+`benchmark_radar.pdf` 为正文前部的 Figure 1，使用与 SegEarth 主表完全相同的选择器，比较 SegEarth-OV3、ProC-SAM3、ROSE-SAM3、AdaSeg 和 ReCA-SAM3。八轴共用25–80 mIoU（%）截断刻度，圆心为25而非0并在图注说明，iSAID采用十六类含背景口径。本地值来自 `../data/evaluations.csv`，外部值来自登记的原论文表格；AdaSeg 的 FLAIR 策略监督和本方法的 DLRSD 监督均在图注说明。生成脚本为 `../scripts/build_experiment_tables.py`，可编辑数值与选择器保存在 `benchmark_radar.json`；不使用截图描点或逐轴归一化。结构图依次成为 Figure 2–4，LoveDA柱状图为Figure 5，定性图为Figure 6；LaTeX引用保持自动编号。

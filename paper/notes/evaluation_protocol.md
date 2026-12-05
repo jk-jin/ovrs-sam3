@@ -4,7 +4,7 @@
 
 实现标识 `reca-sam3-paper-ablation-v1`。RemoteCLIP中间层配置、提取与缓存已删除；默认Full设计不变，十个训练变体和一个评测基线已提供代码与配置。
 
-DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域评测。LoveDA 七类验证用于 checkpoint 选择，是开发域。其余 iSAID、Potsdam、Vaihingen、UAVid、UDD5、VDD 及 OpenEarthMap 为目标域。消融展示 LoveDA、Potsdam、OpenEarthMap、UDD5；LoveDA 不作为独立目标域证据。
+DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域评测。LoveDA 七类验证用于 checkpoint 选择，是开发域。其余 iSAID、Potsdam、Vaihingen、UAVid、UDD5、VDD 及 OpenEarthMap 为目标域。消融展示 LoveDA、Potsdam、Vaihingen、OpenEarthMap；LoveDA 不作为独立目标域证据。
 
 每个变体在相同预算内按 LoveDA 七类 mIoU 选一份权重，用于该种子的全部域及不同表格。主模型只训练一次，在主表、核心消融、图文微调与逐类图中复用同一选择。禁止逐目标数据集挑最佳 checkpoint。
 
@@ -53,7 +53,7 @@ OpenEarthMap 本地入口为 configs/test/openearthmap.py，protocol ID 为 open
 
 Figure 1–3 使用用户上传的五组 Potsdam 无 GT 可视化中的一个主样例及两张输入叠片背景；文件与参数指纹见 figures/assets/potsdam/manifest.json。建筑类 ID 1 对应提示 ID 2；学生／教师的逐类与逐提示 PNG 相同，概率共享 0–1 色标，模板 0–3 共享原始余弦范围。它们仅用于结构图，不作为新的评测分数或其他方法的复现证据。原始实例数据缺失，按用户确认使用矢量示意。
 
-当前导入的 UAVid 为1020张测试图像，VDD为40张测试图像；协议ID分别为uavid_7class_merged_car_test_resize1008_v2与vdd_test_resize1008_v2。消融Avg.固定对LoveDA、Potsdam、OpenEarthMap、UDD5四项未舍入mIoU等权平均。
+当前导入的 UAVid 为1020张测试图像，VDD为40张测试图像；协议ID分别为uavid_7class_merged_car_test_resize1008_v2与vdd_test_resize1008_v2。消融Avg.固定对LoveDA、Potsdam、Vaihingen、OpenEarthMap四项未舍入mIoU等权平均。
 
 ## 五变体性能实测
 
@@ -65,4 +65,4 @@ Figure 1–3 使用用户上传的五组 Potsdam 无 GT 可视化中的一个主
 
 最新输入为 `../data/evaluations.csv` 的93条完整评测汇总（seed42，含10条semantic_presence供归档），论文仍只展示Semantic-only基线。主表和消融选择器已切换到CSV中的实际eval_id，原83份JSON作为历史证据保留。审计见 `../data/evaluations_audit.json`；CSV仅含汇总指标，不包含最新逐类计数。LoveDA柱状图在完整匹配检查后引用已存历史逐类记录，两个来源eval_id分别登记。
 
-OpenEarthMap当前预测阈值为0.04，主指标保持384图、含背景九类；全部数据集的实际提示数量和阈值已更新到table_spec.json及配置快照。Full两套八域Avg.为67.1和60.1，四域消融Avg.为58.7。
+OpenEarthMap当前预测阈值为0.04，主指标保持384图、含背景九类；全部数据集的实际提示数量和阈值已更新到table_spec.json及配置快照。Full两套八域Avg.为67.1和60.1，四域消融Avg.为58.3。

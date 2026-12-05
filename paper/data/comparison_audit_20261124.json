@@ -5443,8 +5443,8 @@
   "current_ablation_datasets": [
     "LoveDA",
     "Potsdam",
-    "OpenEarthMap",
-    "UDD5"
+    "Vaihingen",
+    "OpenEarthMap"
   ],
   "updated_date": "2026-12-05",
   "adaseg_source": {

@@ -16,7 +16,7 @@ python paper/scripts/build_experiment_tables.py --draft
 - 核心消融与编码器微调表共用 `ablation_native_selection[variant_id][dataset]`。Full 的选择器必须与主表一致，不允许在不同表格或目标域重新挑权重。
 - LoveDA 柱状图直接复用主表的 LoveDA 选择器；七类 IoU 与图注 mIoU 使用同一组种子和 checkpoint。生成 figures/loveda_per_class.pdf、.json 和 .tex，不将舍入后的表格数值作为绘图输入。
 - `efficiency_summary` 指向相对 data/table_spec.json 的独立性能汇总，本次为 performance/loveda_summary.json。它不伪装成完整精度评测，不补造 eval_id 或 checkpoint SHA256。provenance.json 记录用户确认的 GPU 系列、AMP、单进程测试和未提供的环境字段。生成器核对变体、提示数、测量次数、参数范围及 FPS/延迟一致性；缺失数据不能自动填零。旧 `efficiency_selection` 仅作为已有标准结果选择器保留。
-- 消融两表末列为 `Avg.`：在每个seed内对LoveDA、Potsdam、OpenEarthMap、UDD5四项未舍入mIoU等权平均，再汇总seed。
+- 消融两表末列为 `Avg.`：在每个seed内对LoveDA、Potsdam、Vaihingen、OpenEarthMap四项未舍入mIoU等权平均，再汇总seed。
 - 本次效率表的 `Trainable (M)` 按用户实际性能脚本的 `requires_grad=True` 参数张量元素数统计，共享参数去重。它包含 RemoteCLIP、聚合、score embedding 和 SDF 中允许求梯度的张量；不等同于梯度屏蔽后真正更新的独立元素数，因而不将含 K 屏蔽的融合 QKV 张量计数解释为有效更新元素数。保留用户汇总中的 102.8M 等原始统计口径，不以估算替换。
 - iSAID 本地选择键为 `iSAID-15-IgnBG` 与 `iSAID-16-BG`，每方法／种子同一权重、不同协议 ID；真实结果的 eval_dataset 仍为 isaid。
 - OpenEarthMap 本地选择键为 `OpenEarthMap`，eval_dataset 为 openearthmap；选择 384 张非 xBD 验证图像的九类主 miou，不使用 landcover8 分组替代。
@@ -65,4 +65,4 @@ python3 paper/scripts/export_figures.py
 
 运行上述collect和build命令时，生成器将 `data/table_spec.json` 的 `evaluation_summary` 指定的93条CSV记录与历史JSON汇总合并，正式表格只使用显式选中的最新eval_id。读取器核对分数单位、完整样本数、同变体权重、跨变体类别/样本/阈值/几何一致性。CSV没有逐类IoU：只在同权重、同协议、同样本、同后处理且mIoU/mAcc/pixel accuracy全部一致时复用历史逐类数据，并单独保存其原eval_id；不由汇总分数构造逐类结果。
 
-同一次build还生成 `figures/benchmark_radar.pdf/.json/.tex`，复用主表的原文数值和最新本地选择器。雷达图五方法、八数据集、统一0–80刻度；新增AdaSeg原文v3第6页Table 1、附录第12页标签约定，来源指纹在文献CSV和既有审计中。
+同一次build还生成 `figures/benchmark_radar.pdf/.json/.tex`，复用主表的原文数值和最新本地选择器。雷达图五方法、八数据集、统一25–80截断刻度，圆心为25并在图注说明；新增AdaSeg原文v3第6页Table 1、附录第12页标签约定，来源指纹在文献CSV和既有审计中。

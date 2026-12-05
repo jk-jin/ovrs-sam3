@@ -884,8 +884,8 @@
   "ablation_datasets": [
     "LoveDA",
     "Potsdam",
-    "OpenEarthMap",
-    "UDD5"
+    "Vaihingen",
+    "OpenEarthMap"
   ],
   "ablation_native_selection": {
     "no_distillation": {
@@ -915,6 +915,19 @@
         "eval_protocol_id": "potsdam_val_resize1008_v1",
         "eval_split": "val"
       },
+      "Vaihingen": {
+        "eval_ids": [
+          "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_ac12a51e"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "12025d54f1f501ed467fbbb425f305bd4841eef1717febbcb187b97791d76458"
+        },
+        "eval_protocol_id": "vaihingen_val_resize1008_v1",
+        "eval_split": "val"
+      },
       "OpenEarthMap": {
         "eval_ids": [
           "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_ea422e73"
@@ -926,19 +939,6 @@
           "42": "12025d54f1f501ed467fbbb425f305bd4841eef1717febbcb187b97791d76458"
         },
         "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
-        "eval_split": "val"
-      },
-      "UDD5": {
-        "eval_ids": [
-          "evaluation_udd_val_step3000_udd_val_resize1008_v1_da086218"
-        ],
-        "expected_seeds": [
-          42
-        ],
-        "checkpoint_sha256_by_seed": {
-          "42": "12025d54f1f501ed467fbbb425f305bd4841eef1717febbcb187b97791d76458"
-        },
-        "eval_protocol_id": "udd_val_resize1008_v1",
         "eval_split": "val"
       }
     },
@@ -969,6 +969,19 @@
         "eval_protocol_id": "potsdam_val_resize1008_v1",
         "eval_split": "val"
       },
+      "Vaihingen": {
+        "eval_ids": [
+          "evaluation_vaihingen_val_step1000_vaihingen_val_resize1008_v1_195e08c5"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1"
+        },
+        "eval_protocol_id": "vaihingen_val_resize1008_v1",
+        "eval_split": "val"
+      },
       "OpenEarthMap": {
         "eval_ids": [
           "evaluation_openearthmap_val_step1000_openearthmap_wo_xbd_val384_native9_resize1008_v1_782448d4"
@@ -980,19 +993,6 @@
           "42": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1"
         },
         "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
-        "eval_split": "val"
-      },
-      "UDD5": {
-        "eval_ids": [
-          "evaluation_udd_val_step1000_udd_val_resize1008_v1_67518b66"
-        ],
-        "expected_seeds": [
-          42
-        ],
-        "checkpoint_sha256_by_seed": {
-          "42": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1"
-        },
-        "eval_protocol_id": "udd_val_resize1008_v1",
         "eval_split": "val"
       }
     },
@@ -1023,6 +1023,19 @@
         "eval_protocol_id": "potsdam_val_resize1008_v1",
         "eval_split": "val"
       },
+      "Vaihingen": {
+        "eval_ids": [
+          "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_1348431a"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "1745641dcf8d37feaab3896c74c995bcc2d8b68a581977c7c2adb53a99d1f657"
+        },
+        "eval_protocol_id": "vaihingen_val_resize1008_v1",
+        "eval_split": "val"
+      },
       "OpenEarthMap": {
         "eval_ids": [
           "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_3405e50b"
@@ -1034,19 +1047,6 @@
           "42": "1745641dcf8d37feaab3896c74c995bcc2d8b68a581977c7c2adb53a99d1f657"
         },
         "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
-        "eval_split": "val"
-      },
-      "UDD5": {
-        "eval_ids": [
-          "evaluation_udd_val_step3000_udd_val_resize1008_v1_90201b4e"
-        ],
-        "expected_seeds": [
-          42
-        ],
-        "checkpoint_sha256_by_seed": {
-          "42": "1745641dcf8d37feaab3896c74c995bcc2d8b68a581977c7c2adb53a99d1f657"
-        },
-        "eval_protocol_id": "udd_val_resize1008_v1",
         "eval_split": "val"
       }
     },
@@ -1077,6 +1077,19 @@
         "eval_protocol_id": "potsdam_val_resize1008_v1",
         "eval_split": "val"
       },
+      "Vaihingen": {
+        "eval_ids": [
+          "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_b779f262"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+        },
+        "eval_protocol_id": "vaihingen_val_resize1008_v1",
+        "eval_split": "val"
+      },
       "OpenEarthMap": {
         "eval_ids": [
           "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_5ad6634d"
@@ -1088,19 +1101,6 @@
           "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
         },
         "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
-        "eval_split": "val"
-      },
-      "UDD5": {
-        "eval_ids": [
-          "evaluation_udd_val_step3000_udd_val_resize1008_v1_da264cf6"
-        ],
-        "expected_seeds": [
-          42
-        ],
-        "checkpoint_sha256_by_seed": {
-          "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
-        },
-        "eval_protocol_id": "udd_val_resize1008_v1",
         "eval_split": "val"
       }
     },
@@ -1131,6 +1131,19 @@
         "eval_protocol_id": "potsdam_val_resize1008_v1",
         "eval_split": "val"
       },
+      "Vaihingen": {
+        "eval_ids": [
+          "evaluation_vaihingen_val_step2000_vaihingen_val_resize1008_v1_ea30d324"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d"
+        },
+        "eval_protocol_id": "vaihingen_val_resize1008_v1",
+        "eval_split": "val"
+      },
       "OpenEarthMap": {
         "eval_ids": [
           "evaluation_openearthmap_val_step2000_openearthmap_wo_xbd_val384_native9_resize1008_v1_b26caae1"
@@ -1142,19 +1155,6 @@
           "42": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d"
         },
         "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
-        "eval_split": "val"
-      },
-      "UDD5": {
-        "eval_ids": [
-          "evaluation_udd_val_step2000_udd_val_resize1008_v1_8e8a84e4"
-        ],
-        "expected_seeds": [
-          42
-        ],
-        "checkpoint_sha256_by_seed": {
-          "42": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d"
-        },
-        "eval_protocol_id": "udd_val_resize1008_v1",
         "eval_split": "val"
       }
     },
@@ -1185,6 +1185,19 @@
         "eval_protocol_id": "potsdam_val_resize1008_v1",
         "eval_split": "val"
       },
+      "Vaihingen": {
+        "eval_ids": [
+          "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_2938adc1"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea"
+        },
+        "eval_protocol_id": "vaihingen_val_resize1008_v1",
+        "eval_split": "val"
+      },
       "OpenEarthMap": {
         "eval_ids": [
           "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_c4108100"
@@ -1196,19 +1209,6 @@
           "42": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea"
         },
         "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
-        "eval_split": "val"
-      },
-      "UDD5": {
-        "eval_ids": [
-          "evaluation_udd_val_step3000_udd_val_resize1008_v1_5d9cb4a4"
-        ],
-        "expected_seeds": [
-          42
-        ],
-        "checkpoint_sha256_by_seed": {
-          "42": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea"
-        },
-        "eval_protocol_id": "udd_val_resize1008_v1",
         "eval_split": "val"
       }
     },
@@ -1239,6 +1239,19 @@
         "eval_protocol_id": "potsdam_val_resize1008_v1",
         "eval_split": "val"
       },
+      "Vaihingen": {
+        "eval_ids": [
+          "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_f6a5f184"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "e13b5b27621268ea1971089ba07b53e41fa23e3ebc33bebf9f08ee5cc3be9430"
+        },
+        "eval_protocol_id": "vaihingen_val_resize1008_v1",
+        "eval_split": "val"
+      },
       "OpenEarthMap": {
         "eval_ids": [
           "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_63c2b632"
@@ -1250,19 +1263,6 @@
           "42": "e13b5b27621268ea1971089ba07b53e41fa23e3ebc33bebf9f08ee5cc3be9430"
         },
         "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
-        "eval_split": "val"
-      },
-      "UDD5": {
-        "eval_ids": [
-          "evaluation_udd_val_step3000_udd_val_resize1008_v1_7b4e98b2"
-        ],
-        "expected_seeds": [
-          42
-        ],
-        "checkpoint_sha256_by_seed": {
-          "42": "e13b5b27621268ea1971089ba07b53e41fa23e3ebc33bebf9f08ee5cc3be9430"
-        },
-        "eval_protocol_id": "udd_val_resize1008_v1",
         "eval_split": "val"
       }
     },
@@ -1293,6 +1293,19 @@
         "eval_protocol_id": "potsdam_val_resize1008_v1",
         "eval_split": "val"
       },
+      "Vaihingen": {
+        "eval_ids": [
+          "evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_3ca73a5d"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "c72692fa77c62cde31cbb2ba91db724d09ac3006c605287e19ca50a4754c7037"
+        },
+        "eval_protocol_id": "vaihingen_val_resize1008_v1",
+        "eval_split": "val"
+      },
       "OpenEarthMap": {
         "eval_ids": [
           "evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_8f0fb6f4"
@@ -1304,19 +1317,6 @@
           "42": "c72692fa77c62cde31cbb2ba91db724d09ac3006c605287e19ca50a4754c7037"
         },
         "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
-        "eval_split": "val"
-      },
-      "UDD5": {
-        "eval_ids": [
-          "evaluation_udd_val_step4000_udd_val_resize1008_v1_581b8bf5"
-        ],
-        "expected_seeds": [
-          42
-        ],
-        "checkpoint_sha256_by_seed": {
-          "42": "c72692fa77c62cde31cbb2ba91db724d09ac3006c605287e19ca50a4754c7037"
-        },
-        "eval_protocol_id": "udd_val_resize1008_v1",
         "eval_split": "val"
       }
     },
@@ -1347,6 +1347,19 @@
         "eval_protocol_id": "potsdam_val_resize1008_v1",
         "eval_split": "val"
       },
+      "Vaihingen": {
+        "eval_ids": [
+          "evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_e11a7a60"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796"
+        },
+        "eval_protocol_id": "vaihingen_val_resize1008_v1",
+        "eval_split": "val"
+      },
       "OpenEarthMap": {
         "eval_ids": [
           "evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_5270867a"
@@ -1358,19 +1371,6 @@
           "42": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796"
         },
         "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
-        "eval_split": "val"
-      },
-      "UDD5": {
-        "eval_ids": [
-          "evaluation_udd_val_step4000_udd_val_resize1008_v1_3c0302d0"
-        ],
-        "expected_seeds": [
-          42
-        ],
-        "checkpoint_sha256_by_seed": {
-          "42": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796"
-        },
-        "eval_protocol_id": "udd_val_resize1008_v1",
         "eval_split": "val"
       }
     },
@@ -1401,6 +1401,19 @@
         "eval_protocol_id": "potsdam_val_resize1008_v1",
         "eval_split": "val"
       },
+      "Vaihingen": {
+        "eval_ids": [
+          "evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_15015ee2"
+        ],
+        "expected_seeds": [
+          42
+        ],
+        "checkpoint_sha256_by_seed": {
+          "42": "0c66f2781460158d01f1308ee83399f5f0d67d8d77510b9cfef38b23df980e5c"
+        },
+        "eval_protocol_id": "vaihingen_val_resize1008_v1",
+        "eval_split": "val"
+      },
       "OpenEarthMap": {
         "eval_ids": [
           "evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_996bfa4a"
@@ -1412,19 +1425,6 @@
           "42": "0c66f2781460158d01f1308ee83399f5f0d67d8d77510b9cfef38b23df980e5c"
         },
         "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
-        "eval_split": "val"
-      },
-      "UDD5": {
-        "eval_ids": [
-          "evaluation_udd_val_step4000_udd_val_resize1008_v1_e425a0a7"
-        ],
-        "expected_seeds": [
-          42
-        ],
-        "checkpoint_sha256_by_seed": {
-          "42": "0c66f2781460158d01f1308ee83399f5f0d67d8d77510b9cfef38b23df980e5c"
-        },
-        "eval_protocol_id": "udd_val_resize1008_v1",
         "eval_split": "val"
       }
     }
@@ -1717,7 +1717,7 @@
     "decimals": 1,
     "bold_best": true,
     "tie_policy": "all ties at displayed precision",
-    "ablation_summary": "Equal mean of LoveDA, Potsdam, OpenEarthMap and UDD5; within seed before seed aggregation"
+    "ablation_summary": "Equal mean of LoveDA, Potsdam, Vaihingen and OpenEarthMap; within seed before seed aggregation"
   },
   "efficiency_summary": "performance/loveda_summary.json",
   "evaluation_summary": "evaluations.csv",
@@ -1740,11 +1740,11 @@
       "VDD"
     ],
     "radial_limits": [
-      0,
+      25,
       80
     ],
     "metric": "miou",
     "isaid_protocol": "16-BG",
-    "source_notes": "Original reported literature scores; Full from evaluations.csv. Same values and selectors as the SegEarth comparison table. Training settings differ. No per-axis normalization."
+    "source_notes": "Original reported literature scores; Full from evaluations.csv. Same values and selectors as the SegEarth comparison table. Training settings differ. Shared radial scale truncated to 25-80 (center=25); all scores retained, no per-axis normalization."
   }
 }

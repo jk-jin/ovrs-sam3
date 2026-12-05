@@ -68,7 +68,7 @@ class TestPaperSuite(unittest.TestCase):
     def test_complete_validation_matrix_and_test_protocol(self):
         main = {'dlrsd', 'isaid_15_ignbg', 'isaid_16_bg', 'loveda', 'potsdam',
                 'vaihingen', 'uavid', 'udd', 'vdd', 'openearthmap'}
-        ablation = main - {'dlrsd', 'isaid_15_ignbg', 'isaid_16_bg'}
+        ablation = {'loveda', 'potsdam', 'vaihingen', 'openearthmap'}
         with tempfile.TemporaryDirectory() as tmp:
             suite = suite_mod.load_suite('configs/suites/paper_validate.py')
             suite['root'] = tmp
@@ -89,7 +89,7 @@ class TestPaperSuite(unittest.TestCase):
                 baseline['checkpoint'] = str(original)
             jobs, pending = suite_mod.validation_jobs(suite)
             self.assertEqual(pending, [])
-            self.assertEqual(len(jobs), 93)
+            self.assertEqual(len(jobs), 66)
             for variant in [e['variant'] for e in suite['experiments'] + suite['baselines']]:
                 actual = {j['dataset'] for j in jobs if j['variant'] == variant}
                 expected = main if variant in {'full', 'semantic_only', 'semantic_presence'} else ablation
