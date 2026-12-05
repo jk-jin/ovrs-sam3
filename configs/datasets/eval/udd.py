@@ -8,7 +8,7 @@ val_dataloader = dict(
         'vegetation',
         'building,house',
         'road',
-        'car',
+        'car,vehicle',
         'background,sky,sports field'
         ],
         img_suffix=".JPG",
