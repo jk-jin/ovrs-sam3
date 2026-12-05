@@ -128,18 +128,18 @@
     },
     {
       "name": "qualitative_comparison",
-      "width": 1946,
+      "width": 1758,
       "height": 1604,
-      "native_cells": 100,
+      "native_cells": 91,
       "editable": true,
       "source": "src/qualitative_comparison.drawio",
       "pdf": "qualitative_comparison.pdf",
-      "source_sha256": "7abe477e0b842fbcc388ae3cc24117850f84a6c7dfa99f9be16cadb9feb1377d",
-      "pdf_sha256": "e9ad938c3c514eef8b1c4835524aa23074d76840f37d6ed3600bc97999a05fe0",
+      "source_sha256": "cec4a5e507f90609ecb3c809a1763b3dd9037449d51d7c4b3e0464b84c11df55",
+      "pdf_sha256": "e4daa10f1bea33da4bcac72dcef3337cd4c363a85a1b2378893a36b4f82a5e42",
       "outer_frame": false,
       "in_figure_title": false,
       "placeholders": 0,
-      "embedded_images": 80,
+      "embedded_images": 72,
       "real_assets": "assets/qualitative/manifest.json",
       "display_cell_size": [
         180,
@@ -149,7 +149,7 @@
       "display_transform": "Stretch every image to an identical square; no cropping"
     }
   ],
-  "notes": "Figures 1–3 embed traceable Potsdam RGB/response/prediction assets. Figure 1 instance masks remain native vector illustrations by user choice; the named methods are illustrated with our own outputs. Template stacks show four actual templates without averaging. The qualitative figure embeds 80 verified images from eight selected target-domain samples and is included in the experiments.",
+  "notes": "Figures 1–3 embed traceable Potsdam RGB/response/prediction assets. Figure 1 instance masks remain native vector illustrations by user choice; the named methods are illustrated with our own outputs. Template stacks show four actual templates without averaging. The qualitative figure embeds 72 verified images from eight selected target-domain samples and is included in the experiments.",
   "native_cell_count_includes_root": true,
   "color_design": {
     "feature": "Pale blue",

@@ -1,58 +1,159 @@
 #!/usr/bin/env python3
-"""Replace the selected UAVid/VDD panels and retain nine qualitative columns."""
-import argparse,base64,hashlib,io,json,tarfile,xml.etree.ElementTree as ET
+"""Replace selected qualitative rows using a verified server-image archive."""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import io
+import json
+import re
+import tarfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
+
 from PIL import Image
 
-ROOT=Path(__file__).resolve().parents[2]
-FIG=ROOT/'paper/figures'
-SELECTED={'uavid':'000_seq21_000100_0_1080_0_1280','vdd':'034_DJI_10529'}
-REMOVE='SAM 3 Semantic × Presence'
-FILES={'Input':'original.png','Ground truth':'gt_overlay.png','Pi-Seg':'piseg_overlay.png','RSKT-Seg':'rskt_overlay.png','SegEarth-OV':'segearth_ov_overlay.png','SegEarth-OV3':'segearth_ov3_overlay.png','ROSE-SAM3':'rose_sam3_overlay.png','SAM 3 Semantic-only':'semantic_only_overlay.png','ReCA-SAM3 (Ours)':'full_overlay.png'}
-def sha(data):return hashlib.sha256(data).hexdigest()
-def save(path,data):path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+FIG = Path(__file__).resolve().parents[1] / 'figures'
+FILES = {
+    'Input': 'original.png', 'Ground truth': 'gt_overlay.png',
+    'Pi-Seg': 'piseg_overlay.png', 'RSKT-Seg': 'rskt_overlay.png',
+    'SegEarth-OV': 'segearth_ov_overlay.png', 'SegEarth-OV3': 'segearth_ov3_overlay.png',
+    'ROSE-SAM3': 'rose_sam3_overlay.png', 'SAM 3 Semantic-only': 'semantic_only_overlay.png',
+    'ReCA-SAM3 (Ours)': 'full_overlay.png',
+}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def save(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+
+
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('archive',type=Path);args=p.parse_args()
- source=FIG/'src/qualitative_comparison.drawio';tree=ET.parse(source);model=tree.find('.//mxGraphModel');root=model.find('root');cells={c.get('id'):c for c in root.findall('mxCell')}
- bp=FIG/'assets/qualitative/figure_bindings.json';bindings=json.loads(bp.read_text());mp=FIG/'assets/qualitative/manifest.json';manifest=json.loads(mp.read_text())
- with tarfile.open(args.archive) as archive:
-  def read(ds,fn):return archive.extractfile(f'{ds}/{SELECTED[ds]}/{fn}').read()
-  for binding in bindings['bindings']:
-   cell=cells[binding['embedded_cell_id']]
-   if binding['column']==REMOVE:
-    root.remove(cell);continue
-   if binding['dataset'] in SELECTED:
-    ds=binding['dataset'];filename=FILES[binding['column']];raw=read(ds,filename)
-    with Image.open(io.BytesIO(raw)) as im:
-     im=im.convert('RGB');im.thumbnail((512,512),Image.Resampling.LANCZOS);buf=io.BytesIO();im.save(buf,format='PNG');embedded=buf.getvalue()
-    style=cell.get('style');start=style.index('image=data:image/png,');end=style.find(';',start)
-    replacement='image=data:image/png,'+base64.b64encode(embedded).decode()
-    cell.set('style',style[:start]+replacement+(style[end:] if end>=0 else ''))
-    binding.update(sample=SELECTED[ds],sha256=sha(raw),original_asset_path=f'paper/figures/assets/qualitative/{ds}/{SELECTED[ds]}/{filename}',remote_source=f"{manifest['remote_root']}/{ds}/{SELECTED[ds]}/{filename}",embedded_png_sha256=sha(embedded))
-  for sample in manifest['samples']:
-   sample['model_records'].pop('semantic_presence',None)
-   sample['source_files']=[f for f in sample['source_files'] if 'semantic_presence' not in f['path']]
-   ds=sample['dataset']
-   if ds not in SELECTED:continue
-   sample['sample']=SELECTED[ds];sample['source_split']='test';sample['source_files']=[];sample['model_records']={}
-   with Image.open(io.BytesIO(read(ds,'original.png'))) as im:sample['size_wh']=list(im.size)
-   for column,filename in FILES.items():
-    raw=read(ds,filename);sample['source_files'].append(dict(path=f'{ds}/{SELECTED[ds]}/{filename}',bytes=len(raw),sha256=sha(raw)))
-    if column=='Input':continue
-    key=filename.removesuffix('_overlay.png');status=json.loads(read(ds,key+'_status.json'));assert status['status']=='PASS'
-    info=status.get('metadata',{});sample['model_records'][key]=dict(status='PASS',signature=status.get('signature'),checkpoint=info.get('checkpoint'),config=info.get('config'),alpha=info.get('alpha'),spec_sha256=info.get('spec_sha256'))
- # Remove column header and shift the final column left, preserving square cells.
- header=cells.get('10')
- if header is not None and header in list(root):root.remove(header)
- for cell in root.findall('mxCell'):
-  g=cell.find('mxGeometry')
-  if g is not None and float(g.get('x','0'))>=1758:g.set('x',str(float(g.get('x'))-188).removesuffix('.0'))
- model.set('pageWidth','1758')
- bindings['columns']=[c for c in bindings['columns'] if c!=REMOVE];bindings['bindings']=[b for b in bindings['bindings'] if b['column']!=REMOVE]
- assert len(bindings['columns'])==9 and len(bindings['bindings'])==72
- assert len([c for c in root.findall('mxCell') if 'shape=image;' in c.get('style','')])==72
- bindings['embedded_preprocessing']='New UAVid/VDD source panels downsampled to maximum 512 pixels per side for embedding; all display cells stretched to 180x180 without cropping.'
- manifest['storage']='72 figure images embedded in qualitative_comparison.drawio; source_files retain original server paths and SHA256. Standalone images are not retained.'
- tree.write(source,encoding='utf-8',xml_declaration=True);save(bp,bindings);save(mp,manifest)
- print('Updated two rows; 8 rows x 9 columns; 72 self-contained image cells.')
-if __name__=='__main__':main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('archive', type=Path, help='Contains transfer_manifest.json and original PNG/status files.')
+    args = parser.parse_args()
+    source = FIG / 'src/qualitative_comparison.drawio'
+    tree = ET.parse(source)
+    graph = tree.find('.//mxGraphModel')
+    cells = {cell.get('id'): cell for cell in graph.findall('root/mxCell')}
+    geometry = {key: ET.tostring(cell.find('mxGeometry')) if cell.find('mxGeometry') is not None else None
+                for key, cell in cells.items()}
+    bp = FIG / 'assets/qualitative/figure_bindings.json'
+    mp = FIG / 'assets/qualitative/manifest.json'
+    bindings = json.loads(bp.read_text())
+    manifest = json.loads(mp.read_text())
+    if bindings['columns'] != list(FILES):
+        raise ValueError('Unexpected qualitative column order; preserve the current nine-column layout.')
+
+    payloads, samples = {}, {}
+    with tarfile.open(args.archive) as archive:
+        transfer = json.load(archive.extractfile('transfer_manifest.json'))
+        selected = transfer['selected']
+        if not selected or not set(selected).issubset(bindings['rows']):
+            raise ValueError('Selected datasets must already exist in the figure.')
+        records = {record['path']: record for record in transfer['files']}
+
+        def read(dataset, filename):
+            path = f'{dataset}/{selected[dataset]}/{filename}'
+            raw = archive.extractfile(path).read()
+            record = records[path]
+            if len(raw) != record['bytes'] or sha(raw) != record['sha256']:
+                raise ValueError(f'Archive file identity mismatch: {path}')
+            return raw
+
+        for dataset, sample_id in selected.items():
+            sample = dict(dataset=dataset, sample=sample_id, remote_root=transfer['remote_root'],
+                          model_records={}, source_files=[], status_files=[])
+            for column, filename in FILES.items():
+                raw = read(dataset, filename)
+                with Image.open(io.BytesIO(raw)) as image:
+                    image.load()
+                    if column == 'Input':
+                        sample['size_wh'] = list(image.size)
+                    elif list(image.size) != sample['size_wh']:
+                        raise ValueError(f'Panel size differs from input: {dataset}/{filename}')
+                    image = image.convert('RGB')
+                    image.thumbnail((512, 512), Image.Resampling.LANCZOS)
+                    buffer = io.BytesIO()
+                    image.save(buffer, format='PNG')
+                payloads[dataset, column] = (raw, buffer.getvalue())
+                sample['source_files'].append(dict(path=f'{dataset}/{sample_id}/{filename}',
+                                                   bytes=len(raw), sha256=sha(raw)))
+                if column == 'Input':
+                    continue
+                model = filename.removesuffix('_overlay.png')
+                status_raw = read(dataset, model + '_status.json')
+                status = json.loads(status_raw)
+                info = status.get('metadata', {})
+                if status['status'] != 'PASS' or info.get('alpha') != 0.4:
+                    raise ValueError(f'Unverified or incompatible overlay: {dataset}/{model}')
+                method = info.get('method_metadata', {})
+                sample['model_records'][model] = dict(
+                    status='PASS', signature=status.get('signature'),
+                    checkpoint=info.get('checkpoint', method.get('checkpoint')),
+                    config=info.get('config', method.get('config')),
+                    alpha=info['alpha'], spec_sha256=info.get('spec_sha256'),
+                    input_path=info.get('input_path'), protocol_id=info.get('protocol_id'))
+                sample['status_files'].append(dict(path=f'{dataset}/{sample_id}/{model}_status.json',
+                                                   bytes=len(status_raw), sha256=sha(status_raw)))
+            palettes = {record['spec_sha256'] for record in sample['model_records'].values()}
+            if len(palettes) != 1 or None in palettes:
+                raise ValueError(f'Inconsistent shared palette: {dataset}')
+            protocol = sample['model_records']['full']['protocol_id']
+            split = re.search(r'_(val|test)(?=[_0-9]|$)', protocol or '')
+            if split is None:
+                raise ValueError(f'Cannot verify source split: {dataset}/{protocol}')
+            sample['source_split'] = split.group(1)
+            samples[dataset] = sample
+
+    replaced = 0
+    for binding in bindings['bindings']:
+        dataset, column = binding['dataset'], binding['column']
+        if dataset not in selected:
+            continue
+        raw, embedded = payloads[dataset, column]
+        cell = cells[binding['embedded_cell_id']]
+        style = cell.get('style')
+        replacement = 'image=data:image/png,' + base64.b64encode(embedded).decode()
+        updated, count = re.subn(r'image=data:image/png,[^;]*', replacement, style)
+        if count != 1:
+            raise ValueError(f'Expected one embedded image in cell {cell.get("id")}')
+        cell.set('style', updated)
+        relative = f'{dataset}/{selected[dataset]}/{FILES[column]}'
+        binding.update(sample=selected[dataset], sha256=sha(raw),
+                       original_asset_path=f'paper/figures/assets/qualitative/{relative}',
+                       remote_source=f"{transfer['remote_root']}/{relative}",
+                       embedded_png_sha256=sha(embedded))
+        replaced += 1
+    if replaced != len(selected) * len(FILES):
+        raise ValueError('Incomplete row replacement.')
+    if geometry != {key: ET.tostring(cell.find('mxGeometry')) if cell.find('mxGeometry') is not None else None
+                    for key, cell in cells.items()}:
+        raise ValueError('Image replacement must not change layout geometry.')
+    old_root = manifest.pop('remote_root', None)
+    roots = manifest.setdefault('remote_roots', {})
+    for i, old in enumerate(manifest['samples']):
+        dataset = old['dataset']
+        roots.setdefault(dataset, old.get('remote_root', old_root))
+        if dataset in samples:
+            manifest['samples'][i] = samples[dataset]
+            roots[dataset] = transfer['remote_root']
+    bindings['embedded_preprocessing'] = (
+        'Replaced panels use RGB thumbnails with maximum side 512, displayed in the existing '
+        '180x180 square cells without cropping. Unselected panels are retained without re-encoding.')
+    manifest['storage'] = ('72 figure images embedded in qualitative_comparison.drawio; source_files '
+                           'and status_files retain server paths and SHA256. Standalone images are not retained.')
+    manifest['latest_sample_update'] = dict(selected=selected, replaced_panels=replaced,
+                                           archive_sha256=sha(args.archive.read_bytes()))
+    tree.write(source, encoding='utf-8', xml_declaration=True)
+    save(bp, bindings)
+    save(mp, manifest)
+    print(f'Updated {len(selected)} rows / {replaced} panels; preserved the existing layout and other rows.')
+
+
+if __name__ == '__main__':
+    main()

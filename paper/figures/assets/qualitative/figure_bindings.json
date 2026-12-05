@@ -205,93 +205,93 @@
     },
     {
       "dataset": "openearthmap",
-      "sample": "002_accra_30",
+      "sample": "038_kagera_17",
       "column": "Input",
-      "sha256": "143a4835dd4ecce9edc133c547f1e98525b9f0047951539fb0af4926aacb3bed",
-      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/002_accra_30/original.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/openearthmap/002_accra_30/original.png",
+      "sha256": "aac39154ec523ec31193fa8c6e56ba05a4d653bdf837ca0c667dd47084a15050",
+      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/038_kagera_17/original.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/openearthmap/038_kagera_17/original.png",
       "embedded_cell_id": "35",
-      "embedded_png_sha256": "5bc3f067cc7f0f2a6eaeffdb36458fac63752177b202da323dc552278e8b02c3"
+      "embedded_png_sha256": "0d2b899aedc275f09c3bead0e499ed0f5a1363422358c0a08fde2cab134cbd96"
     },
     {
       "dataset": "openearthmap",
-      "sample": "002_accra_30",
+      "sample": "038_kagera_17",
       "column": "Ground truth",
-      "sha256": "f44fda1e54e7f1ffd82f4b9da83e187ad8b187b8b9b7bb23c5df50869664db98",
-      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/002_accra_30/gt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/openearthmap/002_accra_30/gt_overlay.png",
+      "sha256": "07189d74f2aa6f94f583c8d453132c1cdd1b9023cf5fb7733a407a5ed8e6828b",
+      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/038_kagera_17/gt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/openearthmap/038_kagera_17/gt_overlay.png",
       "embedded_cell_id": "36",
-      "embedded_png_sha256": "d526ab6d48ffd1dc1d91d16e84a119d542d15c9a3ba0c1df7a7a7be080f13a52"
+      "embedded_png_sha256": "74b7c07be37b7482ba5ad2992272592ecff9d5cab9d2e3cff04eacffe734652c"
     },
     {
       "dataset": "openearthmap",
-      "sample": "002_accra_30",
+      "sample": "038_kagera_17",
       "column": "Pi-Seg",
-      "sha256": "350863460f4c8d4cdfe1cfdcdbf119f1e2c7431809736faba6cc015c09ea72e2",
-      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/002_accra_30/piseg_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/openearthmap/002_accra_30/piseg_overlay.png",
+      "sha256": "751ebdd711feeb57e06f5fc0c156feede5c8a9e12712a4b1c7f499227206d58d",
+      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/038_kagera_17/piseg_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/openearthmap/038_kagera_17/piseg_overlay.png",
       "embedded_cell_id": "37",
-      "embedded_png_sha256": "c0910112f8fa80d452d3bea284d4c15d0ffdee18dce80894a272c25ebb7a0f52"
+      "embedded_png_sha256": "f6fa0270a45c488d40747cfb8eeae6ae1779ea6f74ea7783c8b851bdf4cb7b20"
     },
     {
       "dataset": "openearthmap",
-      "sample": "002_accra_30",
+      "sample": "038_kagera_17",
       "column": "RSKT-Seg",
-      "sha256": "d51505b7a94590e3bc0c5629ff33cebfc3f4d1a94a714ba474268bff87b7b61f",
-      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/002_accra_30/rskt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/openearthmap/002_accra_30/rskt_overlay.png",
+      "sha256": "2de0e6d2898cd7e82da1f0013a22750e0f007be7cd2b3f3b987ba451124c098f",
+      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/038_kagera_17/rskt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/openearthmap/038_kagera_17/rskt_overlay.png",
       "embedded_cell_id": "38",
-      "embedded_png_sha256": "9c186dc602b546cd6bf6caa5557148dbf590b0c0adf5ab7008da200947f7b3a6"
+      "embedded_png_sha256": "d37b1e8ce2307a5acd524f18b8ff6b86bb8d2d62537d52223dbbaa9a5f3bf366"
     },
     {
       "dataset": "openearthmap",
-      "sample": "002_accra_30",
+      "sample": "038_kagera_17",
       "column": "SegEarth-OV",
-      "sha256": "f528db8b71842f4f4d0f691dbbc07e2514a56fdfef0fca076bb168ba7cfc525c",
-      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/002_accra_30/segearth_ov_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/openearthmap/002_accra_30/segearth_ov_overlay.png",
+      "sha256": "e90bb84fce12e03b3c33cb06b196221fc039f12d5b7b833ce36fa60d93ceb4b7",
+      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/038_kagera_17/segearth_ov_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/openearthmap/038_kagera_17/segearth_ov_overlay.png",
       "embedded_cell_id": "39",
-      "embedded_png_sha256": "0f8ecf74325d2e658daf6aa7137a7e91b919a7f719e586eca9bd15e6341f081c"
+      "embedded_png_sha256": "28d99a5947b6e302f230481ddc8eae5db5bb7e58a9d9f4a0cd834662bfefc068"
     },
     {
       "dataset": "openearthmap",
-      "sample": "002_accra_30",
+      "sample": "038_kagera_17",
       "column": "SegEarth-OV3",
-      "sha256": "1b8995f8ab34a0e88623c3eef56890a1234d74be552fa3d5bd3cdc803b90abe0",
-      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/002_accra_30/segearth_ov3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/openearthmap/002_accra_30/segearth_ov3_overlay.png",
+      "sha256": "c27ecc67abf8ff97decac673796120c60efdf241451cf39cd43daadeb200230a",
+      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/038_kagera_17/segearth_ov3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/openearthmap/038_kagera_17/segearth_ov3_overlay.png",
       "embedded_cell_id": "40",
-      "embedded_png_sha256": "a77f2788d0378242e7dcefac5cb20f485600d527e2812fa61fe7664da39fab53"
+      "embedded_png_sha256": "37234bf7b0ace78bb0fc7ebb1328051d1449e4886099004f45e57c02cfeb2f53"
     },
     {
       "dataset": "openearthmap",
-      "sample": "002_accra_30",
+      "sample": "038_kagera_17",
       "column": "ROSE-SAM3",
-      "sha256": "5738932ab521ffef6470c102b417d3d94409354daadd17831858c1d8e6e3e1a9",
-      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/002_accra_30/rose_sam3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/openearthmap/002_accra_30/rose_sam3_overlay.png",
+      "sha256": "5678dabd38d4a7006ce7f323d759c4dda3c0874af16b16ed76e5b041b6ff44ae",
+      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/038_kagera_17/rose_sam3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/openearthmap/038_kagera_17/rose_sam3_overlay.png",
       "embedded_cell_id": "41",
-      "embedded_png_sha256": "de9d615a521bdda84a8bcc8e7289869bd3f4265c0e9bb389a1c61ce902a81f24"
+      "embedded_png_sha256": "4b3e52fc632e23c2ddc4ac4855eb3c8d67a03c827a9c17e99586257796a7f27d"
     },
     {
       "dataset": "openearthmap",
-      "sample": "002_accra_30",
+      "sample": "038_kagera_17",
       "column": "SAM 3 Semantic-only",
-      "sha256": "232c3b2adb9eb317e0112539a3b06d13cf3c1e89a0e9042082d4fade7d28b7cc",
-      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/002_accra_30/semantic_only_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/openearthmap/002_accra_30/semantic_only_overlay.png",
+      "sha256": "0d9c764787b0240d791b491dfbbf5b17c2d908164c6dde9b891e82c8be887646",
+      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/038_kagera_17/semantic_only_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/openearthmap/038_kagera_17/semantic_only_overlay.png",
       "embedded_cell_id": "42",
-      "embedded_png_sha256": "945536c9a0862559be7b8902083c7896e390be6ac6e8f3737cdeff869037ec52"
+      "embedded_png_sha256": "01f3f6b7e0a77f091c42c4e5e9eb60281b661bb7cb9be10da1cdbd999c7866d4"
     },
     {
       "dataset": "openearthmap",
-      "sample": "002_accra_30",
+      "sample": "038_kagera_17",
       "column": "ReCA-SAM3 (Ours)",
-      "sha256": "5bfdf71ba4dba7e3e81e3d83db0dbac08999451ccf714113adcb299227b84901",
-      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/002_accra_30/full_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/openearthmap/002_accra_30/full_overlay.png",
+      "sha256": "35c81383206a566e2280a5ea1ca391c90a780f6e6e725b6373a2371c17ee6702",
+      "original_asset_path": "paper/figures/assets/qualitative/openearthmap/038_kagera_17/full_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/openearthmap/038_kagera_17/full_overlay.png",
       "embedded_cell_id": "44",
-      "embedded_png_sha256": "22cd592a58dd964780533375d15c4ad4753622d8b590f2115402b2311b406569"
+      "embedded_png_sha256": "bcd5efcbd24f2d315fdd0761d4d1ae5ac393a6b717715509435ef5c2de0a72f9"
     },
     {
       "dataset": "potsdam",
@@ -299,7 +299,7 @@
       "column": "Input",
       "sha256": "a86af105ac81372a933c3e3a98c4c052bebb236f05067345282ecbca53a94f77",
       "original_asset_path": "paper/figures/assets/qualitative/potsdam/004_2_13_3072_3072_3584_3584/original.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/potsdam/004_2_13_3072_3072_3584_3584/original.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/potsdam/004_2_13_3072_3072_3584_3584/original.png",
       "embedded_cell_id": "46",
       "embedded_png_sha256": "a86af105ac81372a933c3e3a98c4c052bebb236f05067345282ecbca53a94f77"
     },
@@ -309,7 +309,7 @@
       "column": "Ground truth",
       "sha256": "e228c7594977d6cc5bd7426b521e2dbe61fbb3ab5b8235976865af45560fe6cd",
       "original_asset_path": "paper/figures/assets/qualitative/potsdam/004_2_13_3072_3072_3584_3584/gt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/potsdam/004_2_13_3072_3072_3584_3584/gt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/potsdam/004_2_13_3072_3072_3584_3584/gt_overlay.png",
       "embedded_cell_id": "47",
       "embedded_png_sha256": "e228c7594977d6cc5bd7426b521e2dbe61fbb3ab5b8235976865af45560fe6cd"
     },
@@ -317,31 +317,31 @@
       "dataset": "potsdam",
       "sample": "004_2_13_3072_3072_3584_3584",
       "column": "Pi-Seg",
-      "sha256": "4cf248487b9502f8b3134f1049af91a5a0665d9b73cf37283b1914b589a20bb8",
+      "sha256": "f6aa44149a78d8c13e330ad8202ecc00e1be0ffa7c247169637e3d700d31692a",
       "original_asset_path": "paper/figures/assets/qualitative/potsdam/004_2_13_3072_3072_3584_3584/piseg_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/potsdam/004_2_13_3072_3072_3584_3584/piseg_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/potsdam/004_2_13_3072_3072_3584_3584/piseg_overlay.png",
       "embedded_cell_id": "48",
-      "embedded_png_sha256": "4cf248487b9502f8b3134f1049af91a5a0665d9b73cf37283b1914b589a20bb8"
+      "embedded_png_sha256": "f6aa44149a78d8c13e330ad8202ecc00e1be0ffa7c247169637e3d700d31692a"
     },
     {
       "dataset": "potsdam",
       "sample": "004_2_13_3072_3072_3584_3584",
       "column": "RSKT-Seg",
-      "sha256": "4c8d4327a5b4187a99b466720af7b2cd44dd5cf84fa6a4b0463f624c55112fdf",
+      "sha256": "570c89e6afdd32330de20dd074e728517091dda4ee5ee078f414a2260e53c3f7",
       "original_asset_path": "paper/figures/assets/qualitative/potsdam/004_2_13_3072_3072_3584_3584/rskt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/potsdam/004_2_13_3072_3072_3584_3584/rskt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/potsdam/004_2_13_3072_3072_3584_3584/rskt_overlay.png",
       "embedded_cell_id": "49",
-      "embedded_png_sha256": "4c8d4327a5b4187a99b466720af7b2cd44dd5cf84fa6a4b0463f624c55112fdf"
+      "embedded_png_sha256": "570c89e6afdd32330de20dd074e728517091dda4ee5ee078f414a2260e53c3f7"
     },
     {
       "dataset": "potsdam",
       "sample": "004_2_13_3072_3072_3584_3584",
       "column": "SegEarth-OV",
-      "sha256": "5d2ae1d36b6e13fb989144675aa2eed098999c2551e8ecb22aa384ef73cfd982",
+      "sha256": "8de26c76df5cb913dc9c4141719a5c1607f43d0fe3b4c4f007c642e8d6b2f0b5",
       "original_asset_path": "paper/figures/assets/qualitative/potsdam/004_2_13_3072_3072_3584_3584/segearth_ov_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/potsdam/004_2_13_3072_3072_3584_3584/segearth_ov_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/potsdam/004_2_13_3072_3072_3584_3584/segearth_ov_overlay.png",
       "embedded_cell_id": "50",
-      "embedded_png_sha256": "5d2ae1d36b6e13fb989144675aa2eed098999c2551e8ecb22aa384ef73cfd982"
+      "embedded_png_sha256": "8de26c76df5cb913dc9c4141719a5c1607f43d0fe3b4c4f007c642e8d6b2f0b5"
     },
     {
       "dataset": "potsdam",
@@ -349,7 +349,7 @@
       "column": "SegEarth-OV3",
       "sha256": "32d1946cba38aecac3a8085306e51d9ec15becd633fbee4a4e1694738aa37ab0",
       "original_asset_path": "paper/figures/assets/qualitative/potsdam/004_2_13_3072_3072_3584_3584/segearth_ov3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/potsdam/004_2_13_3072_3072_3584_3584/segearth_ov3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/potsdam/004_2_13_3072_3072_3584_3584/segearth_ov3_overlay.png",
       "embedded_cell_id": "51",
       "embedded_png_sha256": "32d1946cba38aecac3a8085306e51d9ec15becd633fbee4a4e1694738aa37ab0"
     },
@@ -359,7 +359,7 @@
       "column": "ROSE-SAM3",
       "sha256": "efbab5c996219cb9ead2b2f80cd24dfcd2e12fb52dee7f649611a3acf1d78ce5",
       "original_asset_path": "paper/figures/assets/qualitative/potsdam/004_2_13_3072_3072_3584_3584/rose_sam3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/potsdam/004_2_13_3072_3072_3584_3584/rose_sam3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/potsdam/004_2_13_3072_3072_3584_3584/rose_sam3_overlay.png",
       "embedded_cell_id": "52",
       "embedded_png_sha256": "efbab5c996219cb9ead2b2f80cd24dfcd2e12fb52dee7f649611a3acf1d78ce5"
     },
@@ -367,111 +367,111 @@
       "dataset": "potsdam",
       "sample": "004_2_13_3072_3072_3584_3584",
       "column": "SAM 3 Semantic-only",
-      "sha256": "870973c2dbf14bb9bfd50e7a969f190d3c88d1cb7b6b798aa818530f3d2fb704",
+      "sha256": "9d0fe3012eaf3173246246594cdfc3e3cc34bbed7e2ff35fbb57cd9f1211f1aa",
       "original_asset_path": "paper/figures/assets/qualitative/potsdam/004_2_13_3072_3072_3584_3584/semantic_only_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/potsdam/004_2_13_3072_3072_3584_3584/semantic_only_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/potsdam/004_2_13_3072_3072_3584_3584/semantic_only_overlay.png",
       "embedded_cell_id": "53",
-      "embedded_png_sha256": "870973c2dbf14bb9bfd50e7a969f190d3c88d1cb7b6b798aa818530f3d2fb704"
+      "embedded_png_sha256": "9d0fe3012eaf3173246246594cdfc3e3cc34bbed7e2ff35fbb57cd9f1211f1aa"
     },
     {
       "dataset": "potsdam",
       "sample": "004_2_13_3072_3072_3584_3584",
       "column": "ReCA-SAM3 (Ours)",
-      "sha256": "4f2d4e5d8c2f897aac1e4ef0571a961986217a695b592173cdc7264c8f815bf4",
+      "sha256": "112209a206b03e44de17e6bd2ba459ae9f8132879fc3626eb8dc230ea7a8de5a",
       "original_asset_path": "paper/figures/assets/qualitative/potsdam/004_2_13_3072_3072_3584_3584/full_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/potsdam/004_2_13_3072_3072_3584_3584/full_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/potsdam/004_2_13_3072_3072_3584_3584/full_overlay.png",
       "embedded_cell_id": "55",
-      "embedded_png_sha256": "4f2d4e5d8c2f897aac1e4ef0571a961986217a695b592173cdc7264c8f815bf4"
+      "embedded_png_sha256": "112209a206b03e44de17e6bd2ba459ae9f8132879fc3626eb8dc230ea7a8de5a"
     },
     {
       "dataset": "uavid",
-      "sample": "000_seq21_000100_0_1080_0_1280",
+      "sample": "001_seq21_000400_0_1080_1280_2560",
       "column": "Input",
-      "sha256": "81d5de19e219e38dfd99c608f9ae5f9c8911bcf37723554a320dea54129c1f92",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/original.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/original.png",
+      "sha256": "2749de63ffa71b3cedc82cfea1ab7dcd5b4fca24ef0ca9fa15d3916475554f0d",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/001_seq21_000400_0_1080_1280_2560/original.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/uavid/001_seq21_000400_0_1080_1280_2560/original.png",
       "embedded_cell_id": "57",
-      "embedded_png_sha256": "8daf9a7c772f8b0d9040904ea0f84a813357ffe617b06539ba9d0457033666c5"
+      "embedded_png_sha256": "1d32ac5243f00115a416650d785b154562946dd19f5307e00cbc6de7408df3fd"
     },
     {
       "dataset": "uavid",
-      "sample": "000_seq21_000100_0_1080_0_1280",
+      "sample": "001_seq21_000400_0_1080_1280_2560",
       "column": "Ground truth",
-      "sha256": "53d38c8b4daa36f12dd4686958dafa02111a6af77bb473a6ab2d6ca526d57298",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/gt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/gt_overlay.png",
+      "sha256": "08dad7b83c1acc6a84a1e65d3b193326a241d6b1d7f35debff5bf2f88e16a2c7",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/001_seq21_000400_0_1080_1280_2560/gt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/uavid/001_seq21_000400_0_1080_1280_2560/gt_overlay.png",
       "embedded_cell_id": "58",
-      "embedded_png_sha256": "b8f911f019b739414b44ceb41151ec5c3e79aa21e63afa8efab9175bd57ae92b"
+      "embedded_png_sha256": "5412a90e93a6a4365926a1ab460cf4377ca245fc4f4a6cded2f96b066df444d4"
     },
     {
       "dataset": "uavid",
-      "sample": "000_seq21_000100_0_1080_0_1280",
+      "sample": "001_seq21_000400_0_1080_1280_2560",
       "column": "Pi-Seg",
-      "sha256": "8250837d164091b3bcfa73d6588ec104cda02b5a17b535f17127bdeef5aaf32b",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/piseg_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/piseg_overlay.png",
+      "sha256": "1244b34f03d62f542a68cf3200d5dfd1a23519bd6462e515dc080ced4446f8c9",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/001_seq21_000400_0_1080_1280_2560/piseg_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/uavid/001_seq21_000400_0_1080_1280_2560/piseg_overlay.png",
       "embedded_cell_id": "59",
-      "embedded_png_sha256": "8cc5191732602287cac3d511761afb51499bc3fc2343610cf11fc1ea471aa2be"
+      "embedded_png_sha256": "24c4596d86ef4dfbe2862862a5e71bfb896fb8b41431c182026af7189de9aed3"
     },
     {
       "dataset": "uavid",
-      "sample": "000_seq21_000100_0_1080_0_1280",
+      "sample": "001_seq21_000400_0_1080_1280_2560",
       "column": "RSKT-Seg",
-      "sha256": "cac9d0dcd5ae497ada091b61107216d29773eb6ac436a6e7f0b69b1f92c3416a",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/rskt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/rskt_overlay.png",
+      "sha256": "02ae537f555841fd337f47143068d87500f6f2e642f667a29c199a85ea9017e2",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/001_seq21_000400_0_1080_1280_2560/rskt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/uavid/001_seq21_000400_0_1080_1280_2560/rskt_overlay.png",
       "embedded_cell_id": "60",
-      "embedded_png_sha256": "82662247b420f5cad5bfa64559f26f264c212367d645d43b7db447efd4e39624"
+      "embedded_png_sha256": "f34c7028d237388bee242d56c9ccf20b0c6eafc2777e5fd4d71dabdfd6f148ae"
     },
     {
       "dataset": "uavid",
-      "sample": "000_seq21_000100_0_1080_0_1280",
+      "sample": "001_seq21_000400_0_1080_1280_2560",
       "column": "SegEarth-OV",
-      "sha256": "708466992260157be1c97ec8aebb7c785dd2b55e1fc53d30ea2908b059ba1fa4",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/segearth_ov_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/segearth_ov_overlay.png",
+      "sha256": "ac5e17a85084faf9e5194da59d16e2c3c74a490270b469d7b1f0d9aff900272f",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/001_seq21_000400_0_1080_1280_2560/segearth_ov_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/uavid/001_seq21_000400_0_1080_1280_2560/segearth_ov_overlay.png",
       "embedded_cell_id": "61",
-      "embedded_png_sha256": "45c2d3d0d24c459146bfafccdb1b29b37a91a7d9ec7d12cbc419c5fc9d9ae489"
+      "embedded_png_sha256": "a404e5190e4077f05aefa585405b68e443004cafe1f9771e8ed832df092306d0"
     },
     {
       "dataset": "uavid",
-      "sample": "000_seq21_000100_0_1080_0_1280",
+      "sample": "001_seq21_000400_0_1080_1280_2560",
       "column": "SegEarth-OV3",
-      "sha256": "ce94efaab106ce6aa4ec2732c122ad77fd6653b135193fa8af52b618ad0115ae",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/segearth_ov3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/segearth_ov3_overlay.png",
+      "sha256": "727d9a9315b9f166376f36f074851c558f10e42d676ca7f91253f1c3f20de8ab",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/001_seq21_000400_0_1080_1280_2560/segearth_ov3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/uavid/001_seq21_000400_0_1080_1280_2560/segearth_ov3_overlay.png",
       "embedded_cell_id": "62",
-      "embedded_png_sha256": "29c9bb23e48d60817b6c2274b94e3a983caca2fdcec6ccd10029021c9064847a"
+      "embedded_png_sha256": "5e642d7b055b9c38a61c54881cb8486975e18af91cbd6dd0f339de382cc48afd"
     },
     {
       "dataset": "uavid",
-      "sample": "000_seq21_000100_0_1080_0_1280",
+      "sample": "001_seq21_000400_0_1080_1280_2560",
       "column": "ROSE-SAM3",
-      "sha256": "95b9e42ba4cce22208380d3388b0d0b53ed5f6f966c43a60e99ffd855242fde3",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/rose_sam3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/rose_sam3_overlay.png",
+      "sha256": "e29f1ec573009ef0bf474cfe925b53850adcc031d1de31a8d64a191c98eab68e",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/001_seq21_000400_0_1080_1280_2560/rose_sam3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/uavid/001_seq21_000400_0_1080_1280_2560/rose_sam3_overlay.png",
       "embedded_cell_id": "63",
-      "embedded_png_sha256": "9902da89ec507805cef5577f145e3eb9903025e0cc10ca99084397a379ad2348"
+      "embedded_png_sha256": "252108917888393b0b2257dee2517cb63897c83e82fdec560144002af90e10d2"
     },
     {
       "dataset": "uavid",
-      "sample": "000_seq21_000100_0_1080_0_1280",
+      "sample": "001_seq21_000400_0_1080_1280_2560",
       "column": "SAM 3 Semantic-only",
-      "sha256": "6ca8d24c0b469ab66871329f7c88c300dcb2a701546a45adeda43d916168b4ea",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/semantic_only_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/semantic_only_overlay.png",
+      "sha256": "edfbecfeab0172c7bd2ee6132bc163929d005bf4136c87201c2de658276a2980",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/001_seq21_000400_0_1080_1280_2560/semantic_only_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/uavid/001_seq21_000400_0_1080_1280_2560/semantic_only_overlay.png",
       "embedded_cell_id": "64",
-      "embedded_png_sha256": "b9c825f16ff9d692dac6e0eff2bc6615c515d3bbf6ffcccf1f9e5c4859505dbc"
+      "embedded_png_sha256": "41d3d7c1d3ea43ae5220139f1494b4dc5d2c931d9c4314d12ae1f29309a57f9b"
     },
     {
       "dataset": "uavid",
-      "sample": "000_seq21_000100_0_1080_0_1280",
+      "sample": "001_seq21_000400_0_1080_1280_2560",
       "column": "ReCA-SAM3 (Ours)",
-      "sha256": "1c0a303700b22b361d50f437cb7834b94be3507e0e39969c291019a4e4eb4a27",
-      "original_asset_path": "paper/figures/assets/qualitative/uavid/000_seq21_000100_0_1080_0_1280/full_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/uavid/000_seq21_000100_0_1080_0_1280/full_overlay.png",
+      "sha256": "d8f3b87165ff48e57ae08203784d63b2f6480386b3f104c75769403a4651affe",
+      "original_asset_path": "paper/figures/assets/qualitative/uavid/001_seq21_000400_0_1080_1280_2560/full_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/uavid/001_seq21_000400_0_1080_1280_2560/full_overlay.png",
       "embedded_cell_id": "66",
-      "embedded_png_sha256": "9772d501b5a62c6b3421e8e89fedb5aebc438e9ff9f0d8bc943584c8ada03fb4"
+      "embedded_png_sha256": "30a1461421c450c00328b4912a0c429b58d82caf014f59f628ff9dad8dd3f38b"
     },
     {
       "dataset": "udd5",
@@ -565,93 +565,93 @@
     },
     {
       "dataset": "vaihingen",
-      "sample": "004_area10_512_1024_1024_1536",
+      "sample": "006_area12_0_2048_512_2560",
       "column": "Input",
-      "sha256": "b703ee22267e3784adb5c148c5075487050acb80dfeb1bcc085c24d779b6a28d",
-      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/004_area10_512_1024_1024_1536/original.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vaihingen/004_area10_512_1024_1024_1536/original.png",
+      "sha256": "de222fec029cb022a2499326d49de16e9d6ba237b4dd6a86009c78d1c6b5ab49",
+      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/006_area12_0_2048_512_2560/original.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vaihingen/006_area12_0_2048_512_2560/original.png",
       "embedded_cell_id": "79",
-      "embedded_png_sha256": "b703ee22267e3784adb5c148c5075487050acb80dfeb1bcc085c24d779b6a28d"
+      "embedded_png_sha256": "de222fec029cb022a2499326d49de16e9d6ba237b4dd6a86009c78d1c6b5ab49"
     },
     {
       "dataset": "vaihingen",
-      "sample": "004_area10_512_1024_1024_1536",
+      "sample": "006_area12_0_2048_512_2560",
       "column": "Ground truth",
-      "sha256": "58374f44448d4e77f6c1fed476e23a98ab2ddf72ad71871c223e12862b35e0c1",
-      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/004_area10_512_1024_1024_1536/gt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vaihingen/004_area10_512_1024_1024_1536/gt_overlay.png",
+      "sha256": "66cae482eb1c0112eb9a83c16e3329d3e72bb989b6007e9e00070012db828f42",
+      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/006_area12_0_2048_512_2560/gt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vaihingen/006_area12_0_2048_512_2560/gt_overlay.png",
       "embedded_cell_id": "80",
-      "embedded_png_sha256": "58374f44448d4e77f6c1fed476e23a98ab2ddf72ad71871c223e12862b35e0c1"
+      "embedded_png_sha256": "66cae482eb1c0112eb9a83c16e3329d3e72bb989b6007e9e00070012db828f42"
     },
     {
       "dataset": "vaihingen",
-      "sample": "004_area10_512_1024_1024_1536",
+      "sample": "006_area12_0_2048_512_2560",
       "column": "Pi-Seg",
-      "sha256": "94115f69a9f2613563d075310ad2ab37219c4d58b12778c8b23944200d2e7f2e",
-      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/004_area10_512_1024_1024_1536/piseg_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vaihingen/004_area10_512_1024_1024_1536/piseg_overlay.png",
+      "sha256": "faffeb25d6c813770cb8f6c1cdf8102d8457a2435f83bfcb2fd75c5a0e3afc01",
+      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/006_area12_0_2048_512_2560/piseg_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vaihingen/006_area12_0_2048_512_2560/piseg_overlay.png",
       "embedded_cell_id": "81",
-      "embedded_png_sha256": "94115f69a9f2613563d075310ad2ab37219c4d58b12778c8b23944200d2e7f2e"
+      "embedded_png_sha256": "faffeb25d6c813770cb8f6c1cdf8102d8457a2435f83bfcb2fd75c5a0e3afc01"
     },
     {
       "dataset": "vaihingen",
-      "sample": "004_area10_512_1024_1024_1536",
+      "sample": "006_area12_0_2048_512_2560",
       "column": "RSKT-Seg",
-      "sha256": "545e9493589404892daa46399eac9515bee4ad2ae1f00cabf30ac96940dbffb9",
-      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/004_area10_512_1024_1024_1536/rskt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vaihingen/004_area10_512_1024_1024_1536/rskt_overlay.png",
+      "sha256": "a4c1656cf1f8e4fa77d5669f4511a795e009d4738f27cd1c88f35a87168d3d1a",
+      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/006_area12_0_2048_512_2560/rskt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vaihingen/006_area12_0_2048_512_2560/rskt_overlay.png",
       "embedded_cell_id": "82",
-      "embedded_png_sha256": "545e9493589404892daa46399eac9515bee4ad2ae1f00cabf30ac96940dbffb9"
+      "embedded_png_sha256": "a4c1656cf1f8e4fa77d5669f4511a795e009d4738f27cd1c88f35a87168d3d1a"
     },
     {
       "dataset": "vaihingen",
-      "sample": "004_area10_512_1024_1024_1536",
+      "sample": "006_area12_0_2048_512_2560",
       "column": "SegEarth-OV",
-      "sha256": "912721fec3689da7b59e3d3d3e61cdfe840fe14e3f837c6600db7d356d154209",
-      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/004_area10_512_1024_1024_1536/segearth_ov_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vaihingen/004_area10_512_1024_1024_1536/segearth_ov_overlay.png",
+      "sha256": "5cec93a13021b8a107398a3be1e7f67965006f46c73d4a602b2b006e5b15a3e3",
+      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/006_area12_0_2048_512_2560/segearth_ov_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vaihingen/006_area12_0_2048_512_2560/segearth_ov_overlay.png",
       "embedded_cell_id": "83",
-      "embedded_png_sha256": "912721fec3689da7b59e3d3d3e61cdfe840fe14e3f837c6600db7d356d154209"
+      "embedded_png_sha256": "5cec93a13021b8a107398a3be1e7f67965006f46c73d4a602b2b006e5b15a3e3"
     },
     {
       "dataset": "vaihingen",
-      "sample": "004_area10_512_1024_1024_1536",
+      "sample": "006_area12_0_2048_512_2560",
       "column": "SegEarth-OV3",
-      "sha256": "4ace07b29aac62cb41db02f8e34c9e7c41923aa872485e8b33fe578cf7919481",
-      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/004_area10_512_1024_1024_1536/segearth_ov3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vaihingen/004_area10_512_1024_1024_1536/segearth_ov3_overlay.png",
+      "sha256": "5f72349423f2ddaf4817423474e60d32eae4354c7c26722b467141174b28396d",
+      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/006_area12_0_2048_512_2560/segearth_ov3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vaihingen/006_area12_0_2048_512_2560/segearth_ov3_overlay.png",
       "embedded_cell_id": "84",
-      "embedded_png_sha256": "4ace07b29aac62cb41db02f8e34c9e7c41923aa872485e8b33fe578cf7919481"
+      "embedded_png_sha256": "5f72349423f2ddaf4817423474e60d32eae4354c7c26722b467141174b28396d"
     },
     {
       "dataset": "vaihingen",
-      "sample": "004_area10_512_1024_1024_1536",
+      "sample": "006_area12_0_2048_512_2560",
       "column": "ROSE-SAM3",
-      "sha256": "a591fab7d029275f0aff7285a57a933125fde176bcef9f4254158521efdcff81",
-      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/004_area10_512_1024_1024_1536/rose_sam3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vaihingen/004_area10_512_1024_1024_1536/rose_sam3_overlay.png",
+      "sha256": "d77fdd04a93b72a040a6b874b2a6a2ac296f2a68dd0846e7787e31cfd96ef00e",
+      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/006_area12_0_2048_512_2560/rose_sam3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vaihingen/006_area12_0_2048_512_2560/rose_sam3_overlay.png",
       "embedded_cell_id": "85",
-      "embedded_png_sha256": "a591fab7d029275f0aff7285a57a933125fde176bcef9f4254158521efdcff81"
+      "embedded_png_sha256": "d77fdd04a93b72a040a6b874b2a6a2ac296f2a68dd0846e7787e31cfd96ef00e"
     },
     {
       "dataset": "vaihingen",
-      "sample": "004_area10_512_1024_1024_1536",
+      "sample": "006_area12_0_2048_512_2560",
       "column": "SAM 3 Semantic-only",
-      "sha256": "c8d746020b6de0ff26962d7abbc75c1dddef167935a44f0b8925f43474272c76",
-      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/004_area10_512_1024_1024_1536/semantic_only_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vaihingen/004_area10_512_1024_1024_1536/semantic_only_overlay.png",
+      "sha256": "18283d89a7ee7ce1b44e031751df9cc3bcf385485c89da65d0dc10857d0533c1",
+      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/006_area12_0_2048_512_2560/semantic_only_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vaihingen/006_area12_0_2048_512_2560/semantic_only_overlay.png",
       "embedded_cell_id": "86",
-      "embedded_png_sha256": "c8d746020b6de0ff26962d7abbc75c1dddef167935a44f0b8925f43474272c76"
+      "embedded_png_sha256": "18283d89a7ee7ce1b44e031751df9cc3bcf385485c89da65d0dc10857d0533c1"
     },
     {
       "dataset": "vaihingen",
-      "sample": "004_area10_512_1024_1024_1536",
+      "sample": "006_area12_0_2048_512_2560",
       "column": "ReCA-SAM3 (Ours)",
-      "sha256": "1d49d9daba0de1fd14d29a653e402b3de06396c48a4062e1c8f5e1b15ad75472",
-      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/004_area10_512_1024_1024_1536/full_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vaihingen/004_area10_512_1024_1024_1536/full_overlay.png",
+      "sha256": "a4c24e6f891e20aa4f6abc4528335a5cc88666f0d7685717abd6763d16a5a52d",
+      "original_asset_path": "paper/figures/assets/qualitative/vaihingen/006_area12_0_2048_512_2560/full_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vaihingen/006_area12_0_2048_512_2560/full_overlay.png",
       "embedded_cell_id": "88",
-      "embedded_png_sha256": "1d49d9daba0de1fd14d29a653e402b3de06396c48a4062e1c8f5e1b15ad75472"
+      "embedded_png_sha256": "a4c24e6f891e20aa4f6abc4528335a5cc88666f0d7685717abd6763d16a5a52d"
     },
     {
       "dataset": "vdd",
@@ -659,7 +659,7 @@
       "column": "Input",
       "sha256": "a7c8960d72c204c7ea7c525b29488b2edab08e97e7172c6adbf19c9540915f8a",
       "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/original.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/original.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vdd/034_DJI_10529/original.png",
       "embedded_cell_id": "90",
       "embedded_png_sha256": "b7b55a9676646f14ff3a11a3772998fc6a3db8b9e765386a33973b06309f3b45"
     },
@@ -669,7 +669,7 @@
       "column": "Ground truth",
       "sha256": "0f06fcf3ac9d61ea5e6f905e5ae2bde3cdc6f31036f763127c50c0fabfffea1c",
       "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/gt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/gt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vdd/034_DJI_10529/gt_overlay.png",
       "embedded_cell_id": "91",
       "embedded_png_sha256": "e4ac83f054f821761daa1281a10eb9c3a9c54cc6c3b26bb5e7a9646b32f408e5"
     },
@@ -677,41 +677,41 @@
       "dataset": "vdd",
       "sample": "034_DJI_10529",
       "column": "Pi-Seg",
-      "sha256": "28b1cc68de5e273e284c47bb75e13304d5d3dc99277ab17eaf6312957ef372c0",
+      "sha256": "6d21efe7827f40a2c0a9fc5c5ccacda7bc42518d5bedb1484b0e5f0ddda2d6f2",
       "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/piseg_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/piseg_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vdd/034_DJI_10529/piseg_overlay.png",
       "embedded_cell_id": "92",
-      "embedded_png_sha256": "01785ee9faa1f70d4884003de0feba9db9331a8c87c3e48e56dffbb657edd824"
+      "embedded_png_sha256": "3118326ae8193c372d734a0089c788f0826c150d17a8c99e5163cb9b8a44a187"
     },
     {
       "dataset": "vdd",
       "sample": "034_DJI_10529",
       "column": "RSKT-Seg",
-      "sha256": "67f0022841f3f5034ea0aef9bb1d723bd353963b9cef1e532ab67391b2031644",
+      "sha256": "ec3408bfec133d6f8aa669b0c66849f4b4808b2b46051d0a40a244b327d29551",
       "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/rskt_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/rskt_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vdd/034_DJI_10529/rskt_overlay.png",
       "embedded_cell_id": "93",
-      "embedded_png_sha256": "86cba019f25d195c820d2c254f4dc2b6a8d4bccf347cd36e9f013392a52a99a2"
+      "embedded_png_sha256": "86da3a3dde6e9c8a1761c0475d5a8f9798cdd4a40084fd9c2ff13122e3890ad3"
     },
     {
       "dataset": "vdd",
       "sample": "034_DJI_10529",
       "column": "SegEarth-OV",
-      "sha256": "83747393b19d006c437e6d058ba68ab66306a12cf16235c1a09578af1a38d1ea",
+      "sha256": "160797cf101464380804da841b399077371a4502f4991669ab3dd15d0511b7c0",
       "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/segearth_ov_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/segearth_ov_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vdd/034_DJI_10529/segearth_ov_overlay.png",
       "embedded_cell_id": "94",
-      "embedded_png_sha256": "44585dc84784ec2b22f8c2491a727cc4f1c94f340366c96856870632a706619e"
+      "embedded_png_sha256": "c4a788e9245ef572dffa09a1531aea015ecd01eb653e783ddeb9096dc616160e"
     },
     {
       "dataset": "vdd",
       "sample": "034_DJI_10529",
       "column": "SegEarth-OV3",
-      "sha256": "76c6b1ef4e90c1822935c7e3bccbb6b8f0cfdeb38167686fd25edaf4ae3f8127",
+      "sha256": "e93c4617fc58be5cce35d763ad7ca68f5023d09d6f1583c2be12ebd3dad32cc5",
       "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/segearth_ov3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/segearth_ov3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vdd/034_DJI_10529/segearth_ov3_overlay.png",
       "embedded_cell_id": "95",
-      "embedded_png_sha256": "b37275c292000055ad678240b1487dcfab37b4225096ebf7a7538b2297a6be24"
+      "embedded_png_sha256": "b279fe639df379bf5b8767919bbb241328ad9eddde45ff6d5c0a51cba783dba4"
     },
     {
       "dataset": "vdd",
@@ -719,7 +719,7 @@
       "column": "ROSE-SAM3",
       "sha256": "eb63568277399ca73e8c978d4d8493d1acff1f2aa87db510b004fb4ad433cceb",
       "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/rose_sam3_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/rose_sam3_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vdd/034_DJI_10529/rose_sam3_overlay.png",
       "embedded_cell_id": "96",
       "embedded_png_sha256": "c5788ec0fdfa1c357d0cae9a790850f7f9d34d371a1b64552706c6e6ae50279c"
     },
@@ -727,21 +727,21 @@
       "dataset": "vdd",
       "sample": "034_DJI_10529",
       "column": "SAM 3 Semantic-only",
-      "sha256": "4da5ba26373052959bb35101b96062505774becc52be814bac4824f2384c448d",
+      "sha256": "8dcd5eb5b67574641c8ba4bc7dc98e621a457687242af7106815fab428ee40a9",
       "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/semantic_only_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/semantic_only_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vdd/034_DJI_10529/semantic_only_overlay.png",
       "embedded_cell_id": "97",
-      "embedded_png_sha256": "b0bfa9f1c07664c90cc447363ed483b4e28f5deada2c5f1e8ac3b206d83d2484"
+      "embedded_png_sha256": "820b644efefbd9020d95bc13cc1eed108db02fd7728444309d99ca8699ef4f51"
     },
     {
       "dataset": "vdd",
       "sample": "034_DJI_10529",
       "column": "ReCA-SAM3 (Ours)",
-      "sha256": "d72c0ef8afa9ee8ae6de26f2f0c8e6d5ccfda6d498a56f65d1650b7375fc3237",
+      "sha256": "127d821943a69ff573ac1d01d44d6a2ce551efc3ba29f33cca49fe6a7d57795d",
       "original_asset_path": "paper/figures/assets/qualitative/vdd/034_DJI_10529/full_overlay.png",
-      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_nine_seed42/vdd/034_DJI_10529/full_overlay.png",
+      "remote_source": "/root/autodl-tmp/ovrs_baselines/results/visualization_eight_seed42/vdd/034_DJI_10529/full_overlay.png",
       "embedded_cell_id": "99",
-      "embedded_png_sha256": "9ff3a35ed8c749cd02d486c94d0ad1e0afbce30c4c2ca910f9ca8e584c9626ba"
+      "embedded_png_sha256": "329e78658fce0cee3a3a2e2f76d840c78488dadc0ff1d295cc9cf50bd21155ea"
     }
   ],
   "storage": "Images are self-contained in figures/src/qualitative_comparison.drawio. Original server file hashes are provenance records, not retained external assets.",
@@ -750,5 +750,5 @@
     180
   ],
   "display_transform": "Nonuniform scaling to square display cells; embedded source image data unchanged",
-  "embedded_preprocessing": "New UAVid/VDD source panels downsampled to maximum 512 pixels per side for embedding; all display cells stretched to 180x180 without cropping."
+  "embedded_preprocessing": "Replaced panels use RGB thumbnails with maximum side 512, displayed in the existing 180x180 square cells without cropping. Unselected panels are retained without re-encoding."
 }

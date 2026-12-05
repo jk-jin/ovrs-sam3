@@ -46,6 +46,17 @@ python paper/scripts/build_experiment_tables.py --draft
 
 重新导入服务器JSON归档并刷新选择器：`python3 paper/scripts/import_server_results.py <archive.tar.gz>`。导入器验证完整记录后替换本地结果快照，按真实协议与权重SHA256登记选择器；不会修改文献报告值。
 
+## 定性样本替换
+
+`update_qualitative_samples.py` 从服务器素材归档替换 Figure 5 的选定数据集行。归档需含 `transfer_manifest.json`，其中 `remote_root`、`selected` 与 `files` 分别记录来源根目录、数据集到样本 ID 的映射、逐文件大小及 SHA256；各样本目录包含原图、GT、七个模型的 overlay 和对应 PASS 状态 JSON。
+
+```bash
+python3 paper/scripts/update_qualitative_samples.py /path/to/selected_samples.tar.gz
+python3 paper/scripts/export_figures.py
+```
+
+替换保留八行九列的现有布局，输入图片按最长边不超过 512 像素嵌入，在原有正方形图格中显示且不裁剪。未选中行保留原始嵌入内容。素材来源与原文件／嵌入文件哈希同步写入 `figures/assets/qualitative/` 的两个清单；不生成新模型预测，也不更新定量实验数据。
+
 ## 数据柱状图
 
 生成器使用 Matplotlib 导出矢量 PDF：两方法、七类别、柱顶一位小数、零起点、灰色基线与蓝色 Full。图的 JSON 保存未舍入 IoU、mIoU 和正式选择器。架构图继续使用 draw.io，二者分别维护在 figure_manifest.json 的 figures 与 data_figures 中。

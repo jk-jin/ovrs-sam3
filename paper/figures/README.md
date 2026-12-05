@@ -32,6 +32,10 @@
 
 定性对比图现已使用用户指定的八个目标数据集样本：iSAID、LoveDA、OpenEarthMap、Potsdam、UAVid、UDD5、Vaihingen、VDD。列为 Input、Ground truth、Pi-Seg、RSKT-Seg、SegEarth-OV、SegEarth-OV3、ROSE-SAM3、SAM 3 Semantic-only、ReCA-SAM3，共72张真实图片（9列）。GT与预测使用服务器原始overlay，所有图格统一为180×180的正方形，非方形源图直接拉伸显示，不裁剪，不增添裁剪框或人工修饰预测。素材与SHA256见 [assets/qualitative/manifest.json](assets/qualitative/manifest.json)，图内绑定见 [assets/qualitative/figure_bindings.json](assets/qualitative/figure_bindings.json)。直接编辑自包含的 draw.io 源图后运行导出器；图已接入实验正文。所选单图不是数据集总体性能证据。
 
+OpenEarthMap、Potsdam、UAVid、Vaihingen 和 VDD 行使用服务器 `visualization_eight_seed42` 中当前选定的原图、GT 和七种模型产物；OpenEarthMap 当前样本为 `038_kagera_17`，VDD 当前样本为 `034_DJI_10529`。其余三行保留既有素材。清单按数据集记录各自的远程来源，原始图片与状态文件均记录 SHA256；嵌入图片另记录自身 SHA256。
+
+重新选样可使用 `paper/scripts/update_qualitative_samples.py` 读取带 `transfer_manifest.json` 的服务器素材归档。脚本校验原文件哈希、PASS 状态、尺寸、配色与透明度，仅替换选中行的嵌入图片和绑定信息，保留图格几何位置及其他行；随后运行导出器同步 PDF。
+
 ## 绘图规范与编辑
 
 所有视觉规则及提交前验收表见 [STYLE_GUIDE.md](STYLE_GUIDE.md)。模型语义以本页、源码和有效配置为准；图的风格不能改变信息流含义。可编辑源图、PDF 和清单须同步，实际核对结果记录在 [source_snapshot.json](../notes/source_snapshot.json)。
@@ -55,7 +59,6 @@ python3 paper/scripts/export_figures.py --force
 
 更新图时同步提交 .drawio、PDF 和清单。定性图已经替换全部占位并加入正文；后续更换样本需同步素材清单、图内绑定及PDF。
 
-定性比较图 的 UAVid 与 VDD 行分别使用更新后测试集样例 `000_seq21_000100_0_1080_0_1280` 和 `034_DJI_10529`；其余六行保留原样。仅保留 Semantic-only 基线列，所有图格继续统一为180×180。
 
 ## LoveDA 逐类分组柱状图
 

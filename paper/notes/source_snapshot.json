@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "branch": "master",
-  "base_commit": "f5c71d0cfcced83e36dc20a8434ab08e5a6c3877",
+  "base_commit": "b2707ad8df80f7e10101ed6276a78146590235ca",
   "implementation_id": "reca-sam3-paper-ablation-v1",
-  "scope": "Add reported FPS for all five performance variants to Table V, with one-decimal display and maximum-FPS highlighting. Update the renderer and protocol; preserve benchmark raw data, other metrics, accuracy results and chart values. Paper-only changes; no GPU experiments.",
+  "scope": "Replace only the OpenEarthMap row in Figure 5 with verified server sample 038_kagera_17; retain the other seven rows, geometry, and quantitative paper inputs. No model inference or GPU experiments.",
   "implementation_boundary": {
     "current_unused_mid_extraction": false,
     "final_design_uses_mid_features": false,
@@ -18,7 +18,7 @@
   },
   "validation": {
     "paper_pdf_rebuilt_for_this_change": true,
-    "latex": "Tectonic XeTeX backend with bibliography processing; system latexmk was unavailable because xelatex.fmt was missing. External fonts only; repository build dependencies unchanged.",
+    "latex": "System latexmk/XeLaTeX; the missing xelatex format was generated under /tmp/figure5-texmf-var. No repository build dependency changes.",
     "pdf_pages": 11,
     "figure_pages": {
       "1": 2,
@@ -53,7 +53,7 @@
       }
     },
     "renderer_tests": "21 paper renderer and benchmark-source boundary tests PASS",
-    "visual_review": "Recompiled 11-page manuscript; page 9 inspected after adding FPS to single-column Table V. All six columns and five variant rows are readable, with no clipping or overfull boxes.",
+    "visual_review": "Inspected the updated standalone Figure 5 PDF and rebuilt manuscript page 10: OpenEarthMap sample 038_kagera_17, all eight rows, nine columns, labels and caption are visible without clipping.",
     "asset_manifest": "paper/figures/assets/potsdam/manifest.json",
     "uploaded_samples_inspected": 5,
     "main_sample": "029_2_13_1536_3072_2048_3584",
@@ -69,7 +69,7 @@
     "overfull_boxes": 0,
     "missing_characters": 0,
     "undefined_references": 0,
-    "known_build_warnings": "Existing font-shape substitutions, included artwork PDF-version warnings, and one underfull vbox; no overfull boxes, missing characters, or undefined references.",
+    "known_build_warnings": "Existing font-shape substitutions and one underfull vbox; no overfull boxes, missing characters, or undefined references.",
     "experiment_table_pages": {
       "7": [
         "I",
@@ -86,7 +86,7 @@
     "conclusion_page": 10,
     "references_start_page": 10,
     "all_experiment_tables_before_conclusion_and_bibliography": true,
-    "scope_check": "Only paper files modified; existing native results preserved. User benchmark summary transcribed without rounding; no GPU training or evaluation executed in this editing session.",
+    "scope_check": "Only paper figure sources, exports, provenance, helper script and related notes changed. Existing quantitative records, table selections, benchmark data and model code preserved. No GPU inference.",
     "gpu_training": false,
     "gpu_evaluation": false,
     "qualitative_comparison": {
@@ -102,16 +102,23 @@
       "cropped": false,
       "in_manuscript": true,
       "page": 10,
-      "visual_review": "Standalone exported figure inspected: 8x9 equal square cells; updated UAVid and VDD rows; Semantic x Presence removed; labels visible.",
+      "visual_review": "Standalone PDF and rebuilt manuscript page 10 inspected; 8x9 cells, no cropping or clipped labels; OpenEarthMap uses 038_kagera_17 and VDD retains 034_DJI_10529.",
       "display_cell_size": [
         180,
         180
       ],
-      "display_transform": "New UAVid/VDD source panels downsampled to maximum 512 pixels per side for embedding; all display cells stretched to 180x180 without cropping.",
+      "display_transform": "Replaced panels use RGB thumbnails with maximum side 512, displayed in the existing 180x180 square cells without cropping. Unselected panels are retained without re-encoding.",
       "updated_samples": {
-        "uavid": "000_seq21_000100_0_1080_0_1280",
+        "openearthmap": "038_kagera_17",
+        "potsdam": "004_2_13_3072_3072_3584_3584",
+        "uavid": "001_seq21_000400_0_1080_1280_2560",
+        "vaihingen": "006_area12_0_2048_512_2560",
         "vdd": "034_DJI_10529"
-      }
+      },
+      "replaced_panels": 9,
+      "unselected_panels_verified_unchanged": 63,
+      "transfer_archive_sha256": "e04bf900d2f820a3b6f6e5841cf5f01929a59162f8eadf0e6658aaac8e9bd703",
+      "manuscript_pdf_sha256": "7557ae26181e1551dac607755df72fdb6b4b56fc8f030cd5f4f3afe22d03ab18"
     },
     "asset_storage": "106 embedded images across four draw.io sources; qualitative grid contains 72 panels. Assets retain provenance JSON.",
     "clean_build_after_asset_removal": {
@@ -264,7 +271,7 @@
     "paper/scripts/test_build_experiment_tables.py": "2d22dcdddda4231752ffe47bd64fac67f8e30383cdd06d9db9756dc895c90fa0",
     "paper/notes/experiment_config_snapshot.json": "141139f6fb4b971564bac732f1f35922ff292f3ebdda9b684ee8b51154dfe630",
     "paper/notes/evaluation_protocol.md": "410d52a44546227ca065dea4cb534f0101582c67c7fccbebc450a1f0bd9a9d25",
-    "paper/notes/review.md": "03e0ff22e7155f975f0b5049246a84905d99bca93fcc650e9dfeeae49b7e343f",
+    "paper/notes/review.md": "fac37d00d1bddc32b4622b4753e9cc9c0072e57b66fa4e997b6853559d2a9547",
     "paper/README.md": "eaafd15bb5a5dccddff524c8504910512883ee08390d42e075c095c3a30518ef",
     "paper/tables/ablation_core.tex": "e7335c3c547d7267ff8b32caf43958557dbad8746fe05d7131cf9d1b1fa698b2",
     "paper/tables/ablation_freeze.tex": "a6e458ad43a1285c387d882761e068728029ff53c6ea0baf381ad6156ad9f984",
@@ -274,7 +281,7 @@
     "paper/notes/literature_fill_audit.md": "a848dba6e96a772f76ec4f3ce8a5c3abde50202a6801a4d0f2921162bf32d3ae",
     "paper/notes/manuscript_status.md": "a8784228e4935e5ffbe87d37281875cabd812877f8029b54fa7bfc3bed7d6813",
     "paper/references_extra.bib": "22a33d0fae21aecbfcf8c7565d3b8fa6048e69564ae4746d4d54462544663286",
-    "paper/scripts/README.md": "0b1dec5b020cbd577c3188c5e17fa18d3f17cfad2e0ad679eccf6f3233914037",
+    "paper/scripts/README.md": "8b3a590ac3ba143b490eee82b2cca13f8705ee3cfac267e1a27ff344d8b0bcab",
     "paper/sections/related_work.tex": "7f487d4171236866627bfc13f6adcde90373e7d7d180d9eee81b10c5aa5fea06",
     "paper/tables/build_report.json": "defd51df06c5e54bf89408fc4a706408baf43768f37ec903fbb6c804f565d1ac",
     "paper/data/comparison_audit_20261124.json": "b4e3cc1af002ab41386b93c2f11b50f01e8da5a418fd179cf001e6853e3c1d03",
@@ -322,23 +329,23 @@
     "paper/sections/conclusion.tex": "d81801bfc4b33a6cf099fafded693b0fb6c15f51902b6a8cc1dea6edeb837f4a",
     "paper/sections/introduction.tex": "8a643eac563756efe3ea29b1510489aa65b673c8c9aa0f8e80b16a7cb985ed3b",
     "paper/sections/method.tex": "5aaf7e59910d9ca062fdf023b50139a27685c163fae667b1d5afc49598db77e9",
-    "paper/figures/README.md": "d7bfb1260ae771e5409c6ce8b175bcf135f51a627e7d206e78301d1f00cc506f",
-    "paper/figures/figure_manifest.json": "7aef0e0605c05845bbc6759a86e7c9c44aaf18d4bf109d3ff9ae369ee4cd4769",
+    "paper/figures/README.md": "a9e9c6047d9ded8fa6fcaf9189037066ff1c0667ec9b0b6b88a79d45663ab199",
+    "paper/figures/figure_manifest.json": "232e850269f14ea6bd577fb21db303378b07c4073222e5da7a3178f32a40815d",
     "paper/figures/src/motivation.drawio": "34891c6bc053dca90aa1d0ba6309ee3b01182351b3490b594768a12065714c66",
     "paper/figures/src/overview.drawio": "9187b6f424f6084ef508ce2808167346fe0df74c7138640585cb9480eb3d4f03",
-    "paper/figures/src/qualitative_comparison.drawio": "7abe477e0b842fbcc388ae3cc24117850f84a6c7dfa99f9be16cadb9feb1377d",
+    "paper/figures/src/qualitative_comparison.drawio": "cec4a5e507f90609ecb3c809a1763b3dd9037449d51d7c4b3e0464b84c11df55",
     "paper/figures/src/aggregation.drawio": "fb1326e7c428135136444e8b445832e2c77a928aa122f30db8cc0f4a1697895c",
     "paper/figures/aggregation.pdf": "0499a68291cc927d36e4c2aeb8dcf6fcda1fa1909e665ef194c3bbdd457043a5",
     "paper/figures/motivation.pdf": "d7039ef47e6d1fae44af2ea225670d286f8816fc28016f0dd1b186e2bd9f9b1b",
-    "paper/figures/qualitative_comparison.pdf": "e9ad938c3c514eef8b1c4835524aa23074d76840f37d6ed3600bc97999a05fe0",
+    "paper/figures/qualitative_comparison.pdf": "e4daa10f1bea33da4bcac72dcef3337cd4c363a85a1b2378893a36b4f82a5e42",
     "paper/figures/overview.pdf": "58b3dac54fb38995f65b67d1ed78beb38ff9db2c1dde37b5b43cef24f4e3a1e3",
     "paper/figures/STYLE_GUIDE.md": "337d0249170a11bac89ab021462b05766b4601ec53095809806718b658ea2b0a",
     "paper/main.tex": "cd96849a57c12664400dfb7a8b0705a9af0eb87536239b5e0c0089451b9d7492",
     "paper/tables/main_segearth8.tex": "018eb1c1080ac66b4c83e92ddce60052e41017d281d815b736efa758ffcae4c6",
     "paper/figures/assets/potsdam/source_run.json": "27716d56a7112b079f68ed856ee9143b33aa841fc1b053a9fa26f0423bc8cc4f",
     "paper/figures/assets/potsdam/manifest.json": "1f37a7d50f3308ddf05bf51141e671e45de960023e29dfa69dd4ec6d4ec9456d",
-    "paper/figures/assets/qualitative/manifest.json": "880bad52ee7667c1225e8e4a960044a52ef843a58bc6f2a1aa8007a14aef3f1d",
-    "paper/figures/assets/qualitative/figure_bindings.json": "0edb1095201408735c28d9c0c26472c64fbe561913d704311a9f880d69c0421b",
+    "paper/figures/assets/qualitative/manifest.json": "414e04eb8630a4b34408e9343ac0cbb796b63979de5023046e6108bea2641f05",
+    "paper/figures/assets/qualitative/figure_bindings.json": "7c4ecffcbde3eca025447806322af86bdd2d32d104b5f9f4b0bdf4690bf3654b",
     "paper/data/native_results/import_audit.json": "469a36dc1f7a5a072db2962987b5fd6a10ecfc95e3e41a57591ca79a318f5d56",
     "paper/data/native_results/paper_final/manifest.json": "023b259186a039fdbf385f76ed4b0fdb5fece8a386b240afee7453c88516f44e",
     "paper/data/native_results/paper_final/text_only/seed_42/potsdam/results/evaluation_potsdam_val_step2000_potsdam_val_resize1008_v1_17e8092c.json": "7545f18910104d379f44f8d5790522950bcc82d85cd795bff3083d41df823a69",
@@ -428,9 +435,10 @@
     "paper/data/performance/provenance.json": "c84f4c3118ac8783243e49331dd5ae90d855821b1ab9b9e37df63261ee1fafcf",
     "paper/figures/loveda_per_class.json": "2fb702223bef6225b0d5790dd5ddcfd03529d0547915a8a54f6b12491cfcecba",
     "paper/figures/loveda_per_class.tex": "282ee063352a0a1f4a48c30f2796580b5710e6255be47efba42fe5e423300f69",
-    "paper/figures/loveda_per_class.pdf": "8e9bd35259f7b1eee33f28d4e7822b1b4854ec53033537734343b7d885431f1e"
+    "paper/figures/loveda_per_class.pdf": "8e9bd35259f7b1eee33f28d4e7822b1b4854ec53033537734343b7d885431f1e",
+    "paper/scripts/update_qualitative_samples.py": "cae86464e2a707d7d03ed9abf221c951d62a37acc22375a053facb43433965d1"
   },
-  "review_base_commit": "e5954676cdf60aeb1da17d7d983ab85ee8d519ef",
+  "review_base_commit": "b2707ad8df80f7e10101ed6276a78146590235ca",
   "implementation_commit": "2067a50dfa5e9b6f233144edc23a88f1ea3572b5",
   "implementation_validation": {
     "commit": "2067a50dfa5e9b6f233144edc23a88f1ea3572b5",
