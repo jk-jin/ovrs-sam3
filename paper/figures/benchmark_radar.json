@@ -1,0 +1,272 @@
+{
+  "datasets": [
+    "OpenEarthMap",
+    "LoveDA",
+    "iSAID",
+    "Potsdam",
+    "Vaihingen",
+    "UAVid",
+    "UDD5",
+    "VDD"
+  ],
+  "metric": "mIoU (%)",
+  "radial_limits": [
+    0,
+    80
+  ],
+  "notes": "Original reported literature scores; Full from evaluations.csv. Same values and selectors as the SegEarth comparison table. Training settings differ. No per-axis normalization.",
+  "series": [
+    {
+      "row_id": "ov3_original",
+      "name": "SegEarth-OV3",
+      "values": [
+        42.9,
+        47.4,
+        27.6,
+        57.8,
+        60.8,
+        54.7,
+        71.7,
+        64.5
+      ],
+      "adaptation_data": "None",
+      "literature_record_ids": {
+        "iSAID": "ov3_original_isaid",
+        "LoveDA": "ov3_original_loveda",
+        "Potsdam": "ov3_original_potsdam",
+        "Vaihingen": "ov3_original_vaihingen",
+        "UAVid": "ov3_original_uavid",
+        "UDD5": "ov3_original_udd5",
+        "VDD": "ov3_original_vdd",
+        "OpenEarthMap": "ov3_original_openearthmap"
+      },
+      "native_selection": null
+    },
+    {
+      "row_id": "proc_original",
+      "name": "ProC-SAM3",
+      "values": [
+        48.9,
+        46.1,
+        29.5,
+        58.8,
+        64.5,
+        60.0,
+        73.4,
+        67.5
+      ],
+      "adaptation_data": "None",
+      "literature_record_ids": {
+        "iSAID": "proc_original_isaid",
+        "LoveDA": "proc_original_loveda",
+        "Potsdam": "proc_original_potsdam",
+        "Vaihingen": "proc_original_vaihingen",
+        "UAVid": "proc_original_uavid",
+        "UDD5": "proc_original_udd5",
+        "VDD": "proc_original_vdd",
+        "OpenEarthMap": "proc_original_openearthmap"
+      },
+      "native_selection": null
+    },
+    {
+      "row_id": "rose_arxiv_v1",
+      "name": "ROSE-SAM3",
+      "values": [
+        49.3,
+        48.7,
+        35.1,
+        58.9,
+        65.3,
+        59.9,
+        73.7,
+        67.5
+      ],
+      "adaptation_data": "Unlabeled",
+      "literature_record_ids": {
+        "iSAID": "rose_arxiv_v1_isaid",
+        "LoveDA": "rose_arxiv_v1_loveda",
+        "Potsdam": "rose_arxiv_v1_potsdam",
+        "Vaihingen": "rose_arxiv_v1_vaihingen",
+        "UAVid": "rose_arxiv_v1_uavid",
+        "UDD5": "rose_arxiv_v1_udd5",
+        "VDD": "rose_arxiv_v1_vdd",
+        "OpenEarthMap": "rose_arxiv_v1_openearthmap"
+      },
+      "native_selection": null
+    },
+    {
+      "row_id": "adaseg_arxiv_v3",
+      "name": "AdaSeg",
+      "values": [
+        49.3,
+        49.5,
+        38.9,
+        60.2,
+        69.5,
+        66.0,
+        75.5,
+        70.1
+      ],
+      "adaptation_data": "FLAIR",
+      "literature_record_ids": {
+        "OpenEarthMap": "adaseg_arxiv_v3_openearthmap",
+        "LoveDA": "adaseg_arxiv_v3_loveda",
+        "iSAID": "adaseg_arxiv_v3_isaid",
+        "Potsdam": "adaseg_arxiv_v3_potsdam",
+        "Vaihingen": "adaseg_arxiv_v3_vaihingen",
+        "UAVid": "adaseg_arxiv_v3_uavid",
+        "UDD5": "adaseg_arxiv_v3_udd5",
+        "VDD": "adaseg_arxiv_v3_vdd"
+      },
+      "native_selection": null
+    },
+    {
+      "row_id": "full",
+      "name": "ReCA-SAM3",
+      "values": [
+        50.12977682596254,
+        51.05683205674475,
+        40.66198404198239,
+        62.693390302331444,
+        69.47667985445393,
+        66.06984265424364,
+        70.937437283029,
+        69.69751232154037
+      ],
+      "adaptation_data": "DLRSD",
+      "literature_record_ids": null,
+      "native_selection": {
+        "DLRSD": {
+          "eval_ids": [
+            "evaluation_dlrsd_val_step3000_dlrsd_ovrsisbench_official_val_resize1008_v1_6a6e7fad"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "dlrsd_ovrsisbench_official_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "iSAID-15-IgnBG": {
+          "eval_ids": [
+            "evaluation_isaid_val_step3000_isaid_15_ignbg_val_resize1008_v1_d84367be"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "isaid_15_ignbg_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "iSAID-16-BG": {
+          "eval_ids": [
+            "evaluation_isaid_val_step3000_isaid_16_bg_val_resize1008_v1_eb5859ca"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "isaid_16_bg_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "LoveDA": {
+          "eval_ids": [
+            "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_ce705b7b"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "loveda_7class_resize1008_v1",
+          "eval_split": "val"
+        },
+        "Potsdam": {
+          "eval_ids": [
+            "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_5665cbf1"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "potsdam_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "Vaihingen": {
+          "eval_ids": [
+            "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_b779f262"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "vaihingen_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "UAVid": {
+          "eval_ids": [
+            "evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_c0d892bd"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "uavid_7class_merged_car_test_resize1008_v2",
+          "eval_split": "test"
+        },
+        "UDD5": {
+          "eval_ids": [
+            "evaluation_udd_val_step3000_udd_val_resize1008_v1_da264cf6"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "udd_val_resize1008_v1",
+          "eval_split": "val"
+        },
+        "VDD": {
+          "eval_ids": [
+            "evaluation_vdd_test_step3000_vdd_test_resize1008_v2_a064434f"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "vdd_test_resize1008_v2",
+          "eval_split": "test"
+        },
+        "OpenEarthMap": {
+          "eval_ids": [
+            "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_5ad6634d"
+          ],
+          "expected_seeds": [
+            42
+          ],
+          "checkpoint_sha256_by_seed": {
+            "42": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38"
+          },
+          "eval_protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+          "eval_split": "val"
+        }
+      }
+    }
+  ]
+}

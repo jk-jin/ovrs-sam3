@@ -1,7 +1,7 @@
 {
-  "draft": true,
-  "literature_records": 228,
-  "native_records": 83,
+  "draft": false,
+  "literature_records": 236,
+  "native_records": 176,
   "missing_cells": [
     {
       "row": "pi_seg_dlrsd_vitl",
@@ -119,7 +119,8 @@
     "efficiency.tex"
   ],
   "generated_figures": [
-    "loveda_per_class"
+    "loveda_per_class",
+    "benchmark_radar"
   ],
   "efficiency_source": "performance/loveda_summary.json",
   "selected_literature_ids": [
@@ -131,6 +132,14 @@
     "active_proc_reproduction_udd5",
     "active_proc_reproduction_vaihingen",
     "active_proc_reproduction_vdd",
+    "adaseg_arxiv_v3_isaid",
+    "adaseg_arxiv_v3_loveda",
+    "adaseg_arxiv_v3_openearthmap",
+    "adaseg_arxiv_v3_potsdam",
+    "adaseg_arxiv_v3_uavid",
+    "adaseg_arxiv_v3_udd5",
+    "adaseg_arxiv_v3_vaihingen",
+    "adaseg_arxiv_v3_vdd",
     "cat_seg_dlrsd_large_dlrsd",
     "cat_seg_dlrsd_large_isaid",
     "cat_seg_dlrsd_large_loveda",

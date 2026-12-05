@@ -28,3 +28,10 @@ RSGPNet 原文 Table II 只列四个数据集，未报告 OpenEarthMap。ROSE-SA
 - 既有官方代码核验记录保存在 data/protocol_evidence_20261124.json，仅作补充证据，不作为当前引用的阻塞条件。
 
 长期约定见[comparison_policy.md](comparison_policy.md)，真正未完成工作见[manuscript_status.md](manuscript_status.md)。
+
+## AdaSeg与雷达图来源核对
+
+- AdaSeg：官方arXiv下载的2611.37175v3，PDF SHA256为635c4cd0e35e2678b4b1773bfe7b081d018cff8bc7292ddec76164f2712fdbbd；第6页Table 1完整八域行，第12页附录核对FLAIR监督、iSAID16类含背景和UAVid7类合并车辆。新增8条文献记录，按原报告展示，OEM具体样本/背景绑定不外推。
+- ProC-SAM3：官方arXiv下载2606.21863v2，SHA256与既有f21de49839da3a8c7b8e29bbd5be74686d6d5830b44359dba0908c82b89ee11d一致，第4页Table I原方法行核对。
+- ROSE-SAM3：官方arXiv下载2611.28112v1，SHA256与既有109d1df4bb393a0b3423ec657abd65bef7e6143b13765db5b051d91341165b5d一致，第7页Table I原方法行核对。
+- SegEarth-OV3：原论文Table 1的原方法行核对，保持既有文献版本选择，不改用ROSE或ProC的第三方复现行。雷达图数值全部复用主表选择，不另维护手写数值副本。

@@ -29,7 +29,7 @@
       "miou": 35.22224394346217,
       "native_selection": {
         "eval_ids": [
-          "evaluation_loveda_val_step0_loveda_7class_resize1008_v1_73b8ae32"
+          "evaluation_loveda_val_step0_loveda_7class_resize1008_v1_49121b3a"
         ],
         "expected_seeds": [
           42
@@ -39,7 +39,10 @@
         },
         "eval_protocol_id": "loveda_7class_resize1008_v1",
         "eval_split": "val"
-      }
+      },
+      "per_class_sources": [
+        "evaluation_loveda_val_step0_loveda_7class_resize1008_v1_73b8ae32"
+      ]
     },
     {
       "variant": "full",
@@ -56,7 +59,7 @@
       "miou": 51.05683205674475,
       "native_selection": {
         "eval_ids": [
-          "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_02100fe6"
+          "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_ce705b7b"
         ],
         "expected_seeds": [
           42
@@ -66,7 +69,10 @@
         },
         "eval_protocol_id": "loveda_7class_resize1008_v1",
         "eval_split": "val"
-      }
+      },
+      "per_class_sources": [
+        "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_02100fe6"
+      ]
     }
   ]
 }

@@ -21,9 +21,53 @@ def native_csv(paper,path):
 
 def current_native(paper):
     with tempfile.TemporaryDirectory() as d:
-        p=Path(d)/'native.csv';native_csv(paper,p);return m.read_native(p)
+        p=Path(d)/'native.csv';native_csv(paper,p)
+        config=json.loads((paper/'data/table_spec.json').read_text())
+        return m.load_paper_native(config,paper/'data/table_spec.json',p)
 
 class RendererBoundaries(unittest.TestCase):
+    def test_uploaded_summary_rejects_mixed_protocols_and_does_not_invent_class_iou(self):
+        paper=Path(__file__).resolve().parents[1]
+        archived_path=paper/'generated/data/results_long.csv'
+        with tempfile.TemporaryDirectory() as d:
+            archived_path=Path(d)/'native.csv';native_csv(paper,archived_path)
+            archived=m.read_native(archived_path)
+            source=paper/'data/evaluations.csv'
+            records=m.read_evaluation_summary(source,archived)
+            self.assertEqual(len(records),93)
+            full_oem=next(r for r in records.values() if r['variant_id']=='full' and r['dataset_column']=='OpenEarthMap')
+            self.assertEqual(json.loads(full_oem['per_class']),[])
+            self.assertAlmostEqual(float(full_oem['miou_percent']),50.1298,places=4)
+            full_love=next(r for r in records.values() if r['variant_id']=='full' and r['dataset_column']=='LoveDA')
+            self.assertEqual(len(json.loads(full_love['per_class'])),7)
+            self.assertNotEqual(full_love['eval_id'],full_love['per_class_source_eval_id'])
+            with source.open() as stream:
+                reader=csv.DictReader(stream);fields=reader.fieldnames;rows=list(reader)
+            # Correct units but changed evaluation images may never be mixed across variants.
+            rows[-1]['sample_list_sha256']='a'*64
+            bad=Path(d)/'bad.csv'
+            with bad.open('w',newline='') as stream:
+                writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader();writer.writerows(rows)
+            with self.assertRaises(m.DataError):m.read_evaluation_summary(bad,archived)
+
+    def test_radar_reuses_table_scores_and_common_scale(self):
+        paper=Path(__file__).resolve().parents[1]
+        data=json.loads((paper/'figures/benchmark_radar.json').read_text())
+        config=json.loads((paper/'data/table_spec.json').read_text())
+        native=current_native(paper);literature=m.read_literature(paper/'data/literature_results.csv')
+        registry={r['row_id']:r for r in config['main_rows']}
+        self.assertEqual(data['radial_limits'],[0,80])
+        self.assertEqual(len(data['series']),5)
+        for series in data['series']:
+            row=registry[series['row_id']]
+            for dataset,value in zip(data['datasets'],series['values']):
+                key='iSAID-16-BG' if dataset=='iSAID' else dataset
+                expected=(m.native_value(row['native_selection'][key],native,row,dataset,config)[1]
+                          if row['panel']=='native' else m.resolve(row,dataset,literature,native,config,[])[1])
+                self.assertEqual(value,expected)
+        main=(paper/'main.tex').read_text()
+        self.assertLess(main.index('figures/benchmark_radar'),main.index('sections/introduction'))
+
     def test_performance_summary_preserves_user_precision_and_rejects_inconsistent_records(self):
         import copy
         paper=Path(__file__).resolve().parents[1]
@@ -200,7 +244,7 @@ class RendererBoundaries(unittest.TestCase):
         audit=json.loads((paper/'data/comparison_audit_20261124.json').read_text())
         config=json.loads((paper/'data/table_spec.json').read_text())
         selected={rid for r in config['main_rows'] for rid in r.get('literature_record_ids',{}).values()}
-        self.assertEqual(len(selected),167)
+        self.assertEqual(len(selected),175)
         self.assertEqual({r['result_id'] for r in audit['records']},selected)
         sources=m.read_literature(paper/'data/literature_results.csv')
         for r in audit['records']:
@@ -238,7 +282,7 @@ class RendererBoundaries(unittest.TestCase):
         config=json.loads((paper/'data/table_spec.json').read_text())
         records=m.read_literature(paper/'data/literature_results.csv')
         registry={r['row_id']:r for r in config['main_rows']}
-        for layout,count in zip(config['comparison_tables'],[12,14]):
+        for layout,count in zip(config['comparison_tables'],[12,15]):
             self.assertEqual(len(layout['row_ids']),count)
             self.assertEqual(layout['row_ids'][-2:],['full','semantic_only'])
             self.assertNotIn('semantic_presence',layout['row_ids'])
@@ -344,7 +388,7 @@ class RendererBoundaries(unittest.TestCase):
         records=m.read_literature(paper/'data/literature_results.csv')
         bib=(paper/'references.bib').read_text()+(paper/'references_extra.bib').read_text()
         keys=set(re.findall(r'@\w+\{([^,]+)',bib))
-        self.assertEqual(len(config['main_rows']),24)
+        self.assertEqual(len(config['main_rows']),25)
         self.assertNotIn('additional_rows',config)
         self.assertFalse({'gfmr','cb','prs'} & {r['method_id'] for r in config['main_rows']})
         for row in config['main_rows']:

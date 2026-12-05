@@ -17,9 +17,11 @@ SAM 3 特征提取、提示编码、条件编码器、Pixel Decoder 与分割头
 各训练变体按 LoveDA 七类 mIoU 选择一份权重，用于全部数据集、两套协议与表格。本地结果使用随机种子42，不报告单种子标准差。主表 Avg. 对各协议八项mIoU等权平均，消融表 Avg. 对LoveDA、Potsdam、OpenEarthMap与UDD5四项mIoU等权平均；均值由未舍入数值计算。所有表格保留一位小数，成绩列最优值加粗，并列最优同时标注。验证图像统一缩放至 1008×1008，关闭测试时增强，同一数据集固定类别提示与后处理阈值。同义提示按语义类别逐像素取最大值合并；有背景的数据集执行低概率过滤。iSAID 两种评测复用同一方法及种子的权重。
 
 \subsection{与现有方法的比较}
-表~\ref{tab:main_rskt8} 按 RSKT-Seg 协议比较使用遥感分割标注训练的方法，表~\ref{tab:main_segearth8} 按 SegEarth-OV 协议比较免训练方法。两张表的倒数第二行给出 ReCA-SAM3，末行补充其唯一基线 SAM 3 Semantic-only；适配数据列分别标明 DLRSD 和 None。ReCA-SAM3 始终使用 DLRSD 监督适配的同一权重，其在后一协议下的结果不代表免训练设置。
+表~\ref{tab:main_rskt8} 按 RSKT-Seg 协议比较使用遥感分割标注训练的方法，表~\ref{tab:main_segearth8} 按 SegEarth-OV 协议比较免训练方法，并单列使用 FLAIR 训练配置策略的 AdaSeg。两张表的倒数第二行给出 ReCA-SAM3，末行补充其唯一基线 SAM 3 Semantic-only；适配数据列分别标明 DLRSD 和 None。ReCA-SAM3 始终使用 DLRSD 监督适配的同一权重，其在后一协议下的结果不代表免训练设置。
 
 Semantic-only 使用原始 SAM 3 预训练权重，直接输出语义概率，不执行本文的特征聚合与监督适配。相同数据集与协议的本地结果跨表复用，iSAID 两种协议分别验证。
+
+ReCA-SAM3 在两套八域集合上的平均 mIoU 分别为 67.1\% 和 60.1\%。在后一集合中，OpenEarthMap、LoveDA、Potsdam 和 UAVid 分别达到 50.1\%、51.1\%、62.7\% 和 66.1\%；UDD5 与 VDD 仍低于 AdaSeg 的原报告值。图~\ref{fig:benchmark_radar} 与表~\ref{tab:main_segearth8} 使用相同成绩，LoveDA 开发域与不同方法的监督设置按前述约定解释。
 
 训练组优先采用 DLRSD 单源设置，其他训练数据在表中列明。文献成绩直接采用所引来源的报告值，转引及第三方复现的数据来源在表注中集中说明。
 

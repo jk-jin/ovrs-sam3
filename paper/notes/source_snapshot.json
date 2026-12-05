@@ -1,9 +1,9 @@
 {
   "date": "2026-12-05",
   "branch": "master",
-  "base_commit": "b2707ad8df80f7e10101ed6276a78146590235ca",
+  "base_commit": "df5d5c24aa5f0313376e8cca5caf63c37b5a681d",
   "implementation_id": "reca-sam3-paper-ablation-v1",
-  "scope": "Replace only the OpenEarthMap row in Figure 5 with verified server sample 038_kagera_17; retain the other seven rows, geometry, and quantitative paper inputs. No model inference or GPU experiments.",
+  "scope": "Update paper-only quantitative results from the uploaded 93-row evaluations.csv, add a first-page five-method radar chart and AdaSeg v3 reported scores; preserve existing model/runtime and qualitative figure assets.",
   "implementation_boundary": {
     "current_unused_mid_extraction": false,
     "final_design_uses_mid_features": false,
@@ -18,14 +18,15 @@
   },
   "validation": {
     "paper_pdf_rebuilt_for_this_change": true,
-    "latex": "System latexmk/XeLaTeX; the missing xelatex format was generated under /tmp/figure5-texmf-var. No repository build dependency changes.",
+    "latex": "XeLaTeX/latexmk; isolated scratch format, CTAN 2024 Chinese support packages, IEEEtran and TeX Gyre Termes fonts supplied because the environment lacked these dependencies; no repository build configuration changes.",
     "pdf_pages": 11,
     "figure_pages": {
-      "1": 2,
-      "2": 3,
-      "3": 5,
-      "4": 9,
-      "5": 10
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 6,
+      "5": 9,
+      "6": 10
     },
     "figure_sources": {
       "motivation": {
@@ -52,8 +53,8 @@
         "placeholders": 0
       }
     },
-    "renderer_tests": "21 paper renderer and benchmark-source boundary tests PASS",
-    "visual_review": "Inspected the updated standalone Figure 5 PDF and rebuilt manuscript page 10: OpenEarthMap sample 038_kagera_17, all eight rows, nine columns, labels and caption are visible without clipping.",
+    "renderer_tests": "23 paper-renderer boundary checks PASS",
+    "visual_review": "Inspected final page 1: abstract on left and radar on right; page 8: both 11-column protocol tables including AdaSeg training-policy group; page 9: LoveDA chart, ablations and efficiency table. No clipped text or overlapping chart labels.",
     "asset_manifest": "paper/figures/assets/potsdam/manifest.json",
     "uploaded_samples_inspected": 5,
     "main_sample": "029_2_13_1536_3072_2048_3584",
@@ -70,23 +71,14 @@
     "missing_characters": 0,
     "undefined_references": 0,
     "known_build_warnings": "Existing font-shape substitutions and one underfull vbox; no overfull boxes, missing characters, or undefined references.",
-    "experiment_table_pages": {
-      "7": [
-        "I",
-        "II"
-      ],
-      "8": [
-        "III",
-        "IV"
-      ],
-      "9": [
-        "V"
-      ]
-    },
+    "experiment_table_pages": [
+      8,
+      9
+    ],
     "conclusion_page": 10,
-    "references_start_page": 10,
+    "references_start_page": 11,
     "all_experiment_tables_before_conclusion_and_bibliography": true,
-    "scope_check": "Only paper figure sources, exports, provenance, helper script and related notes changed. Existing quantitative records, table selections, benchmark data and model code preserved. No GPU inference.",
+    "scope_check": "All modified files are under paper/. Model, runtime configs, Zotero references.bib, original native JSONs, timing measurements and existing draw.io/PDF artwork are unchanged.",
     "gpu_training": false,
     "gpu_evaluation": false,
     "qualitative_comparison": {
@@ -129,28 +121,29 @@
       "deleted_external_assets_required": false
     },
     "native_results": {
-      "count": 83,
+      "count": 93,
+      "archived_json_count": 83,
       "seed_set": [
         42
       ],
-      "source": "work_dirs/reca_sam3_paper/validation/paper_final",
-      "local_originals": "paper/data/native_results/paper_final",
-      "audit": "paper/data/native_results/import_audit.json",
+      "source": "paper/data/evaluations.csv",
+      "audit": "paper/data/evaluations_audit.json",
       "checks": [
-        "SHA256",
+        "CSV SHA256 and row identity",
         "completed/full sample counts",
+        "fraction/percent consistency",
         "shared checkpoint per variant",
-        "same protocol/cohort/classes/postprocess across methods",
-        "per-class IoU mean matches mIoU"
+        "same protocol/cohort/classes/postprocess across variants"
       ],
-      "efficiency_records": 5,
-      "synthetic_scores": false,
-      "efficiency_source": "paper/data/performance/loveda_summary.json"
+      "remote_json_hashes": "Reported in CSV, not locally verified from latest remote files",
+      "per_class": "No class counters supplied by CSV; archived sources reused only after full identity/config/aggregate checks",
+      "efficiency_source": "paper/data/performance/loveda_summary.json",
+      "synthetic_scores": false
     },
     "table_formatting": {
       "decimals": 1,
       "best": "maximum score/FPS and minimum parameter/latency/memory per column; displayed ties bold",
-      "ablation_last_column": "unrounded per-seed mean across LoveDA/Potsdam/UAVid",
+      "ablation_last_column": "Unrounded per-seed mean of LoveDA, Potsdam, OpenEarthMap and UDD5",
       "native_score_tables_filled": 4,
       "efficiency_left_missing": false,
       "efficiency_rows_filled": 5,
@@ -166,8 +159,8 @@
       "current_figure_number": 5
     },
     "current_table_refresh": {
-      "source": "/root/autodl-tmp/ovrs_sam3/work_dirs/reca_sam3_paper/validation/paper_final",
-      "records": 83,
+      "source": "paper/data/evaluations.csv",
+      "records": 93,
       "seed": 42,
       "baseline": "semantic_only",
       "comparison_last_rows": [
@@ -180,18 +173,17 @@
         "OpenEarthMap",
         "UDD5"
       ],
-      "raw_checksums": "paper/data/native_results/import_audit.json",
+      "audit": "paper/data/evaluations_audit.json",
       "full_averages_percent": {
-        "RSKT": 66.1,
-        "SegEarth": 58.4,
-        "ablation4": 56.8
+        "RSKT": 67.1,
+        "SegEarth": 60.1,
+        "ablation4": 58.7
       },
-      "tests": 21,
+      "tests": 23,
       "manuscript_pages_inspected": [
-        7,
+        1,
         8,
-        9,
-        10
+        9
       ],
       "gpu_evaluation_started": false
     },
@@ -220,10 +212,23 @@
       "source": "paper/figures/loveda_per_class.json",
       "pdf": "paper/figures/loveda_per_class.pdf",
       "generator": "paper/scripts/build_experiment_tables.py"
+    },
+    "benchmark_radar": {
+      "first_page": true,
+      "methods": 5,
+      "datasets": 8,
+      "shared_radial_limits": [
+        0,
+        80
+      ],
+      "source": "paper/figures/benchmark_radar.json",
+      "vector": true,
+      "source_policy": "Same native and literature selections as the SegEarth protocol table; no per-axis normalization",
+      "adaseg": "FLAIR-trained policy with frozen SAM 3, listed separately from training-free methods"
     }
   },
   "sha256": {
-    "DESIGN.md": "439973ad9abe29cb0e437fec07051bcf7442f75b2adb41a89810eb9b34d8fcef",
+    "DESIGN.md": "42d5826ea7c23e6ac6de98c0754947fab9a4071a3df38eb9e4b178cde2f94550",
     "config_dataclasses.py": "76d099f5f8343682215e3a4d88019e50bca305fb67fd1e384c27b8d2049322ad",
     "models/aggregation_attention.py": "0354e061d1361feaab45e6d7e79d51971662db5a2341e8c6a110368adcc5be48",
     "models/feature_aggregation.py": "78f067592c58335ecf2590b5ed13a3088cd4767261cfcd08cf6c339a9f2cb1c3",
@@ -234,7 +239,7 @@
     "configs/_base_/model/reca_sam3.py": "d4cc3899aa7631bc334cad6c4807a076f6bcbfe10dba845541be6c6ab82bfcf7",
     "configs/_base_/loss/semantic.py": "70778463d980794cb3e6eafd4b19cac3f519f0e8236899e0ec45e6d990aefaa1",
     "configs/experiments/_base_/dlrsd_loveda.py": "46053ae06d74b21e4f9ea32fa2e2012cf8f331e614633abd6f8650f7894bcda3",
-    "configs/suites/_paper.py": "c80093c68e6a3a2ef03b2bf82a724d14d27e2b15cd33b5765164b97587756ab1",
+    "configs/suites/_paper.py": "a38976958f021589ecebf4ef34541f36ee19b059db0c04135e828aebf62ea6eb",
     "configs/datasets/eval/deepglobe.py": "3b46b11a54e4c5b3f06f11fbd068acc1298449aee2d5defb9a6c6438126971d8",
     "configs/datasets/eval/dlrsd.py": "38f1044e8e0276ce169587ee0ed7e1d1d7b32dc14083f9eb33997c0371bc4b8a",
     "configs/datasets/eval/fast.py": "098f0a1f79bee73aaddcfadde07f337da03ebaf7abf101312f1433b1aa16b523",
@@ -244,11 +249,11 @@
     "configs/datasets/eval/gid5.py": "20297a5dd1a54dfa4b230e36b0f8b97eb4a0910b75299b669d06404eaf9c41ca",
     "configs/datasets/eval/ld50k.py": "607e6df661654a25909b1d8b81b8467b695109f16f6bbba5ce4f13ef45710623",
     "configs/datasets/eval/loveda.py": "ce5491b6a6d9f9199554a064702fb2886a7fc08a2411c755447ccfa5cea37ab8",
-    "configs/datasets/eval/potsdam.py": "ceaa37847ff72bd75c800c1e57d85b29fd282575e5cbfbea52a7055149ad95c1",
-    "configs/datasets/eval/uavid.py": "767c68f5e7ab491f60eaf8f09bf0063d950b51b670a27c6b46bda5eda294eb5b",
-    "configs/datasets/eval/udd.py": "fc8c99c32114133fcde899e9e0393b07cb690a2f40bf64b339e1f22d32d6fdb2",
-    "configs/datasets/eval/vaihingen.py": "8084a57d957dbe4885c841fcc6131bbf2adebea5332ce5bc34edbb9df455f0dc",
-    "configs/datasets/eval/vdd.py": "b64e2b616d53c29203a4d720e03c12a681f3b9b1d5ad35adf6c338d9a2f93307",
+    "configs/datasets/eval/potsdam.py": "133ff00e971a7db1740ab6261cbf08ad54c807094d9e90653acdb4bea48897d8",
+    "configs/datasets/eval/uavid.py": "4f50fab185d8cda08b2076fccdbeeae8239b5957430137d690824dafa117a271",
+    "configs/datasets/eval/udd.py": "26b80f9d6798c74ff62d43d94fc796b5ddd34d7b76c30a99080ec6430f10a1b8",
+    "configs/datasets/eval/vaihingen.py": "f6eb493bd8f213a2a8cbcc42afc924dc408a485b8d63886084f72aa5537f5eed",
+    "configs/datasets/eval/vdd.py": "13d24ecdab836240161ac4a8f69d611c4d2c069783f584377acc9aeffba361a0",
     "configs/test/deepglobe.py": "491cde0625457137eefb32549753328accd799f07680bab06af458c9e8c58e4c",
     "configs/test/dlrsd.py": "b75395652e1eb41383093d3a0f58df7e5fe1a120fce25e1a247caa4fae9ecc88",
     "configs/test/fast.py": "88f00d166a286ab67371f21e39223e21fa89be4ff923fb1b32113020a76c146c",
@@ -262,50 +267,50 @@
     "configs/test/uavid.py": "ffe1f025bcab03d210a9d5b065c7f9f3db393dec2056331dda4429d9028c7bd7",
     "configs/test/udd.py": "e65f09155d06ae731588f537936ade4d44606df84e0d9d94931806e5e7d87817",
     "configs/test/vaihingen.py": "d1e47ab46690ea015ebc4cb434a08a3222963d1e5dc535a71805a4afdee719ef",
-    "configs/test/vdd.py": "b23de43777b2e6e0c6201b54f6ff5240decf787d21ad197e8b85188c1524fc8b",
-    "paper/sections/experiments.tex": "fcf94bd16d9fed098fb88c4f8252ed408f09144de80b4a13453741eb2e3f6f6c",
-    "paper/data/table_spec.json": "b57c531da34f8dba66bb576ffd758fbe54542193c9d215885811fda18880ba81",
+    "configs/test/vdd.py": "76bed56aeca8da7041f61bbe3f196a855b0e154bcb130a13269c9890229d403a",
+    "paper/sections/experiments.tex": "a23dd462cfca1a645d8f0e21943d45c9f6ed146e3613c307c387b0651686848c",
+    "paper/data/table_spec.json": "77225b4a18baa3653a77faf2864e2b5ab8d264b85fea5488e57fd746c346ce46",
     "paper/data/experiment_plan.csv": "9af45f5a8f71e076ccbb29e2c79dc74af298ca771b85b51492afa6876d67b40d",
     "paper/export_config.json": "d55539164bbe8489fa7af545c39c582524b88babea7adbb3155b49faf7a1986b",
-    "paper/scripts/build_experiment_tables.py": "354e4e78d5f03e860d610bb9fe5701ccbd1a092a370485e045505dbe22571468",
-    "paper/scripts/test_build_experiment_tables.py": "2d22dcdddda4231752ffe47bd64fac67f8e30383cdd06d9db9756dc895c90fa0",
-    "paper/notes/experiment_config_snapshot.json": "141139f6fb4b971564bac732f1f35922ff292f3ebdda9b684ee8b51154dfe630",
-    "paper/notes/evaluation_protocol.md": "410d52a44546227ca065dea4cb534f0101582c67c7fccbebc450a1f0bd9a9d25",
-    "paper/notes/review.md": "fac37d00d1bddc32b4622b4753e9cc9c0072e57b66fa4e997b6853559d2a9547",
-    "paper/README.md": "eaafd15bb5a5dccddff524c8504910512883ee08390d42e075c095c3a30518ef",
-    "paper/tables/ablation_core.tex": "e7335c3c547d7267ff8b32caf43958557dbad8746fe05d7131cf9d1b1fa698b2",
-    "paper/tables/ablation_freeze.tex": "a6e458ad43a1285c387d882761e068728029ff53c6ea0baf381ad6156ad9f984",
+    "paper/scripts/build_experiment_tables.py": "02555f9cc36168688cf1c69b9bf40c26a4c61f9e676a361ef1197de0db721821",
+    "paper/scripts/test_build_experiment_tables.py": "9468adfc1090ef7d1b4c8cc613e61b59d17ba4136fa07c6b3e605305c0d3b07e",
+    "paper/notes/experiment_config_snapshot.json": "2c52b750aa1848d6ee01264c3b761288dc675337c703a31e150c8e9baaec2b0d",
+    "paper/notes/evaluation_protocol.md": "4a683e2f58511531970bdf41008aba7f3327541676d0a6208c777b3b36e073d0",
+    "paper/notes/review.md": "9302b156715e9aebd2e04c3aaec99c192b8b91d66702f90f7a1c4df8e14f9baa",
+    "paper/README.md": "1fa8f11a71146c52370b9ba948542ada2812f8ad02e0f907cdfd93f3cb975e21",
+    "paper/tables/ablation_core.tex": "256b538148e1e500d207a5bd52335473b95f622f5abbc8f6c3d183009a457f46",
+    "paper/tables/ablation_freeze.tex": "ac41d0165cd7d7169c872d25c5a1a0cf4425738461388c3bb3b624e143233806",
     "paper/tables/efficiency.tex": "8fbc07ae0e34b2e956307990d079bc93fb38e0a16e4aa9425b596407783e0970",
-    "paper/tables/main_rskt8.tex": "8c3bd00d8f8303b7f1d2771cc7fe948a3836f48647f8b068235f6afd2f3a70e2",
-    "paper/data/literature_results.csv": "5fdfcf3bff0bc56854533c0ec1506b1a582b08037d7f6d07f6a0f27fec194a1d",
-    "paper/notes/literature_fill_audit.md": "a848dba6e96a772f76ec4f3ce8a5c3abde50202a6801a4d0f2921162bf32d3ae",
+    "paper/tables/main_rskt8.tex": "731fdededc83fb03882aac81850769c7dc919cba8f6c10c53aa79608e2aa41ec",
+    "paper/data/literature_results.csv": "37e26ad494606f1ddee8b54090db850463f489140ddc5b230f599c96d6ba2f07",
+    "paper/notes/literature_fill_audit.md": "340b76bf8be2fc869168e0eaf25ea3ee1ff8f18bba2d8c61b9ece0f7aa1e5869",
     "paper/notes/manuscript_status.md": "a8784228e4935e5ffbe87d37281875cabd812877f8029b54fa7bfc3bed7d6813",
-    "paper/references_extra.bib": "22a33d0fae21aecbfcf8c7565d3b8fa6048e69564ae4746d4d54462544663286",
-    "paper/scripts/README.md": "8b3a590ac3ba143b490eee82b2cca13f8705ee3cfac267e1a27ff344d8b0bcab",
-    "paper/sections/related_work.tex": "7f487d4171236866627bfc13f6adcde90373e7d7d180d9eee81b10c5aa5fea06",
-    "paper/tables/build_report.json": "defd51df06c5e54bf89408fc4a706408baf43768f37ec903fbb6c804f565d1ac",
-    "paper/data/comparison_audit_20261124.json": "b4e3cc1af002ab41386b93c2f11b50f01e8da5a418fd179cf001e6853e3c1d03",
+    "paper/references_extra.bib": "76f9bb1fa05e61a0982720ff7e357fed3892a99c026edfd258f8b31f9babd2a7",
+    "paper/scripts/README.md": "e961a440f429759fb767e1419cf180ac48593f530d7b53eceabfabccc557733f",
+    "paper/sections/related_work.tex": "e6405a5f21a68faed12844792a3df35c57ef9e0f50bb69a28239e50fa92af360",
+    "paper/tables/build_report.json": "f296365df8eb38e964c3ca361c67cba149207e19a04b070ea642bcc38e549851",
+    "paper/data/comparison_audit_20261124.json": "f5e5d5a17c9975dfe1f818ef5c12a9c2013be4f43098e44592effa6434df8685",
     "paper/data/protocol_evidence_20261124.json": "2fd5a96677f3541f59e89130986b428062258f229da2bb1f3e83f2db90992a5a",
     "paper/notes/zotero_sync.md": "31457e0419daa3eff173fd10cf292118f3bab0bd0b6095f436ea3ca47fa9b208",
     "paper/references.bib": "e958b1908c78762d60ec53f55a8bf92068c98a1ecec15a52610814e57e59113f",
     "paper/AGENTS.md": "63315da792ca9e0c967af78d2c5157cb26434524fe9a9000b0af93e55c7c50a7",
-    "paper/notes/comparison_policy.md": "2def79d8225d64eab549318a1c93990b16fdc478aafbb1d33c6aac119e1d928b",
-    "README.md": "cbc0eaf3286ca35ebbd467c79c49b6e9b5ef02593315e2d832daf38443506de2",
+    "paper/notes/comparison_policy.md": "3e35a8132cc6b9a399478e391db82784896087bc50ff8ed897dab9a2faa45583",
+    "README.md": "80effd78e0dc15d62a6e4b092255b49c609c6ddd5c6d55c8e6d9ed85b48877d3",
     "configs/baselines/semantic_only.py": "f27f4e26939a5c0be903868ef1ca00c88a0f6b971d372e71741bbc1994b7fb42",
     "configs/experiments/dev/dlrsd_loveda_4k.py": "0afb188026a4185671f8164805a9985ef4234bdf66d4c4916f1a6a08a343394d",
     "configs/suites/paper_validate.py": "9f0b3ab01002fdd7e5cb10d4e91eaeb820e93a3c685b008cceb417649a570599",
     "configs/test/_base_/reca_sam3_eval.py": "7483cb2bdc90d2047c2a81de62d3af584bb8e4431cefc53a83cdfae2b88c8e62",
     "data/__init__.py": "29b95bea6cff8e8d574eddf540c00b8212e05290b1a93f4bf922f280dc3c09e7",
-    "docs/experiment_suites.md": "ec37368c2677bdaac8b1909ee1aee99c9229b0aac77b99656654b10ecf669a29",
+    "docs/experiment_suites.md": "c6657b1f62e8afad7c0db66581b29a7b4a2fcaf74d714941c98029aea2d05010",
     "docs/results_template.json": "3545bc166a2425db3fdeb0911195b733c83a640b95479851cb8b91fb396589b6",
     "engine/config.py": "551194d695780e5643db5109566026cda4caf84ffb5d294fa66ca0571ab3df55",
     "model_builder.py": "601c96ef8713728ea5d414187be1796ce03a7ab742b52ac4a61537c89fe74d40",
     "models/openclip_image_encoder.py": "586f077d47ac0753e2d38e8648ee31aebc7e011c5412843858f7da495876b51f",
     "models/task_modes.py": "d728c48a6bed9e6a3928b378f1d513efdfcea70cc79fa7fc1382821d9ddb3135",
     "tests/test_config_effective.py": "3ac2bbf87747e9a979e670cbb2a9c0d887c85df67d110e04fd5046530aa6a1fe",
-    "tests/test_experiment_suite.py": "ca38be2a173674d8b0bde1279ccb0030aa23bda2a89504b70b9f49ffc87143b3",
+    "tests/test_experiment_suite.py": "25a8d1faaf29c476f20b4f1840c2645157942ab99358ce5e025c5fd1c4ad4d94",
     "tests/test_experiment_variants.py": "3c9e302ca4d9507c7ca10a42341a31065b98aca658b690060b5dc99f46826968",
-    "utils/experiment_suite.py": "a47d80129dd62902882ab340c6720c4a2abb12aad7f10845e610f7f6f6e63c6e",
+    "utils/experiment_suite.py": "e99b0f5ce89b7c555ff72b0f1490b32f66852216dd07153e6af394dbd9908cc5",
     "configs/datasets/eval/isaid_15_ignbg.py": "434b69d5ea606cb6fc8030ad9946313e4d70e140b06f4c3644ddf7707b2794f1",
     "configs/datasets/eval/isaid_16_bg.py": "3bcf01877985c4e809d35788d864a46f83ce2a349a3aab6ef1b832906fb69d60",
     "configs/experiments/ablation/frozen_remoteclip.py": "512007456527ad6dab87d3b97e61ed835554b31334bf3b04e88e5145cc787512",
@@ -327,10 +332,10 @@
     "paper/figures/qualitative_comparison.tex": "237d66011c3d8d2824dc5dedd10f4e62ecf9aafb5c9bca74ab3c89a43ce0f790",
     "paper/sections/abstract.tex": "fe94ef53e3a7c8caf265e8cdc6a7a8e86f4c19e1c5d360ef923752eb329ca7e2",
     "paper/sections/conclusion.tex": "d81801bfc4b33a6cf099fafded693b0fb6c15f51902b6a8cc1dea6edeb837f4a",
-    "paper/sections/introduction.tex": "8a643eac563756efe3ea29b1510489aa65b673c8c9aa0f8e80b16a7cb985ed3b",
+    "paper/sections/introduction.tex": "f88458f4187c57e4d9bd96d490fcf30f1eb936640b0726c835b9e7396163ac21",
     "paper/sections/method.tex": "5aaf7e59910d9ca062fdf023b50139a27685c163fae667b1d5afc49598db77e9",
-    "paper/figures/README.md": "a9e9c6047d9ded8fa6fcaf9189037066ff1c0667ec9b0b6b88a79d45663ab199",
-    "paper/figures/figure_manifest.json": "232e850269f14ea6bd577fb21db303378b07c4073222e5da7a3178f32a40815d",
+    "paper/figures/README.md": "b9d0bce3e6f77748829ad5b15e1cbc385a9df3413c7b8290d28472fda8f6af9a",
+    "paper/figures/figure_manifest.json": "22a022b2d440fe9549d21982d28b690ecc6d1bee13f0fb64731cbb063bbf86bd",
     "paper/figures/src/motivation.drawio": "34891c6bc053dca90aa1d0ba6309ee3b01182351b3490b594768a12065714c66",
     "paper/figures/src/overview.drawio": "9187b6f424f6084ef508ce2808167346fe0df74c7138640585cb9480eb3d4f03",
     "paper/figures/src/qualitative_comparison.drawio": "cec4a5e507f90609ecb3c809a1763b3dd9037449d51d7c4b3e0464b84c11df55",
@@ -339,9 +344,9 @@
     "paper/figures/motivation.pdf": "d7039ef47e6d1fae44af2ea225670d286f8816fc28016f0dd1b186e2bd9f9b1b",
     "paper/figures/qualitative_comparison.pdf": "e4daa10f1bea33da4bcac72dcef3337cd4c363a85a1b2378893a36b4f82a5e42",
     "paper/figures/overview.pdf": "58b3dac54fb38995f65b67d1ed78beb38ff9db2c1dde37b5b43cef24f4e3a1e3",
-    "paper/figures/STYLE_GUIDE.md": "337d0249170a11bac89ab021462b05766b4601ec53095809806718b658ea2b0a",
-    "paper/main.tex": "cd96849a57c12664400dfb7a8b0705a9af0eb87536239b5e0c0089451b9d7492",
-    "paper/tables/main_segearth8.tex": "018eb1c1080ac66b4c83e92ddce60052e41017d281d815b736efa758ffcae4c6",
+    "paper/figures/STYLE_GUIDE.md": "4ab6110fb1ed066d0778b5fa2d43e41dae693fa79e52a4753d919e05cb055e2a",
+    "paper/main.tex": "b01602c2a35446d2eced46725001d135fb2297cf50e548c4501cfac486dce0c3",
+    "paper/tables/main_segearth8.tex": "ac261b7aabe6654ba0e5519749e069f96a936bc1c8e096734bc83e5a0c20c659",
     "paper/figures/assets/potsdam/source_run.json": "27716d56a7112b079f68ed856ee9143b33aa841fc1b053a9fa26f0423bc8cc4f",
     "paper/figures/assets/potsdam/manifest.json": "1f37a7d50f3308ddf05bf51141e671e45de960023e29dfa69dd4ec6d4ec9456d",
     "paper/figures/assets/qualitative/manifest.json": "414e04eb8630a4b34408e9343ac0cbb796b63979de5023046e6108bea2641f05",
@@ -433,10 +438,15 @@
     "paper/data/native_results/paper_final/no_distillation/seed_42/vdd/results/evaluation_vdd_test_step3000_vdd_test_resize1008_v2_30c955c8.json": "a5c21f2a41103a5e91b57c887a48d20a60d9596e4343b99d2aacf8eab20893d9",
     "paper/data/performance/loveda_summary.json": "3b956d46a1e2d8d347587e24d6dadb1d0a34eb02b4d32313d70e55d20ecded8f",
     "paper/data/performance/provenance.json": "c84f4c3118ac8783243e49331dd5ae90d855821b1ab9b9e37df63261ee1fafcf",
-    "paper/figures/loveda_per_class.json": "2fb702223bef6225b0d5790dd5ddcfd03529d0547915a8a54f6b12491cfcecba",
+    "paper/figures/loveda_per_class.json": "1e78a4798bdfc7634d414daad3f162c3ad00d4a73b6f1d407ffd4be471f0bbbb",
     "paper/figures/loveda_per_class.tex": "282ee063352a0a1f4a48c30f2796580b5710e6255be47efba42fe5e423300f69",
     "paper/figures/loveda_per_class.pdf": "8e9bd35259f7b1eee33f28d4e7822b1b4854ec53033537734343b7d885431f1e",
-    "paper/scripts/update_qualitative_samples.py": "cae86464e2a707d7d03ed9abf221c951d62a37acc22375a053facb43433965d1"
+    "paper/scripts/update_qualitative_samples.py": "cae86464e2a707d7d03ed9abf221c951d62a37acc22375a053facb43433965d1",
+    "paper/data/evaluations_audit.json": "f7f578b9953fbe70fa97b0129d8a981442bab3831b729ed835fdd97e93027433",
+    "paper/figures/benchmark_radar.json": "3b91263dfc0d329bae2595b47fcb87d1d1ac474e764db4f10471adf03d398319",
+    "paper/figures/benchmark_radar.tex": "f0cada9dcc28776855a11e7dc1d16a602c09e701f8f0d8105b780f3097d56402",
+    "paper/data/evaluations.csv": "27bf9fcafc604666720674eccab5a1f3f279d8790f7755856428f12e84a043af",
+    "paper/figures/benchmark_radar.pdf": "60492aca4fb48e8a10871921797c0fda08df99f7d2e01f5b8f2fca234a74c07a"
   },
   "review_base_commit": "b2707ad8df80f7e10101ed6276a78146590235ca",
   "implementation_commit": "2067a50dfa5e9b6f233144edc23a88f1ea3572b5",

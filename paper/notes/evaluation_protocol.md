@@ -25,7 +25,7 @@ DLRSD 官方 5601 张训练图像用于适配，1401 张验证图像用于源域
 
 图文微调表的 attention/attention 行即 Full；四组合不额外增加一个 Full。没有移位窗口或中间层引导消融。训练预算统一 batch 4、10000步、基础LR 1e-4、RemoteCLIP倍率0.01、500步预热与9500步相对余弦、梯度裁剪0.01。各消融外的增强、损失及融合保持相同。
 
-首轮按当前默认 seed 42 开展；正式多种子集合仍需预先锁定，各变体使用相同集合。单种子不写标准差，多种子使用样本标准差。现已登记服务器paper_final的83份seed42完整正式评测记录，原件与校验清单位于data/native_results/。
+首轮按当前默认 seed 42 开展；正式多种子集合仍需预先锁定，各变体使用相同集合。单种子不写标准差，多种子使用样本标准差。历史83份seed42评测JSON及校验清单保留于data/native_results/；当前定量输入为下述93条最新CSV汇总。
 
 ## 精度比较中的 Semantic-only 基线
 
@@ -60,3 +60,9 @@ Figure 1–3 使用用户上传的五组 Potsdam 无 GT 可视化中的一个主
 用户提供五条路径的原始性能汇总，保存在 data/performance/loveda_summary.json，600 次测量、七提示。测试设备由用户确认为 NVIDIA GeForce RTX 4080 系列、自动混合精度；测试期间仅运行性能测试推理进程。具体型号后缀、AMP dtype 与完整逐变体 JSON 未提供，不据 nvidia-smi 的 CUDA 显示推断 PyTorch 运行时版本。已确认字段与缺失项在 provenance.json 登记。
 
 正式延迟使用文本缓存预热后的逐图完整推理，包含 RemoteCLIP 图像编码和 score embedding；两个原始基线不构建 RemoteCLIP。无类内／无类间路径直接移除 Full 的相应模块，weights_source 为 full_ablation，属于计时消融，不与独立训练精度消融混淆。FPS 使用同一汇总中的 fps 字段（与未舍入平均延迟的倒数一致），展示一位小数并对最大值加粗。显存采用峰值 allocated 而非 reserved，单位为十进制 GB；Trainable 按 requires_grad 张量统计。
+
+## 当前定量输入
+
+最新输入为 `../data/evaluations.csv` 的93条完整评测汇总（seed42，含10条semantic_presence供归档），论文仍只展示Semantic-only基线。主表和消融选择器已切换到CSV中的实际eval_id，原83份JSON作为历史证据保留。审计见 `../data/evaluations_audit.json`；CSV仅含汇总指标，不包含最新逐类计数。LoveDA柱状图在完整匹配检查后引用已存历史逐类记录，两个来源eval_id分别登记。
+
+OpenEarthMap当前预测阈值为0.04，主指标保持384图、含背景九类；全部数据集的实际提示数量和阈值已更新到table_spec.json及配置快照。Full两套八域Avg.为67.1和60.1，四域消融Avg.为58.7。

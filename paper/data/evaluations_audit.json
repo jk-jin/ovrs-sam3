@@ -1,0 +1,1025 @@
+{
+  "source": "evaluations.csv",
+  "source_sha256": "27bf9fcafc604666720674eccab5a1f3f279d8790f7755856428f12e84a043af",
+  "record_count": 93,
+  "all_complete": true,
+  "variants": {
+    "full": 10,
+    "self_only": 7,
+    "no_remoteclip_guidance": 7,
+    "no_intra": 7,
+    "single_scale": 7,
+    "unshared_windows": 7,
+    "frozen_remoteclip": 7,
+    "image_only": 7,
+    "text_only": 7,
+    "no_distillation": 7,
+    "semantic_only": 10,
+    "semantic_presence": 10
+  },
+  "archived_json_unchanged": true,
+  "per_class_policy": "CSV supplies aggregate metrics only. Archived per-class counts reused only after checkpoint, protocol, class order, sample hash, counts and all three aggregate metrics agree.",
+  "per_class_reuse": [
+    {
+      "eval_id": "evaluation_dlrsd_val_step3000_dlrsd_ovrsisbench_official_val_resize1008_v1_6a6e7fad",
+      "source_eval_id": "evaluation_dlrsd_val_step3000_dlrsd_ovrsisbench_official_val_resize1008_v1_206c6ccc"
+    },
+    {
+      "eval_id": "evaluation_isaid_val_step3000_isaid_15_ignbg_val_resize1008_v1_d84367be",
+      "source_eval_id": "evaluation_isaid_val_step3000_isaid_15_ignbg_val_resize1008_v1_bc2d1390"
+    },
+    {
+      "eval_id": "evaluation_isaid_val_step3000_isaid_16_bg_val_resize1008_v1_eb5859ca",
+      "source_eval_id": "evaluation_isaid_val_step3000_isaid_16_bg_val_resize1008_v1_b35ee48a"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_ce705b7b",
+      "source_eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_02100fe6"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_439b142a",
+      "source_eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_186e7f4d"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step1000_loveda_7class_resize1008_v1_5c2965d2",
+      "source_eval_id": "evaluation_loveda_val_step1000_loveda_7class_resize1008_v1_71be64e7"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_09ac82e5",
+      "source_eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_8f412d51"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_397b9bb8",
+      "source_eval_id": "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_a5114374"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_bfd3d8fe",
+      "source_eval_id": "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_5195b625"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_82aab9f2",
+      "source_eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_d114beb5"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_eff1b6db",
+      "source_eval_id": "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_6a1aa917"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step2000_loveda_7class_resize1008_v1_970489b5",
+      "source_eval_id": "evaluation_loveda_val_step2000_loveda_7class_resize1008_v1_b0201ca9"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_14c2afe0",
+      "source_eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_88c85b16"
+    },
+    {
+      "eval_id": "evaluation_dlrsd_val_step0_dlrsd_ovrsisbench_official_val_resize1008_v1_79d84b20",
+      "source_eval_id": "evaluation_dlrsd_val_step0_dlrsd_ovrsisbench_official_val_resize1008_v1_01ba3a86"
+    },
+    {
+      "eval_id": "evaluation_isaid_val_step0_isaid_15_ignbg_val_resize1008_v1_492c5c5a",
+      "source_eval_id": "evaluation_isaid_val_step0_isaid_15_ignbg_val_resize1008_v1_c9407282"
+    },
+    {
+      "eval_id": "evaluation_isaid_val_step0_isaid_16_bg_val_resize1008_v1_99afda14",
+      "source_eval_id": "evaluation_isaid_val_step0_isaid_16_bg_val_resize1008_v1_0d5e4b69"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step0_loveda_7class_resize1008_v1_49121b3a",
+      "source_eval_id": "evaluation_loveda_val_step0_loveda_7class_resize1008_v1_73b8ae32"
+    }
+  ],
+  "records": [
+    {
+      "eval_id": "evaluation_dlrsd_val_step3000_dlrsd_ovrsisbench_official_val_resize1008_v1_6a6e7fad",
+      "variant_id": "full",
+      "dataset_column": "DLRSD",
+      "checkpoint_sha256": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38",
+      "result_sha256": "8a0233163301003bf24d234b23640c35566896e8466d1ebcd3732c797fa4f6c1",
+      "miou_fraction": "0.7414387315385492",
+      "protocol_id": "dlrsd_ovrsisbench_official_val_resize1008_v1",
+      "sample_list_sha256": "207234e799f05fb244f0aa6ec1c8d7958f671ab9c684089b7fb149714913dd0f"
+    },
+    {
+      "eval_id": "evaluation_isaid_val_step3000_isaid_15_ignbg_val_resize1008_v1_d84367be",
+      "variant_id": "full",
+      "dataset_column": "iSAID-15-IgnBG",
+      "checkpoint_sha256": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38",
+      "result_sha256": "9a4702b55a6bbe8232e66548bd02bd2f35f61d85d827598acccc06e59d0011eb",
+      "miou_fraction": "0.7234670719336095",
+      "protocol_id": "isaid_15_ignbg_val_resize1008_v1",
+      "sample_list_sha256": "46fa81a2e87d696eaed51602e0f60be23bc0d225b80ed0592e25c85e05b2382a"
+    },
+    {
+      "eval_id": "evaluation_isaid_val_step3000_isaid_16_bg_val_resize1008_v1_eb5859ca",
+      "variant_id": "full",
+      "dataset_column": "iSAID-16-BG",
+      "checkpoint_sha256": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38",
+      "result_sha256": "8a271cdef04e6463395dd947751e966e53e3bf850aa51816e44c1dcc800834db",
+      "miou_fraction": "0.4066198404198239",
+      "protocol_id": "isaid_16_bg_val_resize1008_v1",
+      "sample_list_sha256": "46fa81a2e87d696eaed51602e0f60be23bc0d225b80ed0592e25c85e05b2382a"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_ce705b7b",
+      "variant_id": "full",
+      "dataset_column": "LoveDA",
+      "checkpoint_sha256": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38",
+      "result_sha256": "8407b59f0638ccd7500b5a09b3f5460c3b7fc9d537933bf99f646e08bf609053",
+      "miou_fraction": "0.5105683205674475",
+      "protocol_id": "loveda_7class_resize1008_v1",
+      "sample_list_sha256": "81066a544e21fd4f3e6d2afc85a0d4aff59994ccfe823bd06d9329282e31fec4"
+    },
+    {
+      "eval_id": "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_5665cbf1",
+      "variant_id": "full",
+      "dataset_column": "Potsdam",
+      "checkpoint_sha256": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38",
+      "result_sha256": "93a7762ade189ebb14a06b70b1e8179cf1125cb57e6bb41e3ae7661bb4534451",
+      "miou_fraction": "0.6269339030233144",
+      "protocol_id": "potsdam_val_resize1008_v1",
+      "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639"
+    },
+    {
+      "eval_id": "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_b779f262",
+      "variant_id": "full",
+      "dataset_column": "Vaihingen",
+      "checkpoint_sha256": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38",
+      "result_sha256": "d3ca8defd30de1e79d47ece8493fe10bf9b59bce43f617f53e28c7bfe05910f3",
+      "miou_fraction": "0.6947667985445394",
+      "protocol_id": "vaihingen_val_resize1008_v1",
+      "sample_list_sha256": "a003386592da63482fdf8451de01d39bc94c859b39334c867ea879fab2ff2849"
+    },
+    {
+      "eval_id": "evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_c0d892bd",
+      "variant_id": "full",
+      "dataset_column": "UAVid",
+      "checkpoint_sha256": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38",
+      "result_sha256": "2c0f5cb00bbcf28cb653239af2518db44e8c65d126b449ef1fb1b03c53d0432e",
+      "miou_fraction": "0.6606984265424364",
+      "protocol_id": "uavid_7class_merged_car_test_resize1008_v2",
+      "sample_list_sha256": "7f632bfdbeb03b78a79991c8c5ab88cd571c218986f3d2f2046d5f273e8a38eb"
+    },
+    {
+      "eval_id": "evaluation_udd_val_step3000_udd_val_resize1008_v1_da264cf6",
+      "variant_id": "full",
+      "dataset_column": "UDD5",
+      "checkpoint_sha256": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38",
+      "result_sha256": "8ad9ce7cc730027a0374db96d41f607793a7ea4acfef9c9ca3f7286bf3cec326",
+      "miou_fraction": "0.7093743728302899",
+      "protocol_id": "udd_val_resize1008_v1",
+      "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876"
+    },
+    {
+      "eval_id": "evaluation_vdd_test_step3000_vdd_test_resize1008_v2_a064434f",
+      "variant_id": "full",
+      "dataset_column": "VDD",
+      "checkpoint_sha256": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38",
+      "result_sha256": "e5feff95b849f363a26f44df3dc28b8cb4c51420d3f1238699e15713e9394a0a",
+      "miou_fraction": "0.6969751232154037",
+      "protocol_id": "vdd_test_resize1008_v2",
+      "sample_list_sha256": "57158d49acb2f2f57576a9e4cf102a8fea30b9f90ee8a5612c038fc7dcb94a7e"
+    },
+    {
+      "eval_id": "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_5ad6634d",
+      "variant_id": "full",
+      "dataset_column": "OpenEarthMap",
+      "checkpoint_sha256": "9db25e54356fa433d355af628392bb90f0d5895f3978022e68815b142cec8e38",
+      "result_sha256": "3fb36fb0885052ae55d136a51e22b6b6f0b391a3c441e7a2c3aa978745d28c17",
+      "miou_fraction": "0.5012977682596254",
+      "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+      "sample_list_sha256": "e9583e5303bf22e4ecb67dfab80e69d7e130052795c2128d30805473657898a8"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_439b142a",
+      "variant_id": "self_only",
+      "dataset_column": "LoveDA",
+      "checkpoint_sha256": "1745641dcf8d37feaab3896c74c995bcc2d8b68a581977c7c2adb53a99d1f657",
+      "result_sha256": "9b05c8a448632b4d699a48fe60bf1b838f89d6b5d02bcc895cccb2e2f6ac98a4",
+      "miou_fraction": "0.49585204549678374",
+      "protocol_id": "loveda_7class_resize1008_v1",
+      "sample_list_sha256": "81066a544e21fd4f3e6d2afc85a0d4aff59994ccfe823bd06d9329282e31fec4"
+    },
+    {
+      "eval_id": "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_c65c8157",
+      "variant_id": "self_only",
+      "dataset_column": "Potsdam",
+      "checkpoint_sha256": "1745641dcf8d37feaab3896c74c995bcc2d8b68a581977c7c2adb53a99d1f657",
+      "result_sha256": "2bdd458cfa24da4aeff9e39a712b558e28ed0f49012a36c6a873491bcf6e2651",
+      "miou_fraction": "0.6039621566280401",
+      "protocol_id": "potsdam_val_resize1008_v1",
+      "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639"
+    },
+    {
+      "eval_id": "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_1348431a",
+      "variant_id": "self_only",
+      "dataset_column": "Vaihingen",
+      "checkpoint_sha256": "1745641dcf8d37feaab3896c74c995bcc2d8b68a581977c7c2adb53a99d1f657",
+      "result_sha256": "0971b6e0c32043270a1fa5949659acaae13587ef0c5b7e530c1b072a84f0318e",
+      "miou_fraction": "0.6942715381058827",
+      "protocol_id": "vaihingen_val_resize1008_v1",
+      "sample_list_sha256": "a003386592da63482fdf8451de01d39bc94c859b39334c867ea879fab2ff2849"
+    },
+    {
+      "eval_id": "evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_f7841d9d",
+      "variant_id": "self_only",
+      "dataset_column": "UAVid",
+      "checkpoint_sha256": "1745641dcf8d37feaab3896c74c995bcc2d8b68a581977c7c2adb53a99d1f657",
+      "result_sha256": "43169c1c240373d679374b4f2891c98e56a0e4a197d527bbf87fbad048ac703a",
+      "miou_fraction": "0.6584870935984365",
+      "protocol_id": "uavid_7class_merged_car_test_resize1008_v2",
+      "sample_list_sha256": "7f632bfdbeb03b78a79991c8c5ab88cd571c218986f3d2f2046d5f273e8a38eb"
+    },
+    {
+      "eval_id": "evaluation_udd_val_step3000_udd_val_resize1008_v1_90201b4e",
+      "variant_id": "self_only",
+      "dataset_column": "UDD5",
+      "checkpoint_sha256": "1745641dcf8d37feaab3896c74c995bcc2d8b68a581977c7c2adb53a99d1f657",
+      "result_sha256": "1226c067240ae00edd06297fed8e9ee29a076fb8eb5b45fd4ffb4c92dec74fdf",
+      "miou_fraction": "0.700498867521179",
+      "protocol_id": "udd_val_resize1008_v1",
+      "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876"
+    },
+    {
+      "eval_id": "evaluation_vdd_test_step3000_vdd_test_resize1008_v2_7fa6e600",
+      "variant_id": "self_only",
+      "dataset_column": "VDD",
+      "checkpoint_sha256": "1745641dcf8d37feaab3896c74c995bcc2d8b68a581977c7c2adb53a99d1f657",
+      "result_sha256": "40c4dc545de637ee1d287a8a22cb1e703ada03978dcaf15db70302410850235e",
+      "miou_fraction": "0.6436663105043142",
+      "protocol_id": "vdd_test_resize1008_v2",
+      "sample_list_sha256": "57158d49acb2f2f57576a9e4cf102a8fea30b9f90ee8a5612c038fc7dcb94a7e"
+    },
+    {
+      "eval_id": "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_3405e50b",
+      "variant_id": "self_only",
+      "dataset_column": "OpenEarthMap",
+      "checkpoint_sha256": "1745641dcf8d37feaab3896c74c995bcc2d8b68a581977c7c2adb53a99d1f657",
+      "result_sha256": "3bbadfc0c99d3640a8bbfc2ce1b39b8aadaff5624ad945f187af8a8ea4ac4171",
+      "miou_fraction": "0.46469749558476525",
+      "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+      "sample_list_sha256": "e9583e5303bf22e4ecb67dfab80e69d7e130052795c2128d30805473657898a8"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step1000_loveda_7class_resize1008_v1_5c2965d2",
+      "variant_id": "no_remoteclip_guidance",
+      "dataset_column": "LoveDA",
+      "checkpoint_sha256": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1",
+      "result_sha256": "e703dc63df6c4847791e0a7bc75400a2f38bf18ee4ff32ff52596a9b71f78bd5",
+      "miou_fraction": "0.4115030574286386",
+      "protocol_id": "loveda_7class_resize1008_v1",
+      "sample_list_sha256": "81066a544e21fd4f3e6d2afc85a0d4aff59994ccfe823bd06d9329282e31fec4"
+    },
+    {
+      "eval_id": "evaluation_potsdam_val_step1000_potsdam_val_resize1008_v1_a48b12ba",
+      "variant_id": "no_remoteclip_guidance",
+      "dataset_column": "Potsdam",
+      "checkpoint_sha256": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1",
+      "result_sha256": "686aa06182c227a73493b2380c072acd9b824d8b4a134665a4671ada3f556ed3",
+      "miou_fraction": "0.5840755156421511",
+      "protocol_id": "potsdam_val_resize1008_v1",
+      "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639"
+    },
+    {
+      "eval_id": "evaluation_vaihingen_val_step1000_vaihingen_val_resize1008_v1_195e08c5",
+      "variant_id": "no_remoteclip_guidance",
+      "dataset_column": "Vaihingen",
+      "checkpoint_sha256": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1",
+      "result_sha256": "d9def0bcbf4eee1d918ccb6298d3cbf4b03fac821c6472ec74382310053ab6de",
+      "miou_fraction": "0.6743507797058814",
+      "protocol_id": "vaihingen_val_resize1008_v1",
+      "sample_list_sha256": "a003386592da63482fdf8451de01d39bc94c859b39334c867ea879fab2ff2849"
+    },
+    {
+      "eval_id": "evaluation_uavid_test_step1000_uavid_7class_merged_car_test_resize1008_v2_ee776fe3",
+      "variant_id": "no_remoteclip_guidance",
+      "dataset_column": "UAVid",
+      "checkpoint_sha256": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1",
+      "result_sha256": "bed7f1baefda2bdd2ae2421964450df0f27f57dcbda19720129d954d50fc916c",
+      "miou_fraction": "0.6446756533865702",
+      "protocol_id": "uavid_7class_merged_car_test_resize1008_v2",
+      "sample_list_sha256": "7f632bfdbeb03b78a79991c8c5ab88cd571c218986f3d2f2046d5f273e8a38eb"
+    },
+    {
+      "eval_id": "evaluation_udd_val_step1000_udd_val_resize1008_v1_67518b66",
+      "variant_id": "no_remoteclip_guidance",
+      "dataset_column": "UDD5",
+      "checkpoint_sha256": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1",
+      "result_sha256": "b68c8d0fb349fbf820b959204a3286ed6e5ae46d563b70fa6ef3e0fdbcc8c1a7",
+      "miou_fraction": "0.7101286074348826",
+      "protocol_id": "udd_val_resize1008_v1",
+      "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876"
+    },
+    {
+      "eval_id": "evaluation_vdd_test_step1000_vdd_test_resize1008_v2_6368a589",
+      "variant_id": "no_remoteclip_guidance",
+      "dataset_column": "VDD",
+      "checkpoint_sha256": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1",
+      "result_sha256": "9762272bea82ba05ecd011982f0eaf8ce5a97613fdbff2da1e0db3bf0b9769eb",
+      "miou_fraction": "0.6530278528338794",
+      "protocol_id": "vdd_test_resize1008_v2",
+      "sample_list_sha256": "57158d49acb2f2f57576a9e4cf102a8fea30b9f90ee8a5612c038fc7dcb94a7e"
+    },
+    {
+      "eval_id": "evaluation_openearthmap_val_step1000_openearthmap_wo_xbd_val384_native9_resize1008_v1_782448d4",
+      "variant_id": "no_remoteclip_guidance",
+      "dataset_column": "OpenEarthMap",
+      "checkpoint_sha256": "fbfb86ec813cde0ad17a52442e1b24161c2112987866a9fc970b3619c7f877f1",
+      "result_sha256": "60aba3b16bd91ea0cca85010acb8d1a180606fecc444c8020e481d9bf9736367",
+      "miou_fraction": "0.43695368492954445",
+      "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+      "sample_list_sha256": "e9583e5303bf22e4ecb67dfab80e69d7e130052795c2128d30805473657898a8"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_09ac82e5",
+      "variant_id": "no_intra",
+      "dataset_column": "LoveDA",
+      "checkpoint_sha256": "e13b5b27621268ea1971089ba07b53e41fa23e3ebc33bebf9f08ee5cc3be9430",
+      "result_sha256": "066b578f0a0e9458a02c068b50afe26fc550a225ccf37ad1d29403df75dd8bda",
+      "miou_fraction": "0.5023949997762128",
+      "protocol_id": "loveda_7class_resize1008_v1",
+      "sample_list_sha256": "81066a544e21fd4f3e6d2afc85a0d4aff59994ccfe823bd06d9329282e31fec4"
+    },
+    {
+      "eval_id": "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_aa6374f7",
+      "variant_id": "no_intra",
+      "dataset_column": "Potsdam",
+      "checkpoint_sha256": "e13b5b27621268ea1971089ba07b53e41fa23e3ebc33bebf9f08ee5cc3be9430",
+      "result_sha256": "7017aa82b54bb7bd72ec9ac3468f013bd2da7d136f876cde5b8d6ca6f257e027",
+      "miou_fraction": "0.614923667803273",
+      "protocol_id": "potsdam_val_resize1008_v1",
+      "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639"
+    },
+    {
+      "eval_id": "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_f6a5f184",
+      "variant_id": "no_intra",
+      "dataset_column": "Vaihingen",
+      "checkpoint_sha256": "e13b5b27621268ea1971089ba07b53e41fa23e3ebc33bebf9f08ee5cc3be9430",
+      "result_sha256": "859685760599917c6dd133bb8ca07a3145c3a17eed7eee28268b6ce8c0891b43",
+      "miou_fraction": "0.6870864000819649",
+      "protocol_id": "vaihingen_val_resize1008_v1",
+      "sample_list_sha256": "a003386592da63482fdf8451de01d39bc94c859b39334c867ea879fab2ff2849"
+    },
+    {
+      "eval_id": "evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_467a7736",
+      "variant_id": "no_intra",
+      "dataset_column": "UAVid",
+      "checkpoint_sha256": "e13b5b27621268ea1971089ba07b53e41fa23e3ebc33bebf9f08ee5cc3be9430",
+      "result_sha256": "1fbb60d60bcdecdb3a9785332f9eb51d87ddca1651824dc1d057af309a847d79",
+      "miou_fraction": "0.6595852472878737",
+      "protocol_id": "uavid_7class_merged_car_test_resize1008_v2",
+      "sample_list_sha256": "7f632bfdbeb03b78a79991c8c5ab88cd571c218986f3d2f2046d5f273e8a38eb"
+    },
+    {
+      "eval_id": "evaluation_udd_val_step3000_udd_val_resize1008_v1_7b4e98b2",
+      "variant_id": "no_intra",
+      "dataset_column": "UDD5",
+      "checkpoint_sha256": "e13b5b27621268ea1971089ba07b53e41fa23e3ebc33bebf9f08ee5cc3be9430",
+      "result_sha256": "c96109bcb482ec0843d9fce4387b514b0ca1b50a50830a47bf937fe6c8cc69d2",
+      "miou_fraction": "0.6982956874854302",
+      "protocol_id": "udd_val_resize1008_v1",
+      "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876"
+    },
+    {
+      "eval_id": "evaluation_vdd_test_step3000_vdd_test_resize1008_v2_4fcac52b",
+      "variant_id": "no_intra",
+      "dataset_column": "VDD",
+      "checkpoint_sha256": "e13b5b27621268ea1971089ba07b53e41fa23e3ebc33bebf9f08ee5cc3be9430",
+      "result_sha256": "c7d9d67aa9e95531cec140b282caca7271330b3ba6d94f30d2b816a001820207",
+      "miou_fraction": "0.7044224455344844",
+      "protocol_id": "vdd_test_resize1008_v2",
+      "sample_list_sha256": "57158d49acb2f2f57576a9e4cf102a8fea30b9f90ee8a5612c038fc7dcb94a7e"
+    },
+    {
+      "eval_id": "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_63c2b632",
+      "variant_id": "no_intra",
+      "dataset_column": "OpenEarthMap",
+      "checkpoint_sha256": "e13b5b27621268ea1971089ba07b53e41fa23e3ebc33bebf9f08ee5cc3be9430",
+      "result_sha256": "d29c33d9ff7d3a9feb87d42daedc48d8a57207bcdbc35b9de8449e9daf9d9559",
+      "miou_fraction": "0.4829620297401094",
+      "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+      "sample_list_sha256": "e9583e5303bf22e4ecb67dfab80e69d7e130052795c2128d30805473657898a8"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_397b9bb8",
+      "variant_id": "single_scale",
+      "dataset_column": "LoveDA",
+      "checkpoint_sha256": "0c66f2781460158d01f1308ee83399f5f0d67d8d77510b9cfef38b23df980e5c",
+      "result_sha256": "691ff8ec595ca0839310f2df61f8c7e18df70bee07f73188420b6dd52a3c57de",
+      "miou_fraction": "0.5071019855578701",
+      "protocol_id": "loveda_7class_resize1008_v1",
+      "sample_list_sha256": "81066a544e21fd4f3e6d2afc85a0d4aff59994ccfe823bd06d9329282e31fec4"
+    },
+    {
+      "eval_id": "evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_402d0fa6",
+      "variant_id": "single_scale",
+      "dataset_column": "Potsdam",
+      "checkpoint_sha256": "0c66f2781460158d01f1308ee83399f5f0d67d8d77510b9cfef38b23df980e5c",
+      "result_sha256": "a5c950bb6a6b9c669bbea1830fe9c4a7e8daf914e019617224e580cf82d0f238",
+      "miou_fraction": "0.6173590369062845",
+      "protocol_id": "potsdam_val_resize1008_v1",
+      "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639"
+    },
+    {
+      "eval_id": "evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_15015ee2",
+      "variant_id": "single_scale",
+      "dataset_column": "Vaihingen",
+      "checkpoint_sha256": "0c66f2781460158d01f1308ee83399f5f0d67d8d77510b9cfef38b23df980e5c",
+      "result_sha256": "30ea3b49fec8b3d738f56daf703eda25074777231a3d53f4ea740eb3451b647c",
+      "miou_fraction": "0.6900791398376264",
+      "protocol_id": "vaihingen_val_resize1008_v1",
+      "sample_list_sha256": "a003386592da63482fdf8451de01d39bc94c859b39334c867ea879fab2ff2849"
+    },
+    {
+      "eval_id": "evaluation_uavid_test_step4000_uavid_7class_merged_car_test_resize1008_v2_2ab3ee40",
+      "variant_id": "single_scale",
+      "dataset_column": "UAVid",
+      "checkpoint_sha256": "0c66f2781460158d01f1308ee83399f5f0d67d8d77510b9cfef38b23df980e5c",
+      "result_sha256": "2fd3c5a02789e06f823288fd13b5632d0862fe780e58eeeefaef7d048d179ce4",
+      "miou_fraction": "0.6569735425413169",
+      "protocol_id": "uavid_7class_merged_car_test_resize1008_v2",
+      "sample_list_sha256": "7f632bfdbeb03b78a79991c8c5ab88cd571c218986f3d2f2046d5f273e8a38eb"
+    },
+    {
+      "eval_id": "evaluation_udd_val_step4000_udd_val_resize1008_v1_e425a0a7",
+      "variant_id": "single_scale",
+      "dataset_column": "UDD5",
+      "checkpoint_sha256": "0c66f2781460158d01f1308ee83399f5f0d67d8d77510b9cfef38b23df980e5c",
+      "result_sha256": "1b2a43f7c6f57b63cbfb7577f7e52c2eb1c80f4ebc919c4a4e629299176bcc94",
+      "miou_fraction": "0.70749713998022",
+      "protocol_id": "udd_val_resize1008_v1",
+      "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876"
+    },
+    {
+      "eval_id": "evaluation_vdd_test_step4000_vdd_test_resize1008_v2_4ab05a88",
+      "variant_id": "single_scale",
+      "dataset_column": "VDD",
+      "checkpoint_sha256": "0c66f2781460158d01f1308ee83399f5f0d67d8d77510b9cfef38b23df980e5c",
+      "result_sha256": "de7c2d317925db2f54a640b8783464fa20f63b57cb4b3aa523892ca1fa26978b",
+      "miou_fraction": "0.6971491458987585",
+      "protocol_id": "vdd_test_resize1008_v2",
+      "sample_list_sha256": "57158d49acb2f2f57576a9e4cf102a8fea30b9f90ee8a5612c038fc7dcb94a7e"
+    },
+    {
+      "eval_id": "evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_996bfa4a",
+      "variant_id": "single_scale",
+      "dataset_column": "OpenEarthMap",
+      "checkpoint_sha256": "0c66f2781460158d01f1308ee83399f5f0d67d8d77510b9cfef38b23df980e5c",
+      "result_sha256": "07f287faf17c470c3c76e043d7d42a1af26722009e173207c512f7799451c30f",
+      "miou_fraction": "0.46073071016281947",
+      "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+      "sample_list_sha256": "e9583e5303bf22e4ecb67dfab80e69d7e130052795c2128d30805473657898a8"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_bfd3d8fe",
+      "variant_id": "unshared_windows",
+      "dataset_column": "LoveDA",
+      "checkpoint_sha256": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796",
+      "result_sha256": "be7844b690614f8566b2b9e7cf1e2568b39fc734f5fac7c28dc2f1ebb590f5c4",
+      "miou_fraction": "0.5099378001324966",
+      "protocol_id": "loveda_7class_resize1008_v1",
+      "sample_list_sha256": "81066a544e21fd4f3e6d2afc85a0d4aff59994ccfe823bd06d9329282e31fec4"
+    },
+    {
+      "eval_id": "evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_9f73b46e",
+      "variant_id": "unshared_windows",
+      "dataset_column": "Potsdam",
+      "checkpoint_sha256": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796",
+      "result_sha256": "705b63890bcd286bd9bcf109910d43621e38fe0b8a47edc80e62b2fd7125ba7d",
+      "miou_fraction": "0.6207634272686171",
+      "protocol_id": "potsdam_val_resize1008_v1",
+      "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639"
+    },
+    {
+      "eval_id": "evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_e11a7a60",
+      "variant_id": "unshared_windows",
+      "dataset_column": "Vaihingen",
+      "checkpoint_sha256": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796",
+      "result_sha256": "dff8cc19c369021de341300be389c082e54027e16091ced5259242f615bef1b3",
+      "miou_fraction": "0.6783910475614574",
+      "protocol_id": "vaihingen_val_resize1008_v1",
+      "sample_list_sha256": "a003386592da63482fdf8451de01d39bc94c859b39334c867ea879fab2ff2849"
+    },
+    {
+      "eval_id": "evaluation_uavid_test_step4000_uavid_7class_merged_car_test_resize1008_v2_08bd57ac",
+      "variant_id": "unshared_windows",
+      "dataset_column": "UAVid",
+      "checkpoint_sha256": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796",
+      "result_sha256": "a05e46a3ea3cfe691921e000a5923554a661b7cc4cb05782f361fb9953cbfb88",
+      "miou_fraction": "0.6563844847822037",
+      "protocol_id": "uavid_7class_merged_car_test_resize1008_v2",
+      "sample_list_sha256": "7f632bfdbeb03b78a79991c8c5ab88cd571c218986f3d2f2046d5f273e8a38eb"
+    },
+    {
+      "eval_id": "evaluation_udd_val_step4000_udd_val_resize1008_v1_3c0302d0",
+      "variant_id": "unshared_windows",
+      "dataset_column": "UDD5",
+      "checkpoint_sha256": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796",
+      "result_sha256": "fef7f13349dbc4ae4dc2036ccdc4c48c2fe53b5403d21ae06d6f036566dfd5e1",
+      "miou_fraction": "0.7066256683973365",
+      "protocol_id": "udd_val_resize1008_v1",
+      "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876"
+    },
+    {
+      "eval_id": "evaluation_vdd_test_step4000_vdd_test_resize1008_v2_2b7826d4",
+      "variant_id": "unshared_windows",
+      "dataset_column": "VDD",
+      "checkpoint_sha256": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796",
+      "result_sha256": "0ce6a934b93d69b39be6eb5d1f0f9ad66a209da0b134a50ee4e350349f0a8806",
+      "miou_fraction": "0.69978210722114",
+      "protocol_id": "vdd_test_resize1008_v2",
+      "sample_list_sha256": "57158d49acb2f2f57576a9e4cf102a8fea30b9f90ee8a5612c038fc7dcb94a7e"
+    },
+    {
+      "eval_id": "evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_5270867a",
+      "variant_id": "unshared_windows",
+      "dataset_column": "OpenEarthMap",
+      "checkpoint_sha256": "cb6e86ff95c6f32f7a6e3fb5a049fc7195572baa0b43cefbd76bd72c577c1796",
+      "result_sha256": "0fa3544afa3966f41dd978fedbc80f59fae8789e6471330f988d404dbfb0e6ac",
+      "miou_fraction": "0.4542477079010983",
+      "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+      "sample_list_sha256": "e9583e5303bf22e4ecb67dfab80e69d7e130052795c2128d30805473657898a8"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_82aab9f2",
+      "variant_id": "frozen_remoteclip",
+      "dataset_column": "LoveDA",
+      "checkpoint_sha256": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea",
+      "result_sha256": "b06242fa26acbe8d5d674f94242a6749c6e57ccdd52b1ee902254aaf2b78b56e",
+      "miou_fraction": "0.42745262902319503",
+      "protocol_id": "loveda_7class_resize1008_v1",
+      "sample_list_sha256": "81066a544e21fd4f3e6d2afc85a0d4aff59994ccfe823bd06d9329282e31fec4"
+    },
+    {
+      "eval_id": "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_34a056f7",
+      "variant_id": "frozen_remoteclip",
+      "dataset_column": "Potsdam",
+      "checkpoint_sha256": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea",
+      "result_sha256": "9a8e8293709a67ab1e04ec4eebeea00d31d2ce6937ca2e21fb79b13c5dfa0fbd",
+      "miou_fraction": "0.5726908077441017",
+      "protocol_id": "potsdam_val_resize1008_v1",
+      "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639"
+    },
+    {
+      "eval_id": "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_2938adc1",
+      "variant_id": "frozen_remoteclip",
+      "dataset_column": "Vaihingen",
+      "checkpoint_sha256": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea",
+      "result_sha256": "938e7937aa7385ab7ba365cf14beaef29bd6a96751da6e605cc7cc30c7080674",
+      "miou_fraction": "0.658104433507712",
+      "protocol_id": "vaihingen_val_resize1008_v1",
+      "sample_list_sha256": "a003386592da63482fdf8451de01d39bc94c859b39334c867ea879fab2ff2849"
+    },
+    {
+      "eval_id": "evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_98d35b1e",
+      "variant_id": "frozen_remoteclip",
+      "dataset_column": "UAVid",
+      "checkpoint_sha256": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea",
+      "result_sha256": "815107663333cf46793edcaed37ac2caef54744304eec6b0042e1345137e1c92",
+      "miou_fraction": "0.6446313524129891",
+      "protocol_id": "uavid_7class_merged_car_test_resize1008_v2",
+      "sample_list_sha256": "7f632bfdbeb03b78a79991c8c5ab88cd571c218986f3d2f2046d5f273e8a38eb"
+    },
+    {
+      "eval_id": "evaluation_udd_val_step3000_udd_val_resize1008_v1_5d9cb4a4",
+      "variant_id": "frozen_remoteclip",
+      "dataset_column": "UDD5",
+      "checkpoint_sha256": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea",
+      "result_sha256": "3b9ec46ac8925b3e1583aeef06492bd034a539a532c0ba07a819692aff3fed48",
+      "miou_fraction": "0.6981082351529703",
+      "protocol_id": "udd_val_resize1008_v1",
+      "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876"
+    },
+    {
+      "eval_id": "evaluation_vdd_test_step3000_vdd_test_resize1008_v2_65c9619b",
+      "variant_id": "frozen_remoteclip",
+      "dataset_column": "VDD",
+      "checkpoint_sha256": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea",
+      "result_sha256": "78eae7abe50e86ee5e01292c76606085a5e3e41517b7203ba2989477ee8dfaa6",
+      "miou_fraction": "0.6700952733733733",
+      "protocol_id": "vdd_test_resize1008_v2",
+      "sample_list_sha256": "57158d49acb2f2f57576a9e4cf102a8fea30b9f90ee8a5612c038fc7dcb94a7e"
+    },
+    {
+      "eval_id": "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_c4108100",
+      "variant_id": "frozen_remoteclip",
+      "dataset_column": "OpenEarthMap",
+      "checkpoint_sha256": "6eff5a4b6aa74c6914e331c4ebb6ada72c34ea57b2bcb79275b9e2d2abb95bea",
+      "result_sha256": "a77afc8b4243b170ea8d49341958a2f50672a9243ecef4b40f94201fe0516745",
+      "miou_fraction": "0.4413775211136143",
+      "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+      "sample_list_sha256": "e9583e5303bf22e4ecb67dfab80e69d7e130052795c2128d30805473657898a8"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step4000_loveda_7class_resize1008_v1_eff1b6db",
+      "variant_id": "image_only",
+      "dataset_column": "LoveDA",
+      "checkpoint_sha256": "c72692fa77c62cde31cbb2ba91db724d09ac3006c605287e19ca50a4754c7037",
+      "result_sha256": "8615415bc15cfa45e88d29afd7442d3766108a474c121242aedccbf74ab8ca82",
+      "miou_fraction": "0.4931047657964283",
+      "protocol_id": "loveda_7class_resize1008_v1",
+      "sample_list_sha256": "81066a544e21fd4f3e6d2afc85a0d4aff59994ccfe823bd06d9329282e31fec4"
+    },
+    {
+      "eval_id": "evaluation_potsdam_val_step4000_potsdam_val_resize1008_v1_a47576e8",
+      "variant_id": "image_only",
+      "dataset_column": "Potsdam",
+      "checkpoint_sha256": "c72692fa77c62cde31cbb2ba91db724d09ac3006c605287e19ca50a4754c7037",
+      "result_sha256": "758fa9e299579f1ad11f2a2ca977cde96724fd50971b6b4a8f02a0d48b48f05d",
+      "miou_fraction": "0.5897188304786981",
+      "protocol_id": "potsdam_val_resize1008_v1",
+      "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639"
+    },
+    {
+      "eval_id": "evaluation_vaihingen_val_step4000_vaihingen_val_resize1008_v1_3ca73a5d",
+      "variant_id": "image_only",
+      "dataset_column": "Vaihingen",
+      "checkpoint_sha256": "c72692fa77c62cde31cbb2ba91db724d09ac3006c605287e19ca50a4754c7037",
+      "result_sha256": "6a09feade46289f6f3f2028676339c9937e3f06fa3d213431ddf975608b407fb",
+      "miou_fraction": "0.6876326959012697",
+      "protocol_id": "vaihingen_val_resize1008_v1",
+      "sample_list_sha256": "a003386592da63482fdf8451de01d39bc94c859b39334c867ea879fab2ff2849"
+    },
+    {
+      "eval_id": "evaluation_uavid_test_step4000_uavid_7class_merged_car_test_resize1008_v2_082dbbe1",
+      "variant_id": "image_only",
+      "dataset_column": "UAVid",
+      "checkpoint_sha256": "c72692fa77c62cde31cbb2ba91db724d09ac3006c605287e19ca50a4754c7037",
+      "result_sha256": "d404d32451ffb8372d7f542c8375f73d7ad872dc67de9522bb96cc4c4da31bce",
+      "miou_fraction": "0.651587863885414",
+      "protocol_id": "uavid_7class_merged_car_test_resize1008_v2",
+      "sample_list_sha256": "7f632bfdbeb03b78a79991c8c5ab88cd571c218986f3d2f2046d5f273e8a38eb"
+    },
+    {
+      "eval_id": "evaluation_udd_val_step4000_udd_val_resize1008_v1_581b8bf5",
+      "variant_id": "image_only",
+      "dataset_column": "UDD5",
+      "checkpoint_sha256": "c72692fa77c62cde31cbb2ba91db724d09ac3006c605287e19ca50a4754c7037",
+      "result_sha256": "c6c07e1a90add203371b4a4d779f3da6464c027a71e93dc720c78eebdc62cbb8",
+      "miou_fraction": "0.7039153374810009",
+      "protocol_id": "udd_val_resize1008_v1",
+      "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876"
+    },
+    {
+      "eval_id": "evaluation_vdd_test_step4000_vdd_test_resize1008_v2_6f100580",
+      "variant_id": "image_only",
+      "dataset_column": "VDD",
+      "checkpoint_sha256": "c72692fa77c62cde31cbb2ba91db724d09ac3006c605287e19ca50a4754c7037",
+      "result_sha256": "fb1c06d5ca57c0ad0fe0d690336c89c773440df4c8a43cdc744479b6132da0a4",
+      "miou_fraction": "0.6961391734868219",
+      "protocol_id": "vdd_test_resize1008_v2",
+      "sample_list_sha256": "57158d49acb2f2f57576a9e4cf102a8fea30b9f90ee8a5612c038fc7dcb94a7e"
+    },
+    {
+      "eval_id": "evaluation_openearthmap_val_step4000_openearthmap_wo_xbd_val384_native9_resize1008_v1_8f0fb6f4",
+      "variant_id": "image_only",
+      "dataset_column": "OpenEarthMap",
+      "checkpoint_sha256": "c72692fa77c62cde31cbb2ba91db724d09ac3006c605287e19ca50a4754c7037",
+      "result_sha256": "8870528966fd2688ff5f0a9306c085d5a28bb3c623f1ec0ab9cc3013ae8be691",
+      "miou_fraction": "0.4469729690137032",
+      "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+      "sample_list_sha256": "e9583e5303bf22e4ecb67dfab80e69d7e130052795c2128d30805473657898a8"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step2000_loveda_7class_resize1008_v1_970489b5",
+      "variant_id": "text_only",
+      "dataset_column": "LoveDA",
+      "checkpoint_sha256": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d",
+      "result_sha256": "5723933d088ade3ad498d7b97503257dcbec70ec39b11f420c0e542fcb4fd8dd",
+      "miou_fraction": "0.4579014252350278",
+      "protocol_id": "loveda_7class_resize1008_v1",
+      "sample_list_sha256": "81066a544e21fd4f3e6d2afc85a0d4aff59994ccfe823bd06d9329282e31fec4"
+    },
+    {
+      "eval_id": "evaluation_potsdam_val_step2000_potsdam_val_resize1008_v1_3fa0ea9d",
+      "variant_id": "text_only",
+      "dataset_column": "Potsdam",
+      "checkpoint_sha256": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d",
+      "result_sha256": "5346243116e4c6b28edbb5ebe9ebc2ffaf9a3738aeb62bdc5ffd067940d4add5",
+      "miou_fraction": "0.6023365158208303",
+      "protocol_id": "potsdam_val_resize1008_v1",
+      "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639"
+    },
+    {
+      "eval_id": "evaluation_vaihingen_val_step2000_vaihingen_val_resize1008_v1_ea30d324",
+      "variant_id": "text_only",
+      "dataset_column": "Vaihingen",
+      "checkpoint_sha256": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d",
+      "result_sha256": "d91ae685c2069f8abe11b8cbb75863196da7624e2c8926e67fe1518792122df6",
+      "miou_fraction": "0.6810190289897262",
+      "protocol_id": "vaihingen_val_resize1008_v1",
+      "sample_list_sha256": "a003386592da63482fdf8451de01d39bc94c859b39334c867ea879fab2ff2849"
+    },
+    {
+      "eval_id": "evaluation_uavid_test_step2000_uavid_7class_merged_car_test_resize1008_v2_bbe47ec7",
+      "variant_id": "text_only",
+      "dataset_column": "UAVid",
+      "checkpoint_sha256": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d",
+      "result_sha256": "a6ab4cb2899138e0555668f12311ea030400a2be9f5398376c6d6751b7210349",
+      "miou_fraction": "0.6552886528800114",
+      "protocol_id": "uavid_7class_merged_car_test_resize1008_v2",
+      "sample_list_sha256": "7f632bfdbeb03b78a79991c8c5ab88cd571c218986f3d2f2046d5f273e8a38eb"
+    },
+    {
+      "eval_id": "evaluation_udd_val_step2000_udd_val_resize1008_v1_8e8a84e4",
+      "variant_id": "text_only",
+      "dataset_column": "UDD5",
+      "checkpoint_sha256": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d",
+      "result_sha256": "bcf27a9d1d162cdd24777b7e519dff9a46ef6087020fa806113512de97006de3",
+      "miou_fraction": "0.7152303811854659",
+      "protocol_id": "udd_val_resize1008_v1",
+      "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876"
+    },
+    {
+      "eval_id": "evaluation_vdd_test_step2000_vdd_test_resize1008_v2_e903afd0",
+      "variant_id": "text_only",
+      "dataset_column": "VDD",
+      "checkpoint_sha256": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d",
+      "result_sha256": "9a7ac9c3400d88089f1d2072584199d6eda1b46fa0ac6ef796115273c56103b4",
+      "miou_fraction": "0.6893942737012707",
+      "protocol_id": "vdd_test_resize1008_v2",
+      "sample_list_sha256": "57158d49acb2f2f57576a9e4cf102a8fea30b9f90ee8a5612c038fc7dcb94a7e"
+    },
+    {
+      "eval_id": "evaluation_openearthmap_val_step2000_openearthmap_wo_xbd_val384_native9_resize1008_v1_b26caae1",
+      "variant_id": "text_only",
+      "dataset_column": "OpenEarthMap",
+      "checkpoint_sha256": "1665ee324b705f30335bc9efc406a1f0951f31e61937c77e693c48aae4672d7d",
+      "result_sha256": "f62695f748e7c7d5e8d9353f6cf7c98b96e1c07ec8105b8266881cb30f66905e",
+      "miou_fraction": "0.47333542389193894",
+      "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+      "sample_list_sha256": "e9583e5303bf22e4ecb67dfab80e69d7e130052795c2128d30805473657898a8"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step3000_loveda_7class_resize1008_v1_14c2afe0",
+      "variant_id": "no_distillation",
+      "dataset_column": "LoveDA",
+      "checkpoint_sha256": "12025d54f1f501ed467fbbb425f305bd4841eef1717febbcb187b97791d76458",
+      "result_sha256": "0bbecdc4d89bdc5d1a59614fa249608cd2329337d54c4bf78fd3d83a026b8185",
+      "miou_fraction": "0.5099149913146791",
+      "protocol_id": "loveda_7class_resize1008_v1",
+      "sample_list_sha256": "81066a544e21fd4f3e6d2afc85a0d4aff59994ccfe823bd06d9329282e31fec4"
+    },
+    {
+      "eval_id": "evaluation_potsdam_val_step3000_potsdam_val_resize1008_v1_c8e42003",
+      "variant_id": "no_distillation",
+      "dataset_column": "Potsdam",
+      "checkpoint_sha256": "12025d54f1f501ed467fbbb425f305bd4841eef1717febbcb187b97791d76458",
+      "result_sha256": "414f694b4ef48a183b08bc100a706548d4691edf5c6756111fdfa91806c9cd7e",
+      "miou_fraction": "0.625056608719279",
+      "protocol_id": "potsdam_val_resize1008_v1",
+      "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639"
+    },
+    {
+      "eval_id": "evaluation_vaihingen_val_step3000_vaihingen_val_resize1008_v1_ac12a51e",
+      "variant_id": "no_distillation",
+      "dataset_column": "Vaihingen",
+      "checkpoint_sha256": "12025d54f1f501ed467fbbb425f305bd4841eef1717febbcb187b97791d76458",
+      "result_sha256": "107415aac17e0595fc075fc54da7b34b9037e970753407f22446babe2a530ae3",
+      "miou_fraction": "0.6637932823915591",
+      "protocol_id": "vaihingen_val_resize1008_v1",
+      "sample_list_sha256": "a003386592da63482fdf8451de01d39bc94c859b39334c867ea879fab2ff2849"
+    },
+    {
+      "eval_id": "evaluation_uavid_test_step3000_uavid_7class_merged_car_test_resize1008_v2_3e1923dd",
+      "variant_id": "no_distillation",
+      "dataset_column": "UAVid",
+      "checkpoint_sha256": "12025d54f1f501ed467fbbb425f305bd4841eef1717febbcb187b97791d76458",
+      "result_sha256": "fd24a211e1b37cb304539d5d29a45d98cf0af1b85bdc42ae36ecaa1e27c2dfa8",
+      "miou_fraction": "0.6158515012622203",
+      "protocol_id": "uavid_7class_merged_car_test_resize1008_v2",
+      "sample_list_sha256": "7f632bfdbeb03b78a79991c8c5ab88cd571c218986f3d2f2046d5f273e8a38eb"
+    },
+    {
+      "eval_id": "evaluation_udd_val_step3000_udd_val_resize1008_v1_da086218",
+      "variant_id": "no_distillation",
+      "dataset_column": "UDD5",
+      "checkpoint_sha256": "12025d54f1f501ed467fbbb425f305bd4841eef1717febbcb187b97791d76458",
+      "result_sha256": "b1163a67ab1570348ad51b1642b750b32166e0a294b20f92e89000221b610ede",
+      "miou_fraction": "0.6848208036892904",
+      "protocol_id": "udd_val_resize1008_v1",
+      "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876"
+    },
+    {
+      "eval_id": "evaluation_vdd_test_step3000_vdd_test_resize1008_v2_c5f75dfc",
+      "variant_id": "no_distillation",
+      "dataset_column": "VDD",
+      "checkpoint_sha256": "12025d54f1f501ed467fbbb425f305bd4841eef1717febbcb187b97791d76458",
+      "result_sha256": "386a19606f02dc9634662505079315680c37d03ec61f340f26e8b92756393bff",
+      "miou_fraction": "0.6641244581168851",
+      "protocol_id": "vdd_test_resize1008_v2",
+      "sample_list_sha256": "57158d49acb2f2f57576a9e4cf102a8fea30b9f90ee8a5612c038fc7dcb94a7e"
+    },
+    {
+      "eval_id": "evaluation_openearthmap_val_step3000_openearthmap_wo_xbd_val384_native9_resize1008_v1_ea422e73",
+      "variant_id": "no_distillation",
+      "dataset_column": "OpenEarthMap",
+      "checkpoint_sha256": "12025d54f1f501ed467fbbb425f305bd4841eef1717febbcb187b97791d76458",
+      "result_sha256": "f50b685918f4e739fa0c33d730292bb9b31dd725deb3cda4d807a7c4ad408f7d",
+      "miou_fraction": "0.44959576428934467",
+      "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+      "sample_list_sha256": "e9583e5303bf22e4ecb67dfab80e69d7e130052795c2128d30805473657898a8"
+    },
+    {
+      "eval_id": "evaluation_dlrsd_val_step0_dlrsd_ovrsisbench_official_val_resize1008_v1_79d84b20",
+      "variant_id": "semantic_only",
+      "dataset_column": "DLRSD",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "02eb82f4f2724d98d3bfb7def00f84c61a7a07d6bfa4358a28421c8c340e22f9",
+      "miou_fraction": "0.22842266354201696",
+      "protocol_id": "dlrsd_ovrsisbench_official_val_resize1008_v1",
+      "sample_list_sha256": "207234e799f05fb244f0aa6ec1c8d7958f671ab9c684089b7fb149714913dd0f"
+    },
+    {
+      "eval_id": "evaluation_isaid_val_step0_isaid_15_ignbg_val_resize1008_v1_492c5c5a",
+      "variant_id": "semantic_only",
+      "dataset_column": "iSAID-15-IgnBG",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "88912e33fb6085a059c5af90a945ffc9fa92f1c9f29c125fe2e4d50c66dd4e27",
+      "miou_fraction": "0.31688792588584114",
+      "protocol_id": "isaid_15_ignbg_val_resize1008_v1",
+      "sample_list_sha256": "46fa81a2e87d696eaed51602e0f60be23bc0d225b80ed0592e25c85e05b2382a"
+    },
+    {
+      "eval_id": "evaluation_isaid_val_step0_isaid_16_bg_val_resize1008_v1_99afda14",
+      "variant_id": "semantic_only",
+      "dataset_column": "iSAID-16-BG",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "5a9e4f62b98ae5d609ccad254a95f21d8400a4e0e9cade51c6587321091a7db8",
+      "miou_fraction": "0.16765724673702556",
+      "protocol_id": "isaid_16_bg_val_resize1008_v1",
+      "sample_list_sha256": "46fa81a2e87d696eaed51602e0f60be23bc0d225b80ed0592e25c85e05b2382a"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step0_loveda_7class_resize1008_v1_49121b3a",
+      "variant_id": "semantic_only",
+      "dataset_column": "LoveDA",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "68c64f1a1584c755f7cd1a23d144d5d22c4f2559fae2b827b54325193c02cfcd",
+      "miou_fraction": "0.35222243943462167",
+      "protocol_id": "loveda_7class_resize1008_v1",
+      "sample_list_sha256": "81066a544e21fd4f3e6d2afc85a0d4aff59994ccfe823bd06d9329282e31fec4"
+    },
+    {
+      "eval_id": "evaluation_potsdam_val_step0_potsdam_val_resize1008_v1_d638922c",
+      "variant_id": "semantic_only",
+      "dataset_column": "Potsdam",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "9f6d69dce0f17907b21e6757cfdfe4dca595f0dd7c10aca4e3ca47ebf9888a2d",
+      "miou_fraction": "0.5613373485943162",
+      "protocol_id": "potsdam_val_resize1008_v1",
+      "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639"
+    },
+    {
+      "eval_id": "evaluation_vaihingen_val_step0_vaihingen_val_resize1008_v1_357c975e",
+      "variant_id": "semantic_only",
+      "dataset_column": "Vaihingen",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "35f00e3a9ef5e4438095150ad7fc12b2cbb601bf80d53fb53a2f8cbc275fc26d",
+      "miou_fraction": "0.5988356570259598",
+      "protocol_id": "vaihingen_val_resize1008_v1",
+      "sample_list_sha256": "a003386592da63482fdf8451de01d39bc94c859b39334c867ea879fab2ff2849"
+    },
+    {
+      "eval_id": "evaluation_uavid_test_step0_uavid_7class_merged_car_test_resize1008_v2_d1566e30",
+      "variant_id": "semantic_only",
+      "dataset_column": "UAVid",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "9a19aaacf5b97e91af5c248c975d2157c2a1ee53ccb7ddc23ab5d0541a60374f",
+      "miou_fraction": "0.5794162380377986",
+      "protocol_id": "uavid_7class_merged_car_test_resize1008_v2",
+      "sample_list_sha256": "7f632bfdbeb03b78a79991c8c5ab88cd571c218986f3d2f2046d5f273e8a38eb"
+    },
+    {
+      "eval_id": "evaluation_udd_val_step0_udd_val_resize1008_v1_94789bac",
+      "variant_id": "semantic_only",
+      "dataset_column": "UDD5",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "1934ad9cd6abba1fe46ac769b4119a6367ae701d9a7c0c5ba18ed5e5bd49cf64",
+      "miou_fraction": "0.6516135162636175",
+      "protocol_id": "udd_val_resize1008_v1",
+      "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876"
+    },
+    {
+      "eval_id": "evaluation_vdd_test_step0_vdd_test_resize1008_v2_2317c332",
+      "variant_id": "semantic_only",
+      "dataset_column": "VDD",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "08275dd2b5e9935618d9bf56477561a23f1394bd26e34e16cf2f4c0dee6f82b5",
+      "miou_fraction": "0.5423559272731998",
+      "protocol_id": "vdd_test_resize1008_v2",
+      "sample_list_sha256": "57158d49acb2f2f57576a9e4cf102a8fea30b9f90ee8a5612c038fc7dcb94a7e"
+    },
+    {
+      "eval_id": "evaluation_openearthmap_val_step0_openearthmap_wo_xbd_val384_native9_resize1008_v1_e7b1e6b9",
+      "variant_id": "semantic_only",
+      "dataset_column": "OpenEarthMap",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "4c6eb2c9e210810bceb9d8d1a5e44d0228f4c7ec58711d002159dae9127c8e9e",
+      "miou_fraction": "0.22900873198600585",
+      "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+      "sample_list_sha256": "e9583e5303bf22e4ecb67dfab80e69d7e130052795c2128d30805473657898a8"
+    },
+    {
+      "eval_id": "evaluation_dlrsd_val_step0_dlrsd_ovrsisbench_official_val_resize1008_v1_8ed9c355",
+      "variant_id": "semantic_presence",
+      "dataset_column": "DLRSD",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "74c85c20ebdbc6c2290447d2579e852ee18f80b2d7d6430e5c485501bbdab9c2",
+      "miou_fraction": "0.3547884872093324",
+      "protocol_id": "dlrsd_ovrsisbench_official_val_resize1008_v1",
+      "sample_list_sha256": "207234e799f05fb244f0aa6ec1c8d7958f671ab9c684089b7fb149714913dd0f"
+    },
+    {
+      "eval_id": "evaluation_isaid_val_step0_isaid_15_ignbg_val_resize1008_v1_3f56b421",
+      "variant_id": "semantic_presence",
+      "dataset_column": "iSAID-15-IgnBG",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "ce976dc13eeed1c1073a18e436b19808d1c2e97ed7cefd77aae1bd68e912009b",
+      "miou_fraction": "0.35055008205179056",
+      "protocol_id": "isaid_15_ignbg_val_resize1008_v1",
+      "sample_list_sha256": "46fa81a2e87d696eaed51602e0f60be23bc0d225b80ed0592e25c85e05b2382a"
+    },
+    {
+      "eval_id": "evaluation_isaid_val_step0_isaid_16_bg_val_resize1008_v1_3ebac237",
+      "variant_id": "semantic_presence",
+      "dataset_column": "iSAID-16-BG",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "7843f02b1c4465c8b6c082005a66cf1dc6731ce8110135184d12ad6dc6aa63dd",
+      "miou_fraction": "0.28647509348002415",
+      "protocol_id": "isaid_16_bg_val_resize1008_v1",
+      "sample_list_sha256": "46fa81a2e87d696eaed51602e0f60be23bc0d225b80ed0592e25c85e05b2382a"
+    },
+    {
+      "eval_id": "evaluation_loveda_val_step0_loveda_7class_resize1008_v1_419d8824",
+      "variant_id": "semantic_presence",
+      "dataset_column": "LoveDA",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "038790b5b245688506fac6265f8b9b551e50c731ab1b2e0877881dda03fd362d",
+      "miou_fraction": "0.40509376062503655",
+      "protocol_id": "loveda_7class_resize1008_v1",
+      "sample_list_sha256": "81066a544e21fd4f3e6d2afc85a0d4aff59994ccfe823bd06d9329282e31fec4"
+    },
+    {
+      "eval_id": "evaluation_potsdam_val_step0_potsdam_val_resize1008_v1_c4d2e3a0",
+      "variant_id": "semantic_presence",
+      "dataset_column": "Potsdam",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "567904a6087be27643f0b2518835344ee04db418f967a9ec430e0abba7e80195",
+      "miou_fraction": "0.5473129618627288",
+      "protocol_id": "potsdam_val_resize1008_v1",
+      "sample_list_sha256": "c3ee5298b539529b28013094712e464e24c9b763cdf623217e71900e90f5b639"
+    },
+    {
+      "eval_id": "evaluation_vaihingen_val_step0_vaihingen_val_resize1008_v1_87780ded",
+      "variant_id": "semantic_presence",
+      "dataset_column": "Vaihingen",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "988105bb4a537a9d124ba6cbe9231fe50ab6abac156d5f393674e5c28d51798a",
+      "miou_fraction": "0.6652809692401962",
+      "protocol_id": "vaihingen_val_resize1008_v1",
+      "sample_list_sha256": "a003386592da63482fdf8451de01d39bc94c859b39334c867ea879fab2ff2849"
+    },
+    {
+      "eval_id": "evaluation_uavid_test_step0_uavid_7class_merged_car_test_resize1008_v2_5ceca14e",
+      "variant_id": "semantic_presence",
+      "dataset_column": "UAVid",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "67a3907c68f9aaf0afddb83d8cd004d2360531fa7d8c12a4fc1d4e091cbfba52",
+      "miou_fraction": "0.650994456683406",
+      "protocol_id": "uavid_7class_merged_car_test_resize1008_v2",
+      "sample_list_sha256": "7f632bfdbeb03b78a79991c8c5ab88cd571c218986f3d2f2046d5f273e8a38eb"
+    },
+    {
+      "eval_id": "evaluation_udd_val_step0_udd_val_resize1008_v1_abc9e7ab",
+      "variant_id": "semantic_presence",
+      "dataset_column": "UDD5",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "31506633867001b16528bb093959a2a9c91767fd64505fcf3f288441f9ecd0c3",
+      "miou_fraction": "0.6901307868676669",
+      "protocol_id": "udd_val_resize1008_v1",
+      "sample_list_sha256": "01338dafdf1239280d8fd03edbb72e347660db756104ed1086b418b26388b876"
+    },
+    {
+      "eval_id": "evaluation_vdd_test_step0_vdd_test_resize1008_v2_0ba43eef",
+      "variant_id": "semantic_presence",
+      "dataset_column": "VDD",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "09667907299c90e40b5b7250ea39e9bb881d00b6ab5339b0f8c437e9b4538477",
+      "miou_fraction": "0.6314905348917785",
+      "protocol_id": "vdd_test_resize1008_v2",
+      "sample_list_sha256": "57158d49acb2f2f57576a9e4cf102a8fea30b9f90ee8a5612c038fc7dcb94a7e"
+    },
+    {
+      "eval_id": "evaluation_openearthmap_val_step0_openearthmap_wo_xbd_val384_native9_resize1008_v1_ca7352a8",
+      "variant_id": "semantic_presence",
+      "dataset_column": "OpenEarthMap",
+      "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+      "result_sha256": "32dd6df9ab214f8937a5e74e1720bec030b2903514bfd5cbd1c80b95fc063808",
+      "miou_fraction": "0.4000277801313526",
+      "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1",
+      "sample_list_sha256": "e9583e5303bf22e4ecb67dfab80e69d7e130052795c2128d30805473657898a8"
+    }
+  ],
+  "remote_json_sha256_status": "Hashes are reported by the uploaded CSV; latest server JSON files were not supplied and their bytes were not verified locally."
+}

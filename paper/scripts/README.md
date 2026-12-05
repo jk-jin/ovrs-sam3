@@ -8,7 +8,7 @@ python paper/scripts/test_build_experiment_tables.py
 python paper/scripts/build_experiment_tables.py --draft
 ```
 
-输入为 `paper/data/table_spec.json`（schema_version=3）、文献 CSV 和真实标准结果汇总 `paper/generated/data/results_long.csv`。生成两张独立八域主比较、核心消融、编码器微调、效率共五张表，以及 LoveDA 七类分组柱状图。RSKT 表使用 DLRSD 与 iSAID 十五类；SegEarth 表使用 OpenEarthMap 与 iSAID 十六类。两张表均含 Full 和唯一的 Semantic-only 基线，并各有 Avg. 列。原数据协议表不再生成。已导入服务器 `paper_final` 的83份完整单种子(seed42)正式评测JSON，原件与导入审计保存在 `paper/data/native_results/`；效率表读取用户提供的五变体性能汇总，完整原始数值保存在 data/performance/loveda_summary.json；文献选择与来源以comparison_audit_20261124.json为准；历史数值记录保留。
+输入为 `paper/data/table_spec.json`（schema_version=3）、文献 CSV 和真实标准结果汇总 `paper/generated/data/results_long.csv`。生成两张独立八域主比较、核心消融、编码器微调、效率共五张表，以及 LoveDA 七类分组柱状图。RSKT 表使用 DLRSD 与 iSAID 十五类；SegEarth 表使用 OpenEarthMap 与 iSAID 十六类。两张表均含 Full 和唯一的 Semantic-only 基线，并各有 Avg. 列。原数据协议表不再生成。已导入服务器 `paper_final` 的83份历史单种子评测JSON及最新93条CSV汇总记录，历史原件保存在 `paper/data/native_results/`，最新汇总与审计为 `paper/data/evaluations.csv` 和 `paper/data/evaluations_audit.json`；效率表读取用户提供的五变体性能汇总，完整原始数值保存在 data/performance/loveda_summary.json；文献选择与来源以comparison_audit_20261124.json为准；历史数值记录保留。
 
 ## 选择真实结果
 
@@ -60,3 +60,9 @@ python3 paper/scripts/export_figures.py
 ## 数据柱状图
 
 生成器使用 Matplotlib 导出矢量 PDF：两方法、七类别、柱顶一位小数、零起点、灰色基线与蓝色 Full。图的 JSON 保存未舍入 IoU、mIoU 和正式选择器。架构图继续使用 draw.io，二者分别维护在 figure_manifest.json 的 figures 与 data_figures 中。
+
+## 聚合评测CSV与雷达图
+
+运行上述collect和build命令时，生成器将 `data/table_spec.json` 的 `evaluation_summary` 指定的93条CSV记录与历史JSON汇总合并，正式表格只使用显式选中的最新eval_id。读取器核对分数单位、完整样本数、同变体权重、跨变体类别/样本/阈值/几何一致性。CSV没有逐类IoU：只在同权重、同协议、同样本、同后处理且mIoU/mAcc/pixel accuracy全部一致时复用历史逐类数据，并单独保存其原eval_id；不由汇总分数构造逐类结果。
+
+同一次build还生成 `figures/benchmark_radar.pdf/.json/.tex`，复用主表的原文数值和最新本地选择器。雷达图五方法、八数据集、统一0–80刻度；新增AdaSeg原文v3第6页Table 1、附录第12页标签约定，来源指纹在文献CSV和既有审计中。

@@ -549,5 +549,124 @@
     "source": "same native selectors as main tables",
     "zero_baseline": true,
     "raw_data": "paper/figures/loveda_per_class.json"
+  },
+  "latest_evaluation_summary": {
+    "source": "data/evaluations.csv",
+    "source_sha256": "27bf9fcafc604666720674eccab5a1f3f279d8790f7755856428f12e84a043af",
+    "record_count": 93,
+    "seed": 42,
+    "protocols": [
+      {
+        "dataset": "DLRSD",
+        "role": "Source",
+        "classes": 17,
+        "prompts": 17,
+        "background": "None",
+        "prediction_prob_threshold": 0.5,
+        "filter_active": false,
+        "samples": 1401,
+        "protocol_id": "dlrsd_ovrsisbench_official_val_resize1008_v1"
+      },
+      {
+        "dataset": "iSAID",
+        "role": "Target",
+        "classes": 15,
+        "prompts": 15,
+        "background": "Ignored",
+        "prediction_prob_threshold": 0.0,
+        "filter_active": false,
+        "samples": 11644,
+        "protocol_id": "isaid_15_ignbg_val_resize1008_v1"
+      },
+      {
+        "dataset": "LoveDA",
+        "role": "Dev.",
+        "classes": 7,
+        "prompts": 7,
+        "background": "background",
+        "prediction_prob_threshold": 0.5,
+        "filter_active": true,
+        "samples": 1669,
+        "protocol_id": "loveda_7class_resize1008_v1"
+      },
+      {
+        "dataset": "Potsdam",
+        "role": "Target",
+        "classes": 6,
+        "prompts": 10,
+        "background": "clutter",
+        "prediction_prob_threshold": 0.0,
+        "filter_active": true,
+        "samples": 2016,
+        "protocol_id": "potsdam_val_resize1008_v1"
+      },
+      {
+        "dataset": "Vaihingen",
+        "role": "Target",
+        "classes": 6,
+        "prompts": 9,
+        "background": "clutter",
+        "prediction_prob_threshold": 0.0,
+        "filter_active": true,
+        "samples": 398,
+        "protocol_id": "vaihingen_val_resize1008_v1"
+      },
+      {
+        "dataset": "UAVid",
+        "role": "Target",
+        "classes": 7,
+        "prompts": 11,
+        "background": "background",
+        "prediction_prob_threshold": 0.3,
+        "filter_active": true,
+        "samples": 1020,
+        "protocol_id": "uavid_7class_merged_car_test_resize1008_v2"
+      },
+      {
+        "dataset": "UDD5",
+        "role": "Target",
+        "classes": 5,
+        "prompts": 9,
+        "background": "background",
+        "prediction_prob_threshold": 0.4,
+        "filter_active": true,
+        "samples": 40,
+        "protocol_id": "udd_val_resize1008_v1"
+      },
+      {
+        "dataset": "VDD",
+        "role": "Target",
+        "classes": 7,
+        "prompts": 12,
+        "background": "background",
+        "prediction_prob_threshold": 0.5,
+        "filter_active": true,
+        "samples": 40,
+        "protocol_id": "vdd_test_resize1008_v2"
+      },
+      {
+        "dataset": "OpenEarthMap",
+        "role": "Target",
+        "classes": 9,
+        "prompts": 13,
+        "background": "background",
+        "prediction_prob_threshold": 0.04,
+        "filter_active": true,
+        "samples": 384,
+        "protocol_id": "openearthmap_wo_xbd_val384_native9_resize1008_v1"
+      }
+    ],
+    "environment_scope": "Evaluation CSV only; not evidence for benchmark timing environment.",
+    "environment": {
+      "python": "3.12.13",
+      "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+      "torch": "2.10.0+cu128",
+      "numpy": "2.4.3",
+      "cuda_available": true,
+      "cuda_version": "12.8",
+      "gpu_names": [
+        "NVIDIA GeForce RTX 4080 SUPER"
+      ]
+    }
   }
 }

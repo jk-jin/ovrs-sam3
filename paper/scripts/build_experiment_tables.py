@@ -83,6 +83,86 @@ def read_native(path):
             records[rid]=r
     return records
 
+def read_evaluation_summary(path, archived):
+    """Read uploaded aggregate results without inventing per-class measurements."""
+    records = {}
+    identities, weights, protocols = set(), {}, {}
+    with path.open(encoding='utf-8-sig', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    for raw in rows:
+        rid, variant, dataset = raw['eval_id'], raw['variant_id'], raw['dataset_column']
+        seed = int(raw['seed'])
+        identity = (variant, seed, dataset)
+        if not rid or rid in records or identity in identities:
+            raise DataError('Duplicate evaluation identity in uploaded CSV')
+        identities.add(identity)
+        if (raw['status'] != 'completed' or raw['is_full'].lower() != 'true'
+                or int(raw['evaluated_samples']) != int(raw['expected_samples'])
+                or int(raw['expected_samples']) <= 0):
+            raise DataError(f'{rid}: incomplete uploaded evaluation')
+        for metric in ('miou', 'macc', 'pixel_acc'):
+            fraction = number(raw[metric + '_fraction'], 1)
+            percent = number(raw[metric + '_percent'], 100)
+            if fraction is None or percent is None or abs(fraction * 100 - percent) > Decimal('1e-10'):
+                raise DataError(f'{rid}: fraction/percent mismatch')
+        checkpoint = raw['checkpoint_sha256']
+        if not re.fullmatch('[0-9a-f]{64}', checkpoint):
+            raise DataError(f'{rid}: missing checkpoint hash')
+        if weights.setdefault((variant, seed), checkpoint) != checkpoint:
+            raise DataError('A variant must reuse one checkpoint across datasets')
+        signature = tuple(raw[k] for k in ('protocol_id', 'split', 'sample_list_sha256',
+                          'prediction_prob_threshold', 'background_prob_threshold',
+                          'input_hw', 'keep_ratio', 'tta_enabled', 'class_names_json'))
+        if protocols.setdefault(dataset, signature) != signature:
+            raise DataError('Variants must share evaluation samples, classes and inference settings')
+        names = json.loads(raw['class_names_json'])
+        if len(names) != int(raw['metric_class_count']):
+            raise DataError(f'{rid}: class-count mismatch')
+        training = json.loads(raw['training_json'])
+        row = dict(raw, method_id='sam3_semantic' if variant.startswith('semantic_') else 'reca_sam3',
+                   record_type='single_run', role='evaluation', source='native',
+                   training_dataset=training['dataset'], eval_dataset=dataset.lower(),
+                   eval_split=raw['split'], eval_protocol_id=raw['protocol_id'],
+                   class_names=raw['class_names_json'], per_class='[]',
+                   result_path=path.as_posix(), summary_source=path.as_posix())
+        row['eval_dataset'] = {'iSAID-15-IgnBG':'isaid', 'iSAID-16-BG':'isaid',
+                               'UDD5':'udd'}.get(dataset, dataset.lower())
+        # Reuse archived class counts only when identity, samples and ALL aggregate
+        # metrics agree. Keep their actual source eval_id separate from the CSV ID.
+        for old in archived.values():
+            keys = ('variant_id', 'seed', 'checkpoint_sha256', 'eval_protocol_id',
+                    'eval_split', 'expected_samples', 'evaluated_samples')
+            if (json.loads(old.get('class_names','[]')) == names and
+                    all(str(old.get(k)) == str(row[k]) for k in keys)) and all(
+                    old.get(k + '_fraction') and math.isclose(float(old[k + '_fraction']),
+                    float(row[k + '_fraction']), rel_tol=0, abs_tol=1e-14)
+                    for k in ('miou', 'macc', 'pixel_acc')):
+                source = Path(old['result_path'])
+                if not source.is_file():
+                    continue
+                evaluation = json.loads(source.read_text())['evaluation']
+                if (evaluation.get('sample_list_sha256') != raw['sample_list_sha256']
+                        or evaluation.get('geometry') != dict(input_hw=json.loads(raw['input_hw']),
+                                                             keep_ratio=raw['keep_ratio'].lower()=='true')
+                        or evaluation.get('background_prob_threshold') != float(raw['background_prob_threshold'])
+                        or evaluation.get('postprocess',{}).get('prediction_prob_threshold') != float(raw['prediction_prob_threshold'])
+                        or evaluation.get('tta',{}).get('enabled') != (raw['tta_enabled'].lower()=='true')):
+                    continue
+                row['per_class'] = old['per_class']
+                row['per_class_source_eval_id'] = old['eval_id']
+                break
+        records[rid] = row
+    if not records:
+        raise DataError('Empty uploaded evaluation summary')
+    return records
+
+
+def load_paper_native(spec, spec_path, native_path):
+    records = read_native(native_path)
+    if spec.get('evaluation_summary'):
+        records.update(read_evaluation_summary(spec_path.parent / spec['evaluation_summary'], records))
+    return records
+
 def native_scores(selector, records, row, dataset, spec, metric='miou'):
     ids=selector.get('eval_ids',[])
     if not ids:
@@ -125,12 +205,15 @@ def native_scores(selector, records, row, dataset, spec, metric='miou'):
             raise DataError(f'{rid}: dataset/split/protocol mismatch')
         if dataset=='OpenEarthMap':
             classes=json.loads(r['per_class']);names=json.loads(r.get('class_names','[]'))
-            if total!=384 or len(names)!=9 or names[0]!='background' or sorted(c['class_id'] for c in classes)!=list(range(9)):
+            class_ids = (list(range(int(r['metric_class_count']))) if r.get('summary_source')
+                         else sorted(c['class_id'] for c in classes))
+            if total!=384 or len(names)!=9 or names[0]!='background' or class_ids!=list(range(9)):
                 raise DataError(f'{rid}: OpenEarthMap requires the 384-image native nine-class evaluation')
         if dataset=='LoveDA':
             classes=json.loads(r['per_class']);names=json.loads(r.get('class_names','[]'))
             wanted=['background','building','road','water','barren','forest','agricultural']
-            if names!=wanted or sorted((c['class_id'],c['class_name']) for c in classes)!=list(enumerate(wanted)):
+            if names!=wanted or (not r.get('summary_source') and
+                                sorted((c['class_id'],c['class_name']) for c in classes)!=list(enumerate(wanted))):
                 raise DataError(f'{rid}: LoveDA seven-class/background mismatch')
             if any(c.get('union') is None or float(c['union'])<=0 or number(c.get('iou'),1) is None for c in classes):
                 raise DataError(f'{rid}: missing/zero-union LoveDA class')
@@ -388,6 +471,95 @@ def validate_shared_selections(spec):
             raise DataError('The two iSAID columns require distinct evaluation protocols')
 
 
+def plot_radar(spec, registry, literature, native, output):
+    """Plot the same source-selected scores as the eight-domain comparison."""
+    import matplotlib
+    matplotlib.use('Agg')
+    from matplotlib import pyplot as plt
+    radar = spec['radar']
+    series = []
+    for rid in radar['row_ids']:
+        row = registry[rid]
+        values = []
+        for dataset in radar['datasets']:
+            key = 'iSAID-' + radar['isaid_protocol'] if dataset == 'iSAID' else dataset
+            if row['panel'] == 'native':
+                value = native_value(row['native_selection'][key],native,row,dataset,spec)[1]
+            else:
+                if dataset == 'iSAID' and row['reported_protocols']['iSAID'] != radar['isaid_protocol']:
+                    raise DataError('Radar iSAID protocols must agree')
+                value = resolve(row,dataset,literature,native,spec,[])[1]
+            if value is None:
+                raise DataError('Radar requires eight actual scores per method')
+            values.append(value)
+        series.append(dict(row_id=rid, name=row['label'], values=values,
+                           adaptation_data=row['adaptation_data'],
+                           literature_record_ids=row.get('literature_record_ids'),
+                           native_selection=row.get('native_selection')))
+    data = dict(datasets=radar['datasets'], metric='mIoU (%)',
+                radial_limits=radar['radial_limits'], notes=radar['source_notes'], series=series)
+    output.mkdir(parents=True,exist_ok=True)
+    source = output/'benchmark_radar.json'
+    source.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    angles = [index * 2 * math.pi / 8 for index in range(8)]
+    colors = ['#8096A6','#9B9F79','#8B78A6','#4D8190','#A35542']
+    with plt.rc_context({'font.family':'Liberation Sans','font.size':8.5,'pdf.fonttype':42}):
+        figure, axis = plt.subplots(figsize=(3.5,4.0),subplot_kw={'projection':'polar'})
+        figure.subplots_adjust(left=.14,right=.86,bottom=.33,top=.91)
+        axis.set_theta_offset(math.pi/2)
+        axis.set_theta_direction(-1)
+        axis.set_ylim(*radar['radial_limits'])
+        axis.set_xticks(angles,['OEM','LoveDA','iSAID','Potsdam','Vaihingen','UAVid','UDD5','VDD'])
+        axis.tick_params(axis='x',pad=9)
+        axis.set_yticks([20,40,60,80],['20','40','60','80'],fontsize=6.5,color='#7B838B')
+        axis.set_rlabel_position(22.5)
+        axis.grid(color='#DCE1E5',linewidth=.55)
+        axis.spines['polar'].set_color('#CDD4DA')
+        for index,row in enumerate(series):
+            ours = row['row_id']=='full'
+            axis.plot(angles+angles[:1],row['values']+row['values'][:1],color=colors[index],
+                      linewidth=2 if ours else 1.1,marker=['o','s','^','D','o'][index],
+                      markersize=3 if ours else 2.2,label=row['name'],zorder=5 if ours else 3,
+                      linestyle='-' if ours else ['--','-.',':','-'][index])
+            axis.fill(angles+angles[:1],row['values']+row['values'][:1],
+                      color=colors[index],alpha=.09 if ours else .025)
+            if ours:
+                for angle,value in zip(angles,row['values']):
+                    axis.annotate(f'{value:.1f}',(angle,value),xytext=(0,7 if math.cos(angle)>=0 else -10),
+                                  textcoords='offset points',ha='center',fontsize=7,
+                                  color=colors[index],fontweight='bold',
+                                  bbox=dict(facecolor='white',edgecolor='none',alpha=.8,pad=.2))
+        figure.legend(*axis.get_legend_handles_labels(),loc='lower center',ncol=2,
+                      bbox_to_anchor=(.5,.035),frameon=False,fontsize=7.8,
+                      handlelength=2,columnspacing=1.1,labelspacing=.8)
+        figure.text(.5,.005,'mIoU (%) | shared scale: 0-80',ha='center',fontsize=7,color='#5F6770')
+        figure.savefig(output/'benchmark_radar.pdf',metadata={'CreationDate':None,'ModDate':None})
+        plt.close(figure)
+    caption = (r'Eight-benchmark mIoU (\%) with a shared radial scale. Literature scores: '
+               r'SegEarth-OV3~\cite{liSegEarthOV3ExploringSAM2026}, '
+               r'ProC-SAM3~\cite{songPromptCalibratedSAM32026}, '
+               r'ROSE-SAM3~\cite{songROSESAM3ResponseOrientedPrompt2026}, and '
+               r'AdaSeg~\cite{mengAdaSeg2026}. ReCA-SAM3 uses DLRSD supervision; '
+               r'AdaSeg trains its policy on FLAIR; the other methods are training-free. '
+               r'iSAID includes background. OEM denotes OpenEarthMap. '
+               r'Numbers label ReCA-SAM3; source settings follow Table~\ref{tab:main_segearth8}.')
+    (output/'benchmark_radar.tex').write_text(
+        '\\begin{figure}[t]\n\\centering\n'
+        '\\includegraphics[width=\\linewidth]{figures/benchmark_radar.pdf}\n'
+        f'\\caption{{{caption}}}\n\\label{{fig:benchmark_radar}}\n\\end{{figure}}\n')
+    manifest_path=output/'figure_manifest.json'
+    if manifest_path.exists():
+        manifest=json.loads(manifest_path.read_text())
+        record=dict(name='benchmark_radar',kind='radar_chart',source=source.name,
+                    pdf='benchmark_radar.pdf',generator='../scripts/build_experiment_tables.py',
+                    source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                    pdf_sha256=hashlib.sha256((output/'benchmark_radar.pdf').read_bytes()).hexdigest(),
+                    generator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                    width_inches=3.5,height_inches=4.0,categories=8,series=len(series),vector=True)
+        manifest['data_figures']=[r for r in manifest.get('data_figures',[]) if r['name']!='benchmark_radar']+[record]
+        manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+
+
 def comparison_cells(row, lit, native, spec, missing, layout):
     """Eight fixed datasets, one iSAID protocol, and an equal-dataset average."""
     cells, values, by_seed = [], [], []
@@ -449,7 +621,7 @@ def build(args):
     if spec.get('schema_version') != 3:
         raise DataError('Expected the paper table specification (schema_version=3)')
     lit = read_literature(args.literature)
-    native = read_native(args.native)
+    native = load_paper_native(spec, args.spec, args.native)
     common=['iSAID','LoveDA','Potsdam','Vaihingen','UAVid','UDD5','VDD']
     layouts=spec['comparison_tables']
     if len(layouts)!=2 or [p['datasets'] for p in layouts] != [['DLRSD']+common,['OpenEarthMap']+common]:
@@ -509,7 +681,9 @@ def build(args):
             missing.extend(dict(row=row['row_id'],dataset='LoveDA',metric=metric,reason='planned_or_not_reported')
                            for metric in metrics)
         chart_series.append(dict(variant=variant, name='SAM 3 Semantic-only' if variant=='semantic_only' else 'ReCA-SAM3',
-                                 values=values[:-1], miou=values[-1], native_selection=selector))
+                                 values=values[:-1], miou=values[-1], native_selection=selector,
+                                 per_class_sources=[native[rid].get('per_class_source_eval_id',rid)
+                                                    for rid in selector['eval_ids']] if selector else []))
 
     for key, filename, label, caption in [
         ('ablation_rows','ablation_core.tex','tab:ablation_core',
@@ -579,6 +753,9 @@ def build(args):
         old_table.unlink()
     if all(value is not None for row in chart_series for value in row['values']+[row['miou']]):
         plot_loveda(chart_series, spec['per_class_names'], args.output.parent / 'figures')
+    if spec.get('radar'):
+        plot_radar(spec, registry, lit, native, args.output.parent / 'figures')
+        report['generated_figures'].append('benchmark_radar')
     (args.output/'build_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(f'Generated {len(outputs)} tables and the LoveDA chart; literature={len(lit)}, native={len(native)}, missing/blocked={len(missing)}; draft={args.draft}')
 
